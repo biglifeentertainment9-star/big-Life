@@ -1,163 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Big Life Entertainment</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Life Entertainment - Uganda's Home of Music</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a0a0a;color:#fff;padding-bottom:20px}
-header{background:#111;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;border-bottom:1px solid #222}
-.logo-wrap{width:48px;height:48px;border-radius:50%;overflow:hidden;background:#ff0000;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
-.logo-wrap img{width:100%;height:100%;object-fit:cover}
-.logo-wrap span{font-weight:900;font-size:24px;color:#fff}
-header h1{font-size:19px;line-height:1.1} header p{font-size:11px;color:#ff6b6b;margin-top:2px}
-.badge{margin-left:auto;background:#ff0000;color:#fff;font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap}
-/* TOP MENU - OLD STYLE, SEPARATE PAGES */
-.topnav{display:flex;gap:8px;padding:12px 16px 0}
-.topnav button{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
-.topnav button.active{background:#ff0000;color:#fff;border-color:#ff0000}
-.page{display:none;padding:16px} .page.active{display:block}
-h2{font-size:20px;margin:4px 0 12px}
-.card{background:#181818;border:1px solid #262626;border-radius:16px;padding:12px;margin-bottom:14px}
-.song-row{display:flex;gap:12px;align-items:center}
-.song-row img{width:70px;height:70px;border-radius:12px;object-fit:cover;background:#333;flex-shrink:0}
-.song-row b{font-size:16px} .song-row small{color:#aaa;font-size:13px}
-audio{width:100%;margin-top:10px}
-.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
-.btn-red{background:#ff0000;color:#fff} .btn-dark{background:#2a2a2a;color:#fff} .btn-green{background:#00c853;color:#fff} .btn-ghost{background:transparent;color:#fff;border:1px solid #444}
-input,textarea{width:100%;background:#222;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;margin:6px 0;font-size:15px}
-label{font-size:13px;color:#ccc}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.msg{padding:10px;border-radius:10px;background:#222;font-size:13px;margin:10px 0}
-.hint{font-size:12px;color:#888;text-align:center;margin-top:8px}
-.admin-card{border-color:#ff0000}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo-wrap" id="secretLogo"><img src="logo.png" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex'"><span id="logoFallback" style="display:none">B</span></div>
-  <div><h1>Big Life Entertainment</h1><p>Ugandan Music • Upload • Listen • Download</p></div>
-  <span class="badge" id="countBadge">0 songs</span>
-</header>
-
-<div class="topnav">
-  <button id="nav-home" class="active" onclick="showPage('home')">🏠 Home</button>
-  <button id="nav-upload" onclick="showPage('upload')">⬆️ Upload</button>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f4f4}
+header{background:#000;color:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900}.logo span{color:#ffcc00}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#ccc;font-weight:400}
+.search{flex:1;display:flex;min-width:200px}.search input{flex:1;padding:10px;border:none;border-radius:5px 0 0 5px}.search button{background:#ffcc00;border:none;padding:10px 15px;font-weight:900;border-radius:0 5px 5px 0}
+nav{background:#ffcc00;display:flex;overflow-x:auto;white-space:nowrap}nav a{color:#000;text-decoration:none;padding:12px 15px;font-weight:800;font-size:14px}
+.hero{background:#111;color:#fff;text-align:center;padding:25px 10px}.hero h1{font-size:26px}.hero h1 b{color:#ffcc00}.hero p{color:#ccc;margin-top:5px}
+.wrap{max-width:1000px;margin:auto;padding:15px}
+h2{font-size:20px;margin:10px 0}.card{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:220px;object-fit:cover;background:#222}
+.card-body{padding:15px}.card-body h3{font-size:19px}.card-body p{color:#666;font-size:13px;margin:4px 0}
+audio{width:100%;margin:10px 0}.dl{display:block;background:#000;color:#fff;text-align:center;padding:12px;text-decoration:none;font-weight:900;border-radius:6px}
+.upload{background:#fff;padding:15px;border-radius:10px;margin-top:10px}.upload input,.upload select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:6px}.upload button{background:#ffcc00;border:none;padding:12px;width:100%;font-weight:900;border-radius:6px}
+footer{background:#000;color:#fff;text-align:center;padding:20px;font-size:13px;line-height:1.8}footer a{color:#ffcc00;text-decoration:none}
+.wa{position:fixed;bottom:15px;right:15px;background:#25D366;color:#fff;padding:13px 16px;border-radius:50px;text-decoration:none;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:99}
+</style></head><body>
+<header><div class="logo">BIG LIFE<span> ENTERTAINMENT</span><small>UGANDA'S HOME OF MUSIC</small></div>
+<div class="search"><input id="q" placeholder="Search songs..."><button onclick="search()">Search</button></div></header>
+<nav><a href="#">🏠 Home</a><a href="#upload">⬆️ Upload Song</a><a href="#admin">🔒 Admin</a><a href="https://wa.me/256744512203" target="_blank">💬 WhatsApp</a><a href="mailto:biglifeentertainment9@gmail.com">✉️ Email Us</a></nav>
+<div class="hero"><h1>🔥 Uganda's Home of <b>Music</b></h1><p>Stream & Download Latest Ugandan Music - New Songs Daily</p></div>
+<div class="wrap"><h2>🎵 Latest Music</h2><div id="list"></div>
+<div class="upload" id="upload"><h2>⬆️ Upload Song</h2><p>Artists send your song via WhatsApp or Email</p>
+<a href="https://wa.me/256744512203?text=Hello%20Big%20Life%20I%20want%20to%20upload%20my%20song" style="display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:6px;text-decoration:none;font-weight:900">Upload via WhatsApp +256744512203</a>
+<a href="mailto:biglifeentertainment9@gmail.com?subject=New Song Upload" style="display:block;background:#000;color:#fff;text-align:center;padding:12px;border-radius:6px;text-decoration:none;font-weight:900;margin-top:8px">Upload via Email</a></div>
+<div class="upload" id="admin"><h2>🔒 Admin Login</h2><input placeholder="Admin Email"><input type="password" placeholder="Password"><button>Login</button></div>
 </div>
-
-<!-- HOME - OLD DESIGN -->
-<div id="page-home" class="page active">
-  <h2>🎵 Home - Latest Music</h2>
-  <input id="search" placeholder="🔍 Search song or artist..." oninput="renderSongs()">
-  <div id="songList"></div>
-</div>
-
-<!-- UPLOAD - SEPARATE PAGE -->
-<div id="page-upload" class="page">
-  <h2>⬆️ Upload Music</h2>
-  <div class="card">
-    <label>Song Title *</label><input id="upTitle" placeholder="E.g. Ebigoma Bya Damage">
-    <label>Artist Name *</label><input id="upArtist" placeholder="E.g. Jovan Paw">
-    <label>MP3 File *</label><input type="file" id="upAudio" accept="audio/*">
-    <label>Cover Image *</label><input type="file" id="upCover" accept="image/*">
-    <button class="btn btn-red" style="width:100%;margin-top:10px" onclick="submitSong()">Submit For Approval</button>
-    <div id="uploadMsg"></div>
-  </div>
-  <p class="hint">Your song goes to Admin first. Once approved, it appears on Home.</p>
-</div>
-
-<!-- ADMIN - HIDDEN, STYLE YOU LIKED -->
-<div id="page-admin" class="page">
-  <h2>🔐 Admin Panel</h2>
-  <div id="adminLogin">
-    <div class="card"><label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter password">
-    <button class="btn btn-red" style="width:100%" onclick="adminLogin()">Unlock Admin</button>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="showPage('home')">← Back to Home</button></div>
-  </div>
-  <div id="adminContent" style="display:none">
-    <div class="row"><button class="btn btn-dark" onclick="loadAdmin()">🔄 Refresh</button><button class="btn btn-ghost" onclick="adminLogout()">Logout</button></div>
-    <h2 style="margin-top:16px">⏳ Pending Approval</h2><div id="pendingList"></div>
-    <h2>✅ Live Songs - You Can Delete Any</h2><div id="liveList"></div>
-  </div>
-</div>
-
+<footer><b>BIG LIFE ENTERTAINMENT</b><br>WhatsApp: <a href="https://wa.me/256744512203">+256744512203</a> | Email: <a href="mailto:biglifeentertainment9@gmail.com">biglifeentertainment9@gmail.com</a><br>© 2026 Big Life Entertainment. All Rights Reserved.</footer>
+<a class="wa" href="https://wa.me/256744512203">💬 WhatsApp</a>
 <script>
-const SUPABASE_URL="https://loqhcfrocgqlcdrjjtse.supabase.co";
-const SUPABASE_KEY="sb_publishable_2okS0KBa6RyEiAz4Sl6o7g_1OUTvMp-";
-const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-let allSongs=[];
-function showPage(p){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
-  if(p==='home') document.getElementById('nav-home').classList.add('active');
-  if(p==='upload') document.getElementById('nav-upload').classList.add('active');
-  window.scrollTo(0,0);
-  if(p==='home') loadSongs();
-}
-let taps=0,tapTimer=null;
-document.getElementById('secretLogo').addEventListener('click',()=>{
-  taps++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>taps=0,1500);
-  if(taps>=5){ taps=0; showPage('admin'); }
-});
-async function loadSongs(){
-  const r=await fetch(SUPABASE_URL+"/rest/v1/songs?select=*&order=created_at.desc",{headers:H});
-  if(!r.ok) return;
-  allSongs=await r.json(); renderSongs();
-}
-function renderSongs(){
-  const q=(document.getElementById('search').value||'').toLowerCase();
-  const list=allSongs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));
-  document.getElementById('countBadge').textContent=list.length+" song(s)";
-  if(!list.length){ document.getElementById('songList').innerHTML="<p class='msg'>No songs yet. Be the first to upload!</p>"; return; }
-  document.getElementById('songList').innerHTML=list.map(s=>`
-  <div class="card"><div class="song-row">
-    <img src="${s.cover_url||'https://via.placeholder.com/70'}">
-    <div style="flex:1;min-width:0"><b>${s.title}</b><br><small>${s.artist}</small></div>
-  </div>
-  <audio controls src="${s.audio_url}"></audio>
-  <div class="row"><a href="${s.audio_url}" download="${s.title}.mp3"><button class="btn btn-dark">⬇ Download</button></a></div>
-  </div>`).join('');
-}
-function fileToBase64(f){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f); }); }
-async function submitSong(){
-  const title=document.getElementById('upTitle').value.trim();
-  const artist=document.getElementById('upArtist').value.trim();
-  const audio=document.getElementById('upAudio').files[0];
-  const cover=document.getElementById('upCover').files[0];
-  if(!title||!artist||!audio||!cover){ alert('Fill all + MP3 + Cover'); return; }
-  document.getElementById('uploadMsg').innerHTML="<p class='msg'>Uploading...</p>";
-  try{
-    const audio_url=await fileToBase64(audio); const cover_url=await fileToBase64(cover);
-    const r=await fetch(SUPABASE_URL+"/rest/v1/pending_songs",{method:'POST',headers:H,body:JSON.stringify({title,artist,audio_url,cover_url})});
-    if(!r.ok) throw new Error(await r.text());
-    document.getElementById('uploadMsg').innerHTML="<p class='msg'>✅ Sent to Admin for approval!</p>";
-  }catch(e){ document.getElementById('uploadMsg').innerHTML="<p class='msg'>❌ "+e.message+"</p>"; }
-}
-function adminLogin(){
-  if(document.getElementById('adminPass').value==='BigLife2026'){
-    document.getElementById('adminLogin').style.display='none';
-    document.getElementById('adminContent').style.display='block'; loadAdmin();
-  } else alert('Wrong password');
-}
-function adminLogout(){ document.getElementById('adminContent').style.display='none'; document.getElementById('adminLogin').style.display='block'; document.getElementById('adminPass').value=''; showPage('home'); }
-async function loadAdmin(){
-  const p=await (await fetch(SUPABASE_URL+"/rest/v1/pending_songs?select=*&order=created_at.desc",{headers:H})).json();
-  const l=await (await fetch(SUPABASE_URL+"/rest/v1/songs?select=*&order=created_at.desc",{headers:H})).json();
-  document.getElementById('pendingList').innerHTML = !p.length ? "<p class='msg'>No pending songs</p>" : p.map(s=>`
-    <div class="card admin-card"><div class="song-row"><img src="${s.cover_url}"><div style="flex:1"><b>${s.title}</b><br><small>${s.artist}</small></div></div>
-    <audio controls src="${s.audio_url}"></audio>
-    <div class="row"><button class="btn btn-green" onclick="approveSong('${s.id}')">✅ Approve</button><button class="btn btn-dark" onclick="deletePending('${s.id}')">❌ Reject</button></div></div>`).join('');
-  document.getElementById('liveList').innerHTML = !l.length ? "<p class='msg'>No live songs</p>" : l.map(s=>`
-    <div class="card"><div class="song-row"><img src="${s.cover_url}"><div style="flex:1"><b>${s.title}</b><br><small>${s.artist}</small></div></div>
-    <div class="row"><button class="btn btn-red" onclick="deleteLive('${s.id}','${s.title.replace(/'/g,'')}')">🗑️ Delete Live Song</button></div></div>`).join('');
-}
-async function approveSong(id){
-  const s=(await (await fetch(SUPABASE_URL+"/rest/v1/pending_songs?select=*&id=eq."+id,{headers:H})).json())[0];
-  await fetch(SUPABASE_URL+"/rest/v1/songs",{method:'POST',headers:H,body:JSON.stringify({title:s.title,artist:s.artist,audio_url:s.audio_url,cover_url:s.cover_url})});
-  await fetch(SUPABASE_URL+"/rest/v1/pending_songs?id=eq."+id,{method:'DELETE',headers:H});
+const songs=[
+{title:"Nze Abakila",artist:"Xander Jericho & Jedac Blu",genre:"Dancehall",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80",audio:"Nze-Abakila.mp3"},
+{title:"Ebigoma Bya Damage",artist:"Jovan Paw",genre:"Afrobeat",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",audio:"Ebigoma-Bya-Damage.mp3"}
+];
+function render(f=""){let h="";songs.filter(s=>(s.title+s.artist).toLowerCase().includes(f.toLowerCase())).forEach(s=>{h+=`<div class="card"><img src="${s.img}"><div class="card-body"><h3>${s.title}</h3><p>🎤 ${s.artist} • 🎵 ${s.genre}</p><audio controls src="${s.audio}"></audio><a class="dl" href="${s.audio}" download>⬇️ DOWNLOAD MP3</a></div></div>`});document.getElementById("list").innerHTML=h||"<p>No songs found</p>"}
+function search(){render(document.getElementById("q").value)}
+document.getElementById("q").addEventListener("input",e=>render(e.target.value));render();
+</script></body></html>st/v1/pending_songs?id=eq."+id,{method:'DELETE',headers:H});
   loadAdmin(); loadSongs();
 }
 async function deletePending(id){ if(!confirm('Delete pending?')) return; await fetch(SUPABASE_URL+"/rest/v1/pending_songs?id=eq."+id,{method:'DELETE',headers:H}); loadAdmin(); }
