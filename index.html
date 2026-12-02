@@ -15,7 +15,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Big Life Entertainment - Uganda's Home of Music">
 <meta name="twitter:description" content="Stream & Download Top Ugandan Songs.">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://accounts.google.com/gsi/clientc" async defer></script>
+  <div id="g_id_onload"
+     data-client_id="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse">
+</div>
+<div class="g_id_signin" data-type="standard"></div>
+
+<script>
+function handleCredentialResponse(response) {
+  console.log("Google token: " + response.credential);
+  alert("Google login worked! Token received.");
+}
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"Big Life Entertainment","description":"Uganda's Home of Music - Top Ugandan Artists and Songs. All artists can upload.","url":"https://biglifeentertainment9-star.github.io/","genre":["Afrobeat","Gospel","Dancehall","Hip Hop"],"address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
 </script>
