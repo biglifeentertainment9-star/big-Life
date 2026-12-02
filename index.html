@@ -35,6 +35,11 @@ header{background:var(--black);color:#fff;position:sticky;top:0;z-index:100}
 .searchBar input{flex:1;border:0;outline:0;padding:0 14px;font-size:14px}
 .searchBar button{border:0;background:var(--gold);padding:0 16px;font-weight:900}
 .iconBtn{width:42px;height:42px;border-radius:50%;border:0;background:#222;color:#fff;font-size:18px;position:relative;flex-shrink:0}
+/* TOP MENU - FIXED SPACING LIKE YOUR SCREENSHOT */
+nav{display:flex;gap:26px;overflow-x:auto;padding:2px 14px 12px;max-width:1200px;margin:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#B9B9C2;font-size:13.5px;font-weight:700;padding:6px 2px;flex-shrink:0;letter-spacing:.2px}
+nav a.active{color:#fff;border-bottom:3px solid var(--gold)}
 .wrap{max-width:1200px;margin:auto;padding:16px 14px 90px}
 .sec{display:none}.sec.active{display:block}
 .card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
@@ -146,7 +151,6 @@ footer a{color:var(--gold)}
 <a class="wa" href="https://wa.me/256744512203">💬 Chat Us</a>
 <script>
 let songs=[];let users=JSON.parse(localStorage.getItem('bl_users')||'[]');let artists=JSON.parse(localStorage.getItem('bl_artists')||'[]');let notifs=JSON.parse(localStorage.getItem('bl_notifs')||'[]');let currentUser=JSON.parse(localStorage.getItem('bl_current')||'null');let db=null;let genreFilter='All';let azFilter='All';let timeFilter='week';let currentSongId=null;
-// --- ADMIN PUSH NOTIFICATION + SOUND ---
 function playAdminSound(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.setValueAtTime(880,ctx.currentTime);o.frequency.setValueAtTime(1320,ctx.currentTime+0.15);o.frequency.setValueAtTime(880,ctx.currentTime+0.3);g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.6);o.start();o.stop(ctx.currentTime+0.6)}catch(e){}}
 function sendAdminPush(title,body){playAdminSound();if('vibrate' in navigator){try{navigator.vibrate([200,100,200])}catch(e){}}if('Notification' in window && Notification.permission==='granted'){try{new Notification(title,{body:body,icon:'logo.png',tag:'biglife-admin'})}catch(e){}}}
 function enableAdminNotify(){if(!('Notification' in window)){alert('Your browser does not support notifications');return}Notification.requestPermission().then(p=>{if(p==='granted'){localStorage.setItem('bl_admin_notify','1');sendAdminPush('Big Life Admin','Notifications ON - You will hear a sound when someone registers or uploads');alert('Done! Notifications ON. Keep this tab open in background for sound.')}else{alert('Please Allow notifications in your phone settings')}})}
