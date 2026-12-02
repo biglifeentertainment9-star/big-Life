@@ -20,14 +20,26 @@
      data-client_id="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com"
      data-callback="handleCredentialResponse">
 </div>
-<div class="g_id_signin" data-type="standard"></div>
 
 <script>
 function handleCredentialResponse(response) {
-  console.log("Google token: " + response.credential);
   alert("Google login worked! Token received.");
 }
-</script>
+setTimeout(function(){
+  var all = document.querySelectorAll('*');
+  for(var i=0;i<all.length;i++){
+    if(all[i].textContent && all[i].textContent.includes('OR continue with Email')){
+      var btn = document.createElement('div');
+      btn.className = 'g_id_signin';
+      btn.setAttribute('data-type','standard');
+      all[i].after(btn);
+      if(window.google) google.accounts.id.renderButton(btn, {type:'standard'});
+      break;
+    }
+  }
+}, 2000);
+</scrit>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"Big Life Entertainment","description":"Uganda's Home of Music - Top Ugandan Artists and Songs. All artists can upload.","url":"https://biglifeentertainment9-star.github.io/","genre":["Afrobeat","Gospel","Dancehall","Hip Hop"],"address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
 </script>
