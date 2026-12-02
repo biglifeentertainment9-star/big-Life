@@ -367,3 +367,42 @@ async function adminDeleteUser(){
   location.reload();
 }
 </script>
+  <script>
+// MOVE GOOGLE BUTTON TO MIDDLE DOWN BELOW
+setTimeout(()=>{
+  // Find the Google button - it has "Continue as" text
+  const all = Array.from(document.querySelectorAll('button, div'));
+  const gBtn = all.find(el => el.innerText && el.innerText.includes('Continue as Keita'));
+  if(!gBtn) return;
+  
+  // Find Create Account yellow button
+  const createBtn = all.find(el => el.innerText && el.innerText.trim() === 'Create Account →' || el.innerText.includes('Create Account →'));
+  
+  // Style it centered
+  gBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:16px auto !important; width:90% !important; max-width:340px !important;';
+  
+  // Move it to down below, after Create Account button
+  if(createBtn && createBtn.parentNode){
+    createBtn.parentNode.insertBefore(gBtn, createBtn.nextSibling);
+  }
+}, 1500);
+</script>
+<script>
+// FORCE "Sign in with Google" - NEVER "Continue as Keita"
+setInterval(()=>{
+  const all = Array.from(document.querySelectorAll('button, div'));
+  const gBtn = all.find(el => el.innerText && el.innerText.includes('Continue as'));
+  if(!gBtn || gBtn.dataset.fixed) return;
+  gBtn.dataset.fixed = '1';
+  
+  // Create our own button that always says Sign in with Google
+  const newBtn = document.createElement('button');
+  newBtn.innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:20px;height:20px;background:#fff;border-radius:50%;padding:2px"> &nbsp; Sign in with Google';
+  newBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:16px auto !important; width:90% !important; max-width:340px !important; padding:12px !important; background:#fff !important; color:#000 !important; border:1px solid #ddd !important; border-radius:999px !important; font-weight:700 !important; font-size:15px !important; cursor:pointer;';
+  newBtn.onclick = ()=>{ gBtn.click(); };
+  
+  // Hide the old "Continue as Keita" button, show ours in same place
+  gBtn.style.display = 'none';
+  gBtn.parentNode.insertBefore(newBtn, gBtn);
+}, 1000);
+</script>
