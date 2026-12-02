@@ -422,3 +422,21 @@ setInterval(()=>{
   });
 }, 500);
 </script>
+<script>
+// PUT GOOGLE BUTTON BETWEEN TABS AND "OR continue with Email"
+setInterval(()=>{
+  const all = Array.from(document.querySelectorAll('button, div, p, span'));
+  const gBtn = all.find(el => el.innerText && el.innerText.trim() === 'Continue with Google');
+  if(!gBtn || gBtn.dataset.placed) return;
+  
+  // Find "OR continue with Email" text
+  const orText = all.find(el => el.innerText && el.innerText.includes('OR continue with Email') && el.children.length === 0);
+  if(!orText) return;
+  
+  gBtn.dataset.placed = '1';
+  gBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:12px auto !important; width:90% !important; max-width:340px !important;';
+  
+  // Put it RIGHT BEFORE the OR text = between tabs and OR
+  orText.parentNode.insertBefore(gBtn, orText);
+}, 1000);
+</script>
