@@ -440,3 +440,24 @@ setInterval(()=>{
   orText.parentNode.insertBefore(gBtn, orText);
 }, 1000);
 </script>
+<script>
+// REMOVE DUPLICATE "Continue with Google" - KEEP ONLY 1
+setInterval(()=>{
+  const all = Array.from(document.querySelectorAll('button, div, p, span, a'));
+  const copies = all.filter(el => el.innerText && el.innerText.trim() === 'Continue with Google');
+  if(copies.length <= 1) return;
+  // Keep the one with Google logo / button, delete the plain text ones
+  copies.forEach((el, i)=>{
+    if(i === 0) return; // keep first
+    // If it's plain text without G logo, remove it
+    if(!el.querySelector('img') && el.tagName !== 'BUTTON'){
+      el.remove();
+    }
+  });
+  // Also remove any second copy that is not the main button
+  const remaining = Array.from(document.querySelectorAll('button, div, p, span, a')).filter(el => el.innerText && el.innerText.trim() === 'Continue with Google');
+  if(remaining.length > 1){
+    for(let i=1; i<remaining.length; i++) remaining[i].remove();
+  }
+}, 1000);
+</script>
