@@ -269,3 +269,38 @@ localStorage.setItem = function(k,v){
 };
 console.log("Auto-sync ON");
 </script>
+<script>
+// ADMIN DELETE USER TOOL
+setTimeout(()=>{
+  const adminSec = document.querySelector('#adminPanel, .admin-panel, [id*="admin"]');
+  if(!adminSec || document.getElementById('delUserBox')) return;
+  const box = document.createElement('div');
+  box.id='delUserBox';
+  box.style.cssText='background:#fff;border:2px solid red;padding:12px;border-radius:10px;margin:12px 0';
+  box.innerHTML=`<h3 style="color:red;margin:0 0 8px">🗑️ Delete User</h3>
+  <input id="delEmail" placeholder="Type user email to delete" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px">
+  <button onclick="adminDeleteUser()" style="width:100%;padding:10px;background:red;color:#fff;border:0;border-radius:8px;font-weight:700">Delete This User</button>`;
+  adminSec.prepend(box);
+},2000);
+
+async function adminDeleteUser(){
+  const email = document.getElementById('delEmail').value.trim().toLowerCase();
+  if(!email) return alert('Type email first');
+  if(!confirm('Delete '+email+' permanently?')) return;
+  // 1. Delete from localStorage
+  try{
+    let users = JSON.parse(localStorage.getItem('bl_users')||'[]');
+    users = users.filter(u=> (u.email||'').toLowerCase()!==email);
+    localStorage.setItem('bl_users', JSON.stringify(users));
+    localStorage.removeItem('bl_user_'+email);
+  }catch(e){}
+  // 2. Delete from Firebase
+  try{
+    if(window.db){
+      await window.db.collection('users').doc(email).delete();
+    }
+  }catch(e){ console.log(e); }
+  alert('Deleted '+email);
+  location.reload();
+}
+</script>
