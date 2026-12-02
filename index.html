@@ -406,3 +406,19 @@ setInterval(()=>{
   gBtn.parentNode.insertBefore(newBtn, gBtn);
 }, 1000);
 </script>
+  <script>
+// REMOVE PASSWORD HINT TEXT FOREVER
+setInterval(()=>{
+  const all = document.querySelectorAll('p, div, span, small');
+  all.forEach(el=>{
+    if(el.innerText && el.innerText.trim() === 'Password: BigLife2026'){
+      el.style.display = 'none';
+      el.remove();
+    }
+    if(el.innerText && el.innerText.includes('Password: BigLife2026')){
+      // Only remove the small hint, not the whole card
+      if(el.children.length === 0) el.style.display = 'none';
+    }
+  });
+}, 500);
+</script>
