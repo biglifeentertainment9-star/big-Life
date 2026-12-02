@@ -304,3 +304,14 @@ async function adminDeleteUser(){
   location.reload();
 }
 </script>
+<script>
+// HIDE DELETE BOX UNTIL ADMIN UNLOCKED
+setInterval(()=>{
+  const box = document.getElementById('delUserBox');
+  if(!box) return;
+  const unlocked = !document.body.innerText.includes('Unlock Admin Panel');
+  // If still locked, hide box. If unlocked, show it.
+  const isLocked = document.body.innerText.includes('Unlock Admin Panel');
+  box.style.display = isLocked ? 'none' : 'block';
+}, 500);
+</script>
