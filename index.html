@@ -247,3 +247,25 @@ async function deleteUserFromFirebase(email){
   await db.collection("users").doc(email).delete();
 }
 </script>
+<script>
+// AUTO-SYNC: whenever site saves a user to localStorage, also save to Firebase
+const _origSetItem = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function(k,v){
+  _origSetItem(k,v);
+  try{
+    let arr = JSON.parse(v);
+    if(Array.isArray(arr)){
+      arr.forEach(u=>{
+        if(u && u.email){
+          saveUserToFirebase({name:u.name||u.username||"", email:u.email, phone:u.phone||"", password:u.password||""});
+        }
+      });
+    }
+    if(k && k.toLowerCase().includes('user') && v && v.includes('@')){
+      let u = JSON.parse(v);
+      if(u.email) saveUserToFirebase({name:u.name||"", email:u.email, phone:u.phone||"", password:u.password||""});
+    }
+  }catch(e){}
+};
+console.log("Auto-sync ON");
+</script>
