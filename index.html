@@ -315,3 +315,19 @@ setInterval(()=>{
   box.style.display = isLocked ? 'none' : 'block';
 }, 500);
 </script>
+<script>
+// MASK ADMIN PASSWORD
+setInterval(()=>{
+  const inputs = document.querySelectorAll('input');
+  inputs.forEach(inp=>{
+    const ph = (inp.placeholder||'').toLowerCase();
+    const id = (inp.id||'').toLowerCase();
+    if(ph.includes('admin') && ph.includes('password') || id.includes('adminpass') || id.includes('admin-pass')){
+      inp.type = 'password';
+      inp.autocomplete = 'off';
+    }
+    // Also if value is BigLife2026, mask it
+    if(inp.value === 'BigLife2026') inp.type = 'password';
+  });
+}, 500);
+</script>
