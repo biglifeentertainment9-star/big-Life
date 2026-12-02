@@ -147,7 +147,7 @@ footer a{color:var(--gold)}
 <label>Audio File — Any format, any size *</label><input type="file" id="uAudio" accept="audio/*,video/mp4,video/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.mp4,.webm">
 <label>Cover Art</label><input type="file" id="uCover" accept="image/*">
 <button class="btn" id="upBtn" onclick="uploadSong()">Submit For Approval →</button><p id="upMsg" style="margin-top:10px;color:green;font-weight:700"></p></div></div>
-<div id="admin-secret" class="sec"><h2>Admin</h2><br><div class="card" id="adminLoginBox" style="text-align:center"><div style="font-size:48px">👑</div><h3>Welcome Boss</h3><br><input type="password" id="aPass" placeholder="Admin Password" style="text-align:center"><button class="btn btnDark" onclick="adminLogin()">Unlock Admin Panel →</button><p style="font-size:12px;color:#888;margin-top:8px">Password: <b>BigLife2026</b></p></div>
+<div id="admin-secret" class="sec"><h2>Admin</h2><br><div class="card" id="adminLoginBox" style="text-align:center"><div style="font-size:48px">👑</div><h3>Welcome Boss</h3><br><input type="password" id="aPass" placeholder="Admin Password" style="text-align:center"><button class="btn btnDark" onclick="adminLogin()">Unlock Admin Panel →</button></div>
 <div class="card" id="adminPanel" style="display:none"><h3>Dashboard <span id="liveBadge"></span></h3><p id="adminStats" style="margin:8px 0"></p><button class="btn" onclick="enableAdminNotify()">🔔 Enable Admin Notifications + Sound</button><p style="font-size:12px;color:#666;margin:8px 0">Tap this ONCE on your phone. After that, when someone registers or uploads, you will get a notification in your phone's notification bar + ringtone, even if you are not inside the site.</p><button class="btn" onclick="refreshAdmin()">Refresh</button><br><br><h3>Notifications</h3><div id="adminNotifList"></div><h3 style="margin-top:14px">Pending Approvals</h3><div id="pendingList"></div><h3 style="margin-top:14px">Live Songs</h3><div id="liveList"></div><h3 style="margin-top:14px">Users</h3><div id="adminArtists"></div></div></div>
 </div>
 <footer><b style="font-size:18px">BIG LIFE ENTERTAINMENT</b><br>📱 WhatsApp: <a href="https://wa.me/256744512203">+256744512203</a> | ✉️ <a href="mailto:biglifeentertainment9@gmail.com">biglifeentertainment9@gmail.com</a><br>Promoting Ugandan Talent To The World 🌍<br><span id="secretFooter">© 2026 Big Life Entertainment. All Rights Reserved.</span></footer>
@@ -219,8 +219,6 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-
-// SAVE USER TO FIREBASE WHEN THEY SIGN UP
 async function saveUserToFirebase(user){
   try{
     await db.collection("users").doc(user.email).set({
@@ -233,16 +231,12 @@ async function saveUserToFirebase(user){
     console.log("Saved to Firebase");
   }catch(e){ console.log(e); }
 }
-
-// LOAD ALL USERS FOR ADMIN
 async function loadAllUsersForAdmin(){
   const snap = await db.collection("users").get();
   let users = [];
   snap.forEach(doc => users.push(doc.data()));
   return users;
 }
-
-// DELETE USER FROM FIREBASE
 async function deleteUserFromFirebase(email){
   await db.collection("users").doc(email).delete();
 }
@@ -282,19 +276,16 @@ setTimeout(()=>{
   <button onclick="adminDeleteUser()" style="width:100%;padding:10px;background:red;color:#fff;border:0;border-radius:8px;font-weight:700">Delete This User</button>`;
   adminSec.prepend(box);
 },2000);
-
 async function adminDeleteUser(){
   const email = document.getElementById('delEmail').value.trim().toLowerCase();
   if(!email) return alert('Type email first');
   if(!confirm('Delete '+email+' permanently?')) return;
-  // 1. Delete from localStorage
   try{
     let users = JSON.parse(localStorage.getItem('bl_users')||'[]');
     users = users.filter(u=> (u.email||'').toLowerCase()!==email);
     localStorage.setItem('bl_users', JSON.stringify(users));
     localStorage.removeItem('bl_user_'+email);
   }catch(e){}
-  // 2. Delete from Firebase
   try{
     if(window.db){
       await window.db.collection('users').doc(email).delete();
@@ -309,8 +300,6 @@ async function adminDeleteUser(){
 setInterval(()=>{
   const box = document.getElementById('delUserBox');
   if(!box) return;
-  const unlocked = !document.body.innerText.includes('Unlock Admin Panel');
-  // If still locked, hide box. If unlocked, show it.
   const isLocked = document.body.innerText.includes('Unlock Admin Panel');
   box.style.display = isLocked ? 'none' : 'block';
 }, 500);
@@ -326,7 +315,6 @@ setInterval(()=>{
       inp.type = 'password';
       inp.autocomplete = 'off';
     }
-    // Also if value is BigLife2026, mask it
     if(inp.value === 'BigLife2026') inp.type = 'password';
   });
 }, 500);
@@ -337,14 +325,11 @@ async function adminDeleteUser(){
   const email = document.getElementById('delEmail').value.trim().toLowerCase();
   if(!email) return alert('Type email first');
   if(!confirm('Delete '+email+' + their Artist profile permanently?')) return;
-  
-  // 1. localStorage - users
   try{
     let users = JSON.parse(localStorage.getItem('bl_users')||'[]');
     users = users.filter(u=> (u.email||'').toLowerCase()!==email);
     localStorage.setItem('bl_users', JSON.stringify(users));
   }catch(e){}
-  // 2. localStorage - artists
   try{
     let artists = JSON.parse(localStorage.getItem('bl_artists')||'[]');
     artists = artists.filter(a=> (a.email||'').toLowerCase()!==email && (a.name||'').toLowerCase()!=='keita designs ug');
@@ -353,7 +338,6 @@ async function adminDeleteUser(){
     allArtists = allArtists.filter(a=> (a.email||'').toLowerCase()!==email);
     localStorage.setItem('artists', JSON.stringify(allArtists));
   }catch(e){}
-  // 3. Firebase - users + artists
   try{
     if(window.db){
       await window.db.collection('users').doc(email).delete().catch(()=>{});
@@ -367,46 +351,7 @@ async function adminDeleteUser(){
   location.reload();
 }
 </script>
-  <script>
-// MOVE GOOGLE BUTTON TO MIDDLE DOWN BELOW
-setTimeout(()=>{
-  // Find the Google button - it has "Continue as" text
-  const all = Array.from(document.querySelectorAll('button, div'));
-  const gBtn = all.find(el => el.innerText && el.innerText.includes('Continue as Keita'));
-  if(!gBtn) return;
-  
-  // Find Create Account yellow button
-  const createBtn = all.find(el => el.innerText && el.innerText.trim() === 'Create Account →' || el.innerText.includes('Create Account →'));
-  
-  // Style it centered
-  gBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:16px auto !important; width:90% !important; max-width:340px !important;';
-  
-  // Move it to down below, after Create Account button
-  if(createBtn && createBtn.parentNode){
-    createBtn.parentNode.insertBefore(gBtn, createBtn.nextSibling);
-  }
-}, 1500);
-</script>
 <script>
-// FORCE "Sign in with Google" - NEVER "Continue as Keita"
-setInterval(()=>{
-  const all = Array.from(document.querySelectorAll('button, div'));
-  const gBtn = all.find(el => el.innerText && el.innerText.includes('Continue as'));
-  if(!gBtn || gBtn.dataset.fixed) return;
-  gBtn.dataset.fixed = '1';
-  
-  // Create our own button that always says Sign in with Google
-  const newBtn = document.createElement('button');
-  newBtn.innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:20px;height:20px;background:#fff;border-radius:50%;padding:2px"> &nbsp; Sign in with Google';
-  newBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:16px auto !important; width:90% !important; max-width:340px !important; padding:12px !important; background:#fff !important; color:#000 !important; border:1px solid #ddd !important; border-radius:999px !important; font-weight:700 !important; font-size:15px !important; cursor:pointer;';
-  newBtn.onclick = ()=>{ gBtn.click(); };
-  
-  // Hide the old "Continue as Keita" button, show ours in same place
-  gBtn.style.display = 'none';
-  gBtn.parentNode.insertBefore(newBtn, gBtn);
-}, 1000);
-</script>
-  <script>
 // REMOVE PASSWORD HINT TEXT FOREVER
 setInterval(()=>{
   const all = document.querySelectorAll('p, div, span, small');
@@ -416,48 +361,25 @@ setInterval(()=>{
       el.remove();
     }
     if(el.innerText && el.innerText.includes('Password: BigLife2026')){
-      // Only remove the small hint, not the whole card
       if(el.children.length === 0) el.style.display = 'none';
     }
   });
 }, 500);
 </script>
 <script>
-// PUT GOOGLE BUTTON BETWEEN TABS AND "OR continue with Email"
+// FINAL - 1 Google Button Only
 setInterval(()=>{
-  const all = Array.from(document.querySelectorAll('button, div, p, span'));
-  const gBtn = all.find(el => el.innerText && el.innerText.trim() === 'Continue with Google');
-  if(!gBtn || gBtn.dataset.placed) return;
-  
-  // Find "OR continue with Email" text
-  const orText = all.find(el => el.innerText && el.innerText.includes('OR continue with Email') && el.children.length === 0);
-  if(!orText) return;
-  
-  gBtn.dataset.placed = '1';
-  gBtn.style.cssText = 'display:flex !important; justify-content:center !important; align-items:center !important; margin:12px auto !important; width:90% !important; max-width:340px !important;';
-  
-  // Put it RIGHT BEFORE the OR text = between tabs and OR
-  orText.parentNode.insertBefore(gBtn, orText);
-}, 1000);
-</script>
-<script>
-// REMOVE DUPLICATE "Continue with Google" - KEEP ONLY 1
-setInterval(()=>{
-  const all = Array.from(document.querySelectorAll('button, div, p, span, a'));
-  const copies = all.filter(el => el.innerText && el.innerText.trim() === 'Continue with Google');
-  if(copies.length <= 1) return;
-  // Keep the one with Google logo / button, delete the plain text ones
-  copies.forEach((el, i)=>{
-    if(i === 0) return; // keep first
-    // If it's plain text without G logo, remove it
-    if(!el.querySelector('img') && el.tagName !== 'BUTTON'){
-      el.remove();
-    }
-  });
-  // Also remove any second copy that is not the main button
-  const remaining = Array.from(document.querySelectorAll('button, div, p, span, a')).filter(el => el.innerText && el.innerText.trim() === 'Continue with Google');
-  if(remaining.length > 1){
-    for(let i=1; i<remaining.length; i++) remaining[i].remove();
+  const btns = Array.from(document.querySelectorAll('button')).filter(b => b.innerText && b.innerText.includes('Continue with Google'));
+  if(btns.length > 1){
+    for(let i=1; i<btns.length; i++) btns[i].style.display = 'none';
   }
-}, 1000);
+  const real = btns[0];
+  if(real && !real.dataset.done){
+    const orEl = Array.from(document.querySelectorAll('*')).find(e => e.innerText && e.innerText.trim() === 'OR continue with Email' && e.children.length === 0);
+    if(orEl){
+      real.dataset.done = '1';
+      orEl.parentNode.insertBefore(real, orEl);
+    }
+  }
+}, 800);
 </script>
