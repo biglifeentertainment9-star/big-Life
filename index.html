@@ -15,31 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Big Life Entertainment - Uganda's Home of Music">
 <meta name="twitter:description" content="Stream & Download Top Ugandan Songs.">
-<script src="https://accounts.google.com/gsi/clientc" async defer></script>
-  <div id="g_id_onload"
-     data-client_id="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com"
-     data-callback="handleCredentialResponse">
-</div>
-
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 function handleCredentialResponse(response) {
-  alert("Google login worked! Token received.");
+  handleGoogleLogin(response);
 }
-setTimeout(function(){
-  var all = document.querySelectorAll('*');
-  for(var i=0;i<all.length;i++){
-    if(all[i].textContent && all[i].textContent.includes('OR continue with Email')){
-      var btn = document.createElement('div');
-      btn.className = 'g_id_signin';
-      btn.setAttribute('data-type','standard');
-      all[i].after(btn);
-      if(window.google) google.accounts.id.renderButton(btn, {type:'standard'});
-      break;
-    }
-  }
-}, 2000);
-</scrit>
-
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"Big Life Entertainment","description":"Uganda's Home of Music - Top Ugandan Artists and Songs. All artists can upload.","url":"https://biglifeentertainment9-star.github.io/","genre":["Afrobeat","Gospel","Dancehall","Hip Hop"],"address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
 </script>
@@ -148,7 +129,7 @@ footer a{color:var(--gold)}
 <div id="artists" class="sec"><div class="sectionTitle"><h2>Artists</h2><span>Big Life Family</span></div><div id="artistList" class="artistGrid"></div><div id="artistSector"></div></div>
 <div id="account" class="sec"><div class="sectionTitle"><h2>Account</h2><span>Big Life</span></div>
 <div class="card" id="accountFormBox"><div class="tabRow"><button class="tabBtn active" id="tabReg" onclick="gateTab('reg')">Create Account</button><button class="tabBtn" id="tabLog" onclick="gateTab('log')">Login</button></div><br>
-<div style="text-align:center;margin:10px 0"><div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com" data-callback="handleGoogleLogin" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="pill" data-logo_alignment="left"></div><p style="font-size:12px;color:#888;margin-top:8px">OR continue with Email</p></div>
+<div style="text-align:center;margin:10px 0"><div id="g_id_onload" data-client_id="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com" data-callback="handleCredentialResponse" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="pill" data-logo_alignment="left"></div><p style="font-size:12px;color:#888;margin-top:8px">OR continue with Email</p></div>
 <div id="gateReg"><input id="gName" placeholder="Full / Stage Name *"><input id="gEmail" placeholder="Email Address *"><input type="password" id="gPass" placeholder="Create Password *">
 <input id="gWhats" placeholder="WhatsApp e.g 256744512203 *"><input id="gLocation" placeholder="Location e.g Kampala *">
 <div id="gArtistExtra"><label>Profile Picture</label><input type="file" id="gPhoto" accept="image/*"><textarea id="gBio" placeholder="Bio *"></textarea></div>
