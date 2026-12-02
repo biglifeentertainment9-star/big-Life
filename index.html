@@ -204,3 +204,46 @@ let tapCount=0, tapTimer;
 document.getElementById('secretFooter').addEventListener('click',function(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,1500);if(tapCount>=3){tapCount=0;show('admin-secret',null);alert('Welcome Admin');}});
 loadSongs();
 </script></body></html>
+<!-- FIREBASE - CENTRAL USERS -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDtAEOGI7i2rS-RwdtCQmwv3ZQhsyUicA",
+  authDomain: "big-life-entertainment.firebaseapp.com",
+  projectId: "big-life-entertainment",
+  storageBucket: "big-life-entertainment.firebasestorage.app",
+  messagingSenderId: "761031490609",
+  appId: "1:761031490609:web:efee9bf2326c63e813e9163e1a",
+  measurementId: "G-TH2BTNLN1J"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// SAVE USER TO FIREBASE WHEN THEY SIGN UP
+async function saveUserToFirebase(user){
+  try{
+    await db.collection("users").doc(user.email).set({
+      name: user.name || "",
+      email: user.email || "",
+      phone: user.phone || "",
+      password: user.password || "",
+      createdAt: new Date().toISOString()
+    });
+    console.log("Saved to Firebase");
+  }catch(e){ console.log(e); }
+}
+
+// LOAD ALL USERS FOR ADMIN
+async function loadAllUsersForAdmin(){
+  const snap = await db.collection("users").get();
+  let users = [];
+  snap.forEach(doc => users.push(doc.data()));
+  return users;
+}
+
+// DELETE USER FROM FIREBASE
+async function deleteUserFromFirebase(email){
+  await db.collection("users").doc(email).delete();
+}
+</script>
