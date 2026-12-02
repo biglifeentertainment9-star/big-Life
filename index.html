@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFD700">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Big Life Entertainment - Ugandan Music, Artists, Songs Download | Kampala Uganda</title>
 <meta name="description" content="Big Life Entertainment - Uganda's Home of Music. Stream & Download Top Ugandan Songs, Afrobeat, Gospel, Dancehall. Discover New Ugandan Artists, and Upload Your Music.">
 <meta name="keywords" content="Big Life Entertainment, Ugandan music, download Ugandan songs, Afrobeat Uganda, Kampala music, Ugandan artists, Big Life Uganda, upload music Uganda">
 <meta name="author" content="Big Life Entertainment">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://biglifeentertainment9-star.github.io/">
+<link rel="canonical" href="https://biglifeentertainment9-star.github.io/big-Life/">
 <meta name="google-site-verification" content="V374Iwk0pgJnN04Rmzyk6mq4LupRjc60Kl8B7Ks3t74" />
 <meta property="og:title" content="Big Life Entertainment - Uganda's Home of Music">
 <meta property="og:description" content="Stream & Download Top Ugandan Songs. Discover New Artists. Upload Your Music.">
-<meta property="og:image" content="https://biglifeentertainment9-star.github.io/logo.png">
+<meta property="og:image" content="https://biglifeentertainment9-star.github.io/big-Life/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://biglifeentertainment9-star.github.io/">
+<meta property="og:url" content="https://biglifeentertainment9-star.github.io/big-Life/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Big Life Entertainment - Uganda's Home of Music">
 <meta name="twitter:description" content="Stream & Download Top Ugandan Songs.">
@@ -22,7 +25,7 @@ function handleCredentialResponse(response) {
 }
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"Big Life Entertainment","description":"Uganda's Home of Music - Top Ugandan Artists and Songs. All artists can upload.","url":"https://biglifeentertainment9-star.github.io/","genre":["Afrobeat","Gospel","Dancehall","Hip Hop"],"address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Big Life Entertainment","description":"Uganda's Home of Music - Top Ugandan Artists and Songs. All artists can upload.","url":"https://biglifeentertainment9-star.github.io/big-Life/","genre":["Afrobeat","Gospel","Dancehall","Hip Hop"],"address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
 </script>
 <style>
 :root{--black:#0B0B0F;--black2:#16161D;--gold:#FFC400;--gold2:#FFD84D;--white:#fff;--muted:#9A9AA5;--line:#23232E;--green:#1ED760;--red:#FF3B30;--radius:16px}
@@ -203,7 +206,13 @@ async function unpublish(id){let s=songs.find(x=>x.id==id);if(!s)return;s.status
 let tapCount=0, tapTimer;
 document.getElementById('secretFooter').addEventListener('click',function(){tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,1500);if(tapCount>=3){tapCount=0;show('admin-secret',null);alert('Welcome Admin');}});
 loadSongs();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>
 <!-- FIREBASE - CENTRAL USERS -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
