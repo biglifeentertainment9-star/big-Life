@@ -331,3 +331,39 @@ setInterval(()=>{
   });
 }, 500);
 </script>
+<script>
+// UPGRADED DELETE - Deletes User + Artist Profile
+async function adminDeleteUser(){
+  const email = document.getElementById('delEmail').value.trim().toLowerCase();
+  if(!email) return alert('Type email first');
+  if(!confirm('Delete '+email+' + their Artist profile permanently?')) return;
+  
+  // 1. localStorage - users
+  try{
+    let users = JSON.parse(localStorage.getItem('bl_users')||'[]');
+    users = users.filter(u=> (u.email||'').toLowerCase()!==email);
+    localStorage.setItem('bl_users', JSON.stringify(users));
+  }catch(e){}
+  // 2. localStorage - artists
+  try{
+    let artists = JSON.parse(localStorage.getItem('bl_artists')||'[]');
+    artists = artists.filter(a=> (a.email||'').toLowerCase()!==email && (a.name||'').toLowerCase()!=='keita designs ug');
+    localStorage.setItem('bl_artists', JSON.stringify(artists));
+    let allArtists = JSON.parse(localStorage.getItem('artists')||'[]');
+    allArtists = allArtists.filter(a=> (a.email||'').toLowerCase()!==email);
+    localStorage.setItem('artists', JSON.stringify(allArtists));
+  }catch(e){}
+  // 3. Firebase - users + artists
+  try{
+    if(window.db){
+      await window.db.collection('users').doc(email).delete().catch(()=>{});
+      const snap = await window.db.collection('artists').where('email','==',email).get();
+      snap.forEach(d=> d.ref.delete());
+      const snap2 = await window.db.collection('artists').where('name','==','Keita Designs Ug').get();
+      snap2.forEach(d=> d.ref.delete());
+    }
+  }catch(e){ console.log(e); }
+  alert('Deleted '+email+' + Artist profile');
+  location.reload();
+}
+</script>
