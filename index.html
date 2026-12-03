@@ -1,1 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIG LIFE - Music & Videos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0f;color:#fff;padding-bottom:80px}
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.95);backdrop-filter:blur(10px);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ff2d55}
+.topBtns{display:flex;gap:8px}
+.topBtns button{background:#1c1c26;color:#fff;border:1px solid #333;padding:8px 12px;border-radius:20px;cursor:pointer}
+.topBtns button.active{background:#ff2d55;border-color:#ff2d55}
+.searchBox{padding:12px 16px}
+.searchBox input{width:100%;padding:13px 16px;border-radius:25px;border:1px solid #333;background:#1c1c26;color:#fff;outline:none;font-size:15px}
+.navTabs{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+.navTabs button{white-space:nowrap;background:#1c1c26;color:#ccc;border:1px solid #333;padding:9px 16px;border-radius:20px;cursor:pointer}
+.navTabs button.active{background:#fff;color:#000}
+.section{padding:6px 16px 16px}
+.section h2{font-size:19px;margin:14px 0 10px}
+.section h2 span{color:#ff2d55}
+.hero{background:linear-gradient(135deg,#ff2d55,#7b00ff,#00c6ff);border-radius:20px;padding:22px;margin:12px 16px}
+.hero h1{font-size:28px;line-height:1.1}
+.hero p{margin:10px 0;opacity:.9}
+.hero button{background:#fff;color:#000;border:none;padding:11px 18px;border-radius:25px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1c1c26;border-radius:16px;overflow:hidden;border:1px solid #262637}
+.card img{width:100%;height:140px;object-fit:cover;background:#333}
+.cardBody{padding:10px}
+.cardBody b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardBody small{color:#aaa}
+.cardActions{display:flex;justify-content:space-between;margin-top:9px}
+.cardActions button{background:#2a2a3a;color:#fff;border:none;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+/* TIKTOK FEED */
+.tiktokWrap{padding:0 16px}
+.tiktokFeed{height:580px;overflow-y:scroll;scroll-snap-type:y mandatory;border-radius:20px;background:#000;border:1px solid #222}
+.tiktokFeed::-webkit-scrollbar{display:none}
+.tikCard{position:relative;height:580px;scroll-snap-align:start;background:#000;overflow:hidden}
+.tikCard video{width:100%;height:100%;object-fit:cover}
+.tikOverlay{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.tikOverlay b{font-size:16px}
+.tikOverlay p{font-size:13px;color:#ddd;margin:4px 0}
+.tikActions{position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:14px;z-index:5}
+.tikActions button{width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:20px;backdrop-filter:blur(5px);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.tikActions small{font-size:10px;display:block;margin-top:2px}
+.tikActions button.active{background:#ff2d55}
+/* UPLOAD */
+.uploadBox{background:#1c1c26;border:1px solid #262637;border-radius:20px;padding:16px;margin:12px 16px}
+.uploadBox h3{margin-bottom:10px}
+.uploadBox input,.uploadBox select,.uploadBox textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #333;background:#0f0f16;color:#fff;outline:none}
+.uploadBox button{width:100%;padding:13px;background:#ff2d55;color:#fff;border:none;border-radius:25px;font-weight:800;margin-top:8px;cursor:pointer}
+.hint{font-size:12px;color:#aaa;margin:2px 0 8px}
+.badge{display:inline-block;background:#ff2d55;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;margin-left:6px}
+footer{text-align:center;padding:24px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
 
+<header>
+<div class="logo">BIG <span>LIFE</span></div>
+<div class="topBtns">
+<button onclick="showSection('home')">🏠</button>
+<button onclick="showSection('videos')">🎬</button>
+<button onclick="showSection('upload')">⬆️ Upload</button>
+<button onclick="showSection('login')">👤</button>
+</div>
+</header>
+
+<div class="searchBox"><input id="searchInput" placeholder="🔍 Search songs, artists, videos..." oninput="doSearch()"></div>
+
+<div class="navTabs">
+<button class="active" onclick="filterGenre('All',this)">All</button>
+<button onclick="filterGenre('Afrobeat',this)">Afrobeat</button>
+<button onclick="filterGenre('Amapiano',this)">Amapiano</button>
+<button onclick="filterGenre('Dancehall',this)">Dancehall</button>
+<button onclick="filterGenre('Gospel',this)">Gospel</button>
+<button onclick="filterGenre('HipHop',this)">HipHop</button>
+</div>
+
+<div id="homeSection">
+<div class="hero">
+<h1>🔥 New Music.<br>New Videos.<br>New Stars.</h1>
+<p>Upload music & TikTok-style videos. Auto-publish instantly. No waiting.</p>
+<button onclick="showSection('upload')">+ Upload Now</button>
+</div>
+<div class="section">
+<h2>🔥 Trending Now <span>• This Week</span></h2>
+<div class="grid" id="trendingGrid"></div>
+<h2>🆕 New Releases</h2>
+<div class="grid" id="musicGrid"></div>
+<h2>🏆 Top Charts</h2>
+<div id="chartsList"></div>
+</div>
+</div>
+
+<div id="videosSection" style="display:none">
+<div class="section"><h2>🎬 BIG LIFE Videos <span>• Swipe Up Like TikTok</span></h2><p style="color:#aaa;font-size:13px">Swipe up / scroll to watch next video. Like, Follow, Comment, Share, Favorite on right side.</p></div>
+<div class="tiktokWrap"><div class="tiktokFeed" id="tiktokFeed"></div></div>
+</div>
+
+<div id="uploadSection" style="display:none">
+<div class="uploadBox">
+<h3>🎵 Upload Music</h3>
+<input id="songTitle" placeholder="Song Title *">
+<input id="artistName" placeholder="Artist Name *">
+<select id="songGenre"><option>Afrobeat</option><option>Amapiano</option><option>Dancehall</option><option>Gospel</option><option>HipHop</option></select>
+<label style="font-size:13px">Audio File - MP3 or WAV only - Max 10MB *</label>
+<input type="file" id="audioFile" accept=".mp3,.wav,audio/mpeg,audio/wav">
+<label style="font-size:13px">Cover Image (optional)</label>
+<input type="file" id="coverFile" accept="image/*">
+<button onclick="uploadSong()">Publish Song Instantly 🚀</button>
+<p class="hint" id="songMsg"></p>
+</div>
+<div class="uploadBox">
+<h3>🎬 Post Video <span class="badge">TikTok Style</span></h3>
+<input id="videoTitle" placeholder="Video Caption *">
+<input id="videoUser" placeholder="Your Name / Username *">
+<label style="font-size:13px">Video File - Max 50MB *</label>
+<input type="file" id="videoFile" accept="video/*">
+<button onclick="uploadVideo()">Post Video Instantly 🚀</button>
+<p class="hint" id="videoMsg"></p>
+<p class="hint">Videos publish instantly. Admin can remove any content anytime.</p>
+</div>
+</div>
+
+<div id="loginSection" style="display:none">
+<div class="uploadBox"><h3>👤 Login / Register</h3><input id="loginEmail" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button onclick="loginUser()">Login / Register</button><p class="hint">New user? We create account automatically.</p></div>
+</div>
+
+<footer id="secretFooter">© 2026 Big Life Entertainment</footer>
+
+<script>
+let allSongs=[]; let allVideos=[]; let currentGenre='All';
+function showSection(name){
+ document.getElementById('homeSection').style.display=name==='home'?'block':'none';
+ document.getElementById('videosSection').style.display=name==='videos'?'block':'none';
+ document.getElementById('uploadSection').style.display=name==='upload'?'block':'none';
+ document.getElementById('loginSection').style.display=name==='login'?'block':'none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function filterGenre(g,btn){currentGenre=g;document.querySelectorAll('.navTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSongs();}
+async function loadData(){
+ try{
+  let s=await fetch('/api/songs').then(r=>r.json()); allSongs=s;
+  let v=await fetch('/api/videos').then(r=>r.json()); allVideos=v;
+ }catch(e){ allSongs=[]; allVideos=[]; }
+ renderSongs(); renderVideos(); renderCharts();
+}
+function renderSongs(){
+ let list=allSongs.filter(s=>currentGenre==='All'||s.genre===currentGenre);
+ let html=list.map(s=>`<div class="card"><img src="${s.cover||'https://via.placeholder.com/400x300?text=BIG+LIFE'}"><div class="cardBody"><b>${s.title}</b><small>${s.artist} • ${s.genre||''}</small><div class="cardActions"><button onclick="likeSong('${s._id}')">❤️ ${s.likes||0}</button><button>▶️ ${s.plays||0}</button><button>⬇️ ${s.downloads||0}</button></div><div class="cardActions"><button onclick="followArtist('${s.artist}')">+ Follow</button><button onclick="playSong('${s.audio}')">▶️ Play</button></div></div></div>`).join('')||'<p style="color:#aaa">No songs yet. Be first to upload!</p>';
+ document.getElementById('musicGrid').innerHTML=html;
+ document.getElementById('trendingGrid').innerHTML=html;
+}
+function renderVideos(){
+ let html=allVideos.map(v=>`<div class="tikCard"><video src="${v.video}" loop muted playsinline onclick="this.paused?this.play():this.pause()"></video><div class="tikActions"><button onclick="followUser('${v.user}')">+<small>Follow</small></button><button onclick="likeVideo('${v._id}',this)">❤️<small>${v.likes||0}</small></button><button onclick="commentVideo('${v._id}')">💬<small>Comment</small></button><button onclick="shareVideo('${v._id}')">↗️<small>Share</small></button><button onclick="favVideo('${v._id}',this)">⭐<small>Save</small></button></div><div class="tikOverlay"><b>@${v.user}</b><p>${v.title}</p><p>❤️ ${v.likes||0} • 💬 ${v.comments?.length||0} • 👁️ ${v.views||0}</p></div></div>`).join('')||'<p style="padding:20px;color:#aaa">No videos yet. Be first to post!</p>';
+ document.getElementById('tiktokFeed').innerHTML=html;
+ // Auto-play first video
+ let first=document.querySelector('#tiktokFeed video'); if(first) first.play();
+}
+function renderCharts(){
+ let sorted=[...allSongs].sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,5);
+ document.getElementById('chartsList').innerHTML=sorted.map((s,i)=>`<div style="background:#1c1c26;padding:12px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between"><b>${i+1}. ${s.title} - ${s.artist}</b><span>▶️ ${s.plays||0}</span></div>`).join('')||'<p style="color:#aaa">No charts yet</p>';
+}
+async function uploadSong(){
+ let f=document.getElementById('audioFile').files[0];
+ if(!f) return alert('Choose audio file');
+ if(!/\.mp3$|\.wav$/i.test(f.name)) return alert('Only MP3 and WAV allowed!');
+ if(f.size>10*1024*1024) return alert('Audio must be max 10MB!');
+ document.getElementById('songMsg').innerText='Uploading...';
+ let fd=new FormData(); fd.append('title',document.getElementById('songTitle').value); fd.append('artist',document.getElementById('artistName').value); fd.append('genre',document.getElementById('songGenre').value); fd.append('audio',f);
+ let cf=document.getElementById('coverFile').files[0]; if(cf) fd.append('cover',cf);
+ let r=await fetch('/api/upload-song',{method:'POST',body:fd}); let d=await r.json();
+ document.getElementById('songMsg').innerText=d.message||'Published!'; if(d.success) loadData();
+}
+async function uploadVideo(){
+ let f=document.getElementById('videoFile').files[0];
+ if(!f) return alert('Choose video file');
+ if(f.size>50*1024*1024) return alert('Video must be max 50MB!');
+ document.getElementById('videoMsg').innerText='Uploading video...';
+ let fd=new FormData(); fd.append('title',document.getElementById('videoTitle').value); fd.append('user',document.getElementById('videoUser').value); fd.append('video',f);
+ let r=await fetch('/api/upload-video',{method:'POST',body:fd}); let d=await r.json();
+ document.getElementById('videoMsg').innerText=d.message||'Posted!'; if(d.success) {loadData(); showSection('videos');}
+}
+function doSearch(){ let q=document.getElementById('searchInput').value.toLowerCase(); if(!q) return renderSongs(); let filtered=allSongs.filter(s=>s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q)); document.getElementById('musicGrid').innerHTML=filtered.map(s=>`<div class="card"><div class="cardBody"><b>${s.title}</b><small>${s.artist}</small></div></div>`).join(''); }
+async function likeSong(id){ await fetch('/api/like-song/'+id,{method:'POST'}); loadData(); }
+async function likeVideo(id,btn){ await fetch('/api/like-video/'+id,{method:'POST'}); btn.classList.add('active'); loadData(); }
+async function followArtist(name){ alert('Following '+name+' - You will get notified when they upload!'); await fetch('/api/follow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target:name})}); }
+async function followUser(name){ alert('Following @'+name); }
+async function commentVideo(id){ let c=prompt('Write comment:'); if(c) await fetch('/api/comment-video/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:c})}); loadData(); }
+async function shareVideo(id){ let url=location.href+'#video-'+id; navigator.clipboard.writeText(url); alert('Link copied! Share it!'); }
+async function favVideo(id,btn){ btn.classList.add('active'); alert('Saved to Favorites ⭐'); }
+async function playSong(url){ let a=new Audio(url); a.play(); }
+async function loginUser(){ alert('Login saved!'); }
+loadData();
+</script>
+</body>
+</html>
