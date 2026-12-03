@@ -111,3 +111,108 @@ footer{background:var(--black);color:#fff;text-align:center;padding:24px 14px 12
 <footer><b style="font-size:18px">BIG LIFE ENTERTAINMENT</b><br>Phone: <a href="https://wa.me/256744512203">+256744512203</a> | Email: <a href="mailto:biglifeentertainment9@gmail.com">biglifeentertainment9@gmail.com</a><br><a href="#" onclick="show('about',null)">About</a> | <a href="#" onclick="show('about',null)">Contact</a><br>Music • Comedy • Dance • Showcase<br>Big Life Awards 2027 - Original Ugandan Award<br><span id="secretFooter">© 2026 Big Life Entertainment. All Rights Reserved.</span></footer>
 <div class="bottomNav"><div onclick="show('home',null)" class="active">Home<br>Home</div><div onclick="show('explore',null)">Explore<br>Explore</div><div onclick="show('reels',null)"><div class="plusBtn">+</div><br>Showcase</div><div onclick="show('inbox',null)">Inbox<br>Inbox</div><div onclick="show('account',null)">Me<br>Me</div></div>
 <a class="wa" href="https://wa.me/256744512203">Chat Us</a>
+  <script>
+function safeGet(k,f){try{let v=localStorage.getItem(k);if(!v) return f;let p=JSON.parse(v);return (p==null)?f:p}catch(e){return f}}
+function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function formatCount(n){n=n||0;if(n>=1000000) return (n/1000000).toFixed(1)+'M';if(n>=1000) return (n/1000).toFixed(1)+'K';return String(n)}
+let songs=[];let users=safeGet('bl_users',[]);let artists=safeGet('bl_artists',[]);let notifs=safeGet('bl_notifs',[]);let currentUser=safeGet('bl_current',null);let idb=null;let genreFilter='All';let azFilter='All';let timeFilter='week';let currentSongId=null;
+let comments=safeGet('bl_comments',{});let favs=safeGet('bl_favs',[]);let follows=safeGet('bl_follows',[]);let fanPoints=safeGet('bl_fanPoints',{});let alerts=safeGet('bl_alerts',[]);let awardVotes=safeGet('bl_awardVotes',{});let myAwardVotes=safeGet('bl_myAwardVotes',[]);
+let reels=safeGet('bl_reels',[]);let reelFilter='All';let reelTab='foryou';let reelComments=safeGet('bl_reelComments',{});let reelLikedBy=safeGet('bl_reelLikedBy',{});let reelSavedBy=safeGet('bl_reelSavedBy',{});let replyTo={};let reelObserver=null;
+function getYouTubeId(url){try{let m=String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);return m?m[1]:null}catch(e){return null}}
+function creatorPhoto(name){let a=artists.find(x=>(x.name||'').toLowerCase()==String(name||'').toLowerCase());return a?a.photo:'logo.png'}
+function creatorBio(name){let a=artists.find(x=>(x.name||'').toLowerCase()==String(name||'').toLowerCase());return a?a.bio:''}
+function followerCount(name){return follows.filter(f=>f==String(name||'').toLowerCase()).length}
+function creatorStats(name){let rs=reels.filter(r=>r.creator==name);let ap=rs.filter(r=>r.status=='approved');let likes=rs.reduce((a,r)=>a+(r.likes||0),0);let shares=rs.reduce((a,r)=>a+(r.shares||0),0);let saves=rs.reduce((a,r)=>a+(r.saves||0),0);let cm=0;rs.forEach(r=>{let list=reelComments[r.id]||[];cm+=list.length;list.forEach(c=>{cm+=(c.replies||[]).length})});let songLikes=0;songs.filter(s=>s.artist==name).forEach(s=>songLikes+=(s.likes||0));return{reels:ap.length,likes:likes+songLikes,shares:shares,saves:saves,comments:cm,followers:followerCount(name)}}
+function reelCommentCount(id){let list=reelComments[id]||[];let n=list.length;list.forEach(c=>n+=(c.replies||[]).length);return n}
+function reelMedia(r){
+  let yt=getYouTubeId(r.link||'');
+  if(r.videoUrl && String(r.videoUrl).startsWith('blob:')) return `<video src="${r.videoUrl}" loop playsinline preload="metadata" muted autoplay onclick="this.paused?this.play():this.pause()" style="background:#000"></video>`;
+  if(r.videoUrl && String(r.videoUrl).startsWith('data:')) return `<video src="${r.videoUrl}" loop playsinline preload="metadata" muted autoplay onclick="this.paused?this.play():this.pause()" style="background:#000"></video>`;
+  if(yt) return `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&autoplay=0" allowfullscreen></iframe>`;
+  if(r.link) return `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:#111"><div style="font-size:60px">▶</div><h3 style="margin:12px 0;color:#fff">${esc(r.title)}</h3><p style="color:#C9A227;font-weight:800">By ${esc(r.creator)}</p><button style="background:#C9A227;border:0;padding:14px 22px;border-radius:999px;font-weight:900;margin-top:14px;color:#000" onclick="window.open('${esc(r.link)}','_blank')">WATCH VIDEO</button></div>`;
+  return `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#fff"><div style="font-size:50px">▶</div><p style="margin-top:10px">${esc(r.title)}</p><p style="font-size:12px;color:#aaa">Video loading...</p></div>`;
+}
+function setReelTab(t,el){reelTab=t;document.querySelectorAll('.blTop span').forEach(s=>s.classList.remove('active'));if(el)el.classList.add('active');renderReels()}
+function toggleReelLike(id){
+  let name=currentUser?currentUser.name:'Guest';let key=String(id);if(!reelLikedBy[key]) reelLikedBy[key]=[];
+  let idx=reelLikedBy[key].indexOf(name);let r=reels.find(x=>x.id==id);if(!r) return;
+  if(idx>=0){reelLikedBy[key].splice(idx,1);r.likes=Math.max(0,(r.likes||0)-1);}else{reelLikedBy[key].push(name);r.likes=(r.likes||0)+1;fanPoints[r.creator]=(fanPoints[r.creator]||0)+1;safeSet('bl_fanPoints',fanPoints);}
+  safeSet('bl_reelLikedBy',reelLikedBy);safeSet('bl_reels',reels);renderReels();
+}
+function toggleReelSave(id){
+  let name=currentUser?currentUser.name:'Guest';let key=String(id);if(!reelSavedBy[key]) reelSavedBy[key]=[];
+  let idx=reelSavedBy[key].indexOf(name);let r=reels.find(x=>x.id==id);if(!r) return;
+  if(idx>=0){reelSavedBy[key].splice(idx,1);r.saves=Math.max(0,(r.saves||0)-1);alert('Removed from saved')}else{reelSavedBy[key].push(name);r.saves=(r.saves||0)+1;alert('Saved! Find it in Me > Saved')}
+  safeSet('bl_reelSavedBy',reelSavedBy);safeSet('bl_reels',reels);renderReels();
+}
+function shareReel(id){let r=reels.find(x=>x.id==id);if(!r) return;r.shares=(r.shares||0)+1;safeSet('bl_reels',reels);let txt=`Watch "${r.title}" by ${r.creator} on Big Life Entertainment - Uganda's Own Stage\nhttps://biglifeentertainment9-star.github.io/big-Life/`;if(navigator.share){navigator.share({title:r.title,text:txt,url:'https://biglifeentertainment9-star.github.io/big-Life/'}).catch(()=>{})}else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}renderReels()}
+function openReelComments(id){
+  let r=reels.find(x=>x.id==id);if(!r) return;let list=reelComments[id]||[];let box=document.getElementById('reelCommentsBox');
+  box.innerHTML=`<div class="commentSheet"><div style="display:flex;justify-content:space-between"><h3>${list.length} Comments • ${esc(r.title)}</h3><button class="smallBtn" onclick="document.getElementById('reelCommentsBox').innerHTML=''">Close</button></div><div style="margin-top:10px">${list.length?list.map((c,ci)=>`<div style="padding:10px 0;border-bottom:1px solid #eee"><b>${esc(c.name)}</b> <span style="color:#888;font-size:11px">${esc(c.time)}</span><br>${esc(c.text)}<br><button class="smallBtn" style="margin-top:6px" onclick="setReply(${id},${ci},'${esc(c.name)}')">Reply</button>${(c.replies||[]).map(rep=>`<div class="replyBox"><b>${esc(rep.name)}</b> <span style="color:#888;font-size:11px">${esc(rep.time)}</span><br>${esc(rep.text)}</div>`).join('')}</div>`).join(''):'<p style="color:#888">No comments yet. Be the first.</p>'}</div><div style="margin-top:10px"><input id="reelCommentInput" placeholder="Add a comment..."><button class="btn" onclick="addReelComment(${id})">Post Comment →</button></div></div>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+function setReply(reelId,commentIdx,name){replyTo[reelId]={idx:commentIdx,name:name};openReelComments(reelId);setTimeout(()=>{let i=document.getElementById('reelCommentInput');if(i) i.focus();},300)}
+function addReelComment(id){
+  let inp=document.getElementById('reelCommentInput');if(!inp) return;let txt=inp.value.trim();if(!txt){alert('Write a comment');return}
+  let name=currentUser?currentUser.name:'Guest';if(!reelComments[id]) reelComments[id]=[];
+  if(replyTo[id]!=null){let target=reelComments[id][replyTo[id].idx];if(target){if(!target.replies) target.replies=[];target.replies.push({name:name,text:txt,time:new Date().toLocaleString()});}replyTo[id]=null;}
+  else{reelComments[id].unshift({name:name,text:txt,time:new Date().toLocaleString(),replies:[]});}
+  safeSet('bl_reelComments',reelComments);fanPoints[name]=(fanPoints[name]||0)+5;safeSet('bl_fanPoints',fanPoints);openReelComments(id);
+}
+function filterReel(c,el){reelFilter=c;document.querySelectorAll('#reels .filters button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderReels()}
+function renderReels(){
+  let feed=document.getElementById('reelFeed');let empty=document.getElementById('emptyReels');if(!feed) return;
+  let list=reels.filter(r=>r.status=='approved'&&(reelFilter=='All'||r.cat==reelFilter||(reelFilter=='Comedy'&&r.cat && r.cat.includes('Comedy'))||(reelFilter=='Music'&&r.cat && r.cat.includes('Music'))||(reelFilter=='Dance'&&r.cat && r.cat.includes('Dance'))||(reelFilter=='Skit'&&r.cat && r.cat.includes('Skit'))));
+  if(reelTab=='following'){list=list.filter(r=>follows.includes(String(r.creator||'').toLowerCase()));}
+  if(reelTab=='friends'){list=list.filter(r=>follows.includes(String(r.creator||'').toLowerCase()));}
+  if(document.getElementById('statReels'))document.getElementById('statReels').textContent=reels.filter(r=>r.status=='approved').length+' Showcase Videos';
+  if(!list.length){feed.innerHTML='';if(empty)empty.style.display='block';}
+  else{if(empty)empty.style.display='none';
+  feed.innerHTML=list.map(r=>{
+    let me=currentUser?currentUser.name:'Guest';let liked=(reelLikedBy[String(r.id)]||[]).includes(me);let saved=(reelSavedBy[String(r.id)]||[]).includes(me);let isFol=isFollowing(r.creator);
+    return `<div class="showItem">${reelMedia(r)}
+    <div class="showActions">
+      <div style="display:flex;flex-direction:column;align-items:center"><img src="${creatorPhoto(r.creator)}" class="creatorAvatar" onclick="viewArtist('${esc(r.creator)}')"><button class="followPlus" onclick="toggleFollow('${esc(r.creator)}')">${isFol?'✓':'+'}</button></div>
+      <div style="text-align:center"><button class="showAct ${liked?'active':''}" onclick="toggleReelLike(${r.id})">${liked?'♥':'♡'}</button><div class="showCount">${formatCount(r.likes||0)}</div></div>
+      <div style="text-align:center"><button class="showAct" onclick="openReelComments(${r.id})">◐</button><div class="showCount">${formatCount(reelCommentCount(r.id))}</div></div>
+      <div style="text-align:center"><button class="showAct ${saved?'active':''}" onclick="toggleReelSave(${r.id})">▭</button><div class="showCount">${formatCount(r.saves||0)}</div></div>
+      <div style="text-align:center"><button class="showAct" onclick="shareReel(${r.id})">↗</button><div class="showCount">${formatCount(r.shares||0)}</div></div>
+      <div style="text-align:center"><button class="showAct" onclick="tipArtist('${esc(r.creator)}')">$</button><div class="showCount">Support</div></div>
+    </div>
+    <div class="showOverlay"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:16px;cursor:pointer" onclick="viewArtist('${esc(r.creator)}')">${esc(r.creator)}${artistBadge(r.creator)}</b><button class="smallBtn" style="background:var(--gold);color:#000;border:0;padding:6px 12px;font-weight:900" onclick="toggleFollow('${esc(r.creator)}')">${isFol?'Following':'Follow'}</button></div><p style="font-size:13px;color:#ddd;margin:4px 0">${esc(creatorBio(r.creator))||''}</p><p style="font-size:14px"><b>${esc(r.title)}</b></p><p style="font-size:12px;color:#C9A227">Big Life Showcase • ${esc(r.cat)} • ${esc(r.fileSize||'')}</p><div style="display:flex;gap:6px;margin-top:8px"><button class="smallBtn" style="background:var(--gold);font-weight:900;color:#000" onclick="openReelComments(${r.id})">Comments</button><button class="smallBtn" style="background:#fff;font-weight:900" onclick="show('explore',null)">Search: ${esc(r.title).slice(0,18)}</button></div></div></div>`
+  }).join('');setupAutoplay();}
+  let hr=document.getElementById('homeReels');if(hr){let top=reels.filter(r=>r.status=='approved').slice(0,3);hr.innerHTML=top.length?top.map(r=>`<div class="card" style="margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer" onclick="show('reels',null)"><div style="width:60px;height:60px;background:#000;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">▶</div><div style="flex:1"><b>${esc(r.title)}</b><br><span style="color:#888;font-size:13px">${esc(r.creator)} • ${esc(r.cat)} • ${formatCount(r.likes||0)} appreciations</span></div><b>▶</b></div>`).join(''):'<p>No Showcase videos yet.</p>'}
+  renderExplore();renderInbox();
+}
+function setupAutoplay(){
+  try{if(reelObserver) reelObserver.disconnect();}catch(e){}
+  let videos=document.querySelectorAll('#reelFeed video');
+  if(!('IntersectionObserver' in window)){videos.forEach(v=>{v.muted=true;v.play().catch(()=>{})});return;}
+  reelObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{let v=en.target;if(en.isIntersecting){v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else{v.pause()}})},{root:document.getElementById('reelFeed'),threshold:0.6});
+  videos.forEach(v=>reelObserver.observe(v));
+  if(videos[0]){videos[0].muted=false;videos[0].play().catch(()=>{videos[0].muted=true;videos[0].play().catch(()=>{})})}
+}
+async function postReel(){
+  if(!currentUser){alert('Login first');show('account',null);return}
+  let t=document.getElementById('rTitle').value.trim();if(!t){alert('Add Showcase Title');return}
+  let link=document.getElementById('rLink').value.trim();let file=document.getElementById('rFile').files[0];
+  if(!link && !file){alert('Paste video link OR choose video file (up to 100MB)');return}
+  document.getElementById('reelBtn').textContent='Uploading... Please wait...';
+  let fileSize='';
+  if(file){
+    if(file.size > 100*1024*1024){alert('Video too big! Maximum is 100MB.');document.getElementById('reelBtn').textContent='Submit to Showcase →';return;}
+    fileSize=(file.size/1024/1024).toFixed(1)+' MB';
+    document.getElementById('reelUploadProgress').textContent='Saving '+fileSize+' video... Do not close app.';
+  }
+  let reel={id:Date.now(),title:t,cat:document.getElementById('rCat').value,creator:currentUser.name,creatorEmail:currentUser.email,link:link,videoUrl:'',fileSize:fileSize,status:'pending',likes:0,shares:0,saves:0,date:new Date().toLocaleString()};
+  try{
+    if(file){await openDB();await dbReelPut({id:reel.id,blob:file});reel.hasBlob=true;reel.videoUrl=URL.createObjectURL(file);}
+  }catch(e){alert('Could not save video. Try a video link instead!');document.getElementById('reelBtn').textContent='Submit to Showcase →';return;}
+  reels.unshift(reel);safeSet('bl_reels',reels);addNotif('NEW SHOWCASE: "'+t+'" by '+currentUser.name);sendAdminPush('New Showcase Video','"'+t+'" by '+currentUser.name);
+  document.getElementById('reelBtn').textContent='Submit to Showcase →';document.getElementById('reelUploadProgress').textContent='';document.getElementById('reelMsg').textContent='Success! Sent to Admin.';
+  document.getElementById('rTitle').value='';document.getElementById('rLink').value='';document.getElementById('rFile').value='';
+  renderReels();adminRender();alert('Success! Showcase video sent to Admin!');
+}
+function approveReel(id){let r=reels.find(x=>x.id==id);if(!r) return;r.status='approved';safeSet('bl_reels',reels);addNotif('SHOWCASE APPROVED: "'+r.title+'" by '+r.creator);adminRender();renderReels();alert('Showcase Video Approved! Now Live!')}
+async function delReel(id){if(!confirm('Delete this video?'))return;reels=reels.filter(x=>x.id!=id);safeSet('bl_reels',reels);try{await openDB();await dbReelDel(id)}catch(e){}adminRender();renderReels();}
