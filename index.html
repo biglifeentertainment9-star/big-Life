@@ -486,6 +486,23 @@ footer.bl-footer{margin-top:52px;padding:0;background:#080e12;border-top:1px sol
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions button{font-size:10px;padding:8px 10px;border-radius:7px;border:1px solid #3b4b4b;background:#17272b;color:#dce5df;font-weight:800}.admin-actions button.danger{border-color:#754b48;color:#f0aaa1}
 .admin-song-row{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;background:#101c22;border:1px solid #26383b;border-radius:10px}.admin-song-row img{width:48px;height:48px;object-fit:cover;border-radius:7px}.admin-song-row .meta{flex:1;min-width:0}
 @media(max-width:600px){.about-points{grid-template-columns:1fr;gap:9px}.about-points div{padding:13px}.about-contact{align-items:flex-start;flex-direction:column}.footer-inner{grid-template-columns:1fr 1fr!important}.footer-brand{grid-column:1/-1}.footer-bottom{padding:15px 18px 22px!important}.admin-user-row{align-items:flex-start;flex-wrap:wrap}.admin-actions{width:100%;padding-left:52px}}
+
+/* V1 music player refinement: real accessible controls, no image-based play button */
+#siteToast{z-index:500}
+.player{padding:11px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,19,22,.98);border-top:1px solid var(--accent);}
+.playerTop{gap:10px;min-height:50px}
+.playerTop img{width:46px;height:46px;flex:0 0 46px;border-radius:7px;object-fit:cover}
+.playerTop .meta{min-width:0;flex:1}
+.playerTop .meta b{font-size:13px;line-height:1.35}
+.playerTop .meta span{font-size:11px}
+.playerControls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.playerBtn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#101619;border:0;font-size:17px;font-weight:900;box-shadow:none}
+.playerBtn:focus-visible,.playerSkip:focus-visible,.playerDownload:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.playerSkip{width:30px;height:34px;border:0;background:transparent;color:#e9eee9;font-size:14px;font-weight:800}
+.playerDownload{border:1px solid rgba(201,170,112,.55);background:transparent;color:var(--accent);border-radius:4px;padding:9px 10px;font-size:10px;font-weight:850;letter-spacing:.5px;flex-shrink:0}
+.playerSeek{display:block;width:100%;height:16px;margin:6px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
+.playerTime{margin-top:0;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.playerTop{gap:7px}.playerTop img{width:38px;height:38px;flex-basis:38px}.playerControls{gap:2px}.playerSkip{width:24px;font-size:12px}.playerBtn{width:36px;height:36px}.playerDownload{padding:8px 7px;font-size:9px}}
 </style>
 
 </head><body>
@@ -541,8 +558,23 @@ footer.bl-footer{margin-top:52px;padding:0;background:#080e12;border-top:1px sol
   <div class="footer-bottom"><span>© 2026 Big Life Entertainment. All rights reserved.</span><span>Discover · Stream · Download · Upload</span><button type="button" id="secretFooter" class="footer-secret" aria-label="Footer brand mark">Big Life. Big Sound. Big Future.</button><span class="site-version">BIG LIFE · V1</span></div>
 </footer>
 
-<div id="siteToast" class="site-toast" role="status" aria-live="polite"></div>\n<a class="wa" href="https://wa.me/256744512203">💬 Chat Us</a>
-<div class="player" id="player" style="display:none"><div class="playerTop"><img id="pCover" src="logo.png"><div class="meta"><b id="pTitle">No song playing</b><span id="pArtist">Big Life</span></div><button class="playerBtn" onclick="togglePlayer()">⏸</button><button class="smallBtn" onclick="downloadSong(curSongIdx)">Download</button><button class="smallBtn" onclick="nextSong()">Next ⏭</button></div><div class="playerProgress"><i id="pProg"></i></div><div class="playerTime"><span id="pCur">0:00</span><span id="pDur">0:00</span></div><audio id="mainAudio" ontimeupdate="updatePlayer()" onended="nextSong()"></audio></div>
+<div id="siteToast" class="site-toast" role="status" aria-live="polite"></div>
+<a class="wa" href="https://wa.me/256744512203">💬 Chat Us</a>
+<div class="player" id="player" style="display:none" aria-label="Music player">
+  <div class="playerTop">
+    <img id="pCover" src="logo.png" alt="Now playing cover art">
+    <div class="meta"><b id="pTitle">No song playing</b><span id="pArtist">Big Life</span></div>
+    <div class="playerControls">
+      <button class="playerSkip" type="button" onclick="previousSong()" aria-label="Previous track" title="Previous">|◀</button>
+      <button class="playerBtn" type="button" onclick="togglePlayer()" aria-label="Pause" title="Play or pause"><span id="playerPlayGlyph">Ⅱ</span></button>
+      <button class="playerSkip" type="button" onclick="nextSong()" aria-label="Next track" title="Next">▶|</button>
+    </div>
+    <button class="playerDownload" type="button" onclick="downloadSong(curSongIdx)">Download</button>
+  </div>
+  <input class="playerSeek" id="playerSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through track" oninput="seekPlayer(this.value)">
+  <div class="playerTime"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
+  <audio id="mainAudio" ontimeupdate="updatePlayer()" onended="nextSong()" onplay="syncPlayerButton(true)" onpause="syncPlayerButton(false)"></audio>
+</div>
 <div class="drawer" id="commentDrawer" aria-hidden="true" style="display:none"><div class="cmtHead"><b id="cmtCount">0 comments</b><button onclick="closeDrawer()">✕</button></div><div id="commentList"></div><div class="cmtInputBar"><input id="commentInput" placeholder="Add comment..."><button class="btn" style="width:auto;padding:10px 18px" onclick="addComment()">Post</button></div></div>
 </div>
 <section id="welcomeGate" aria-label="Big Life account access">
@@ -656,11 +688,42 @@ function followArtist(n){if(follows.includes(n))follows=follows.filter(x=>x!==n)
 function likeSong(ri,btn){let key='s'+ri;if(likes.includes(key)){likes=likes.filter(x=>x!==key);songs[ri].likes=Math.max(0,(songs[ri].likes||1)-1);}else{likes.push(key);songs[ri].likes=(songs[ri].likes||0)+1;}save();renderHome();renderDiscover();renderSongs();if(curSongIdx===ri)openSong(ri);}
 function saveSong(ri,btn){let key='s'+ri;if(saved.includes(key)){saved=saved.filter(x=>x!==key);alert('Removed from saved');}else{saved.push(key);alert('Saved ❤️');}save();renderHome();renderDiscover();}
 async function downloadSong(ri){if(ri===null||ri===undefined) return alert('Choose a song to download.');let s=songs[ri];if(!s) return;try{await openDB();let blob=await dbGet(s.fileId);if(!blob) return alert('File not found - please re-upload this song (old songs used temporary links)');let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=s.title+' - '+s.artist+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);s.downloads=(s.downloads||0)+1;save();renderHome();renderDiscover();renderSongs();siteToast('Your download is ready: '+s.title);}catch(e){alert('Download failed - try again');}}
-function playSong(ri){let s=songs[ri];if(!s||!s.url)return alert('Song file not found - please re-upload (old songs used temporary links)');curSongIdx=ri;s.plays=(s.plays||0)+1;save();let a=document.getElementById('mainAudio');a.src=s.url;a.play();document.getElementById('player').style.display='block';document.body.classList.add('is-playing');document.getElementById('pTitle').textContent=s.title;document.getElementById('pArtist').textContent=s.artist;document.getElementById('pCover').src=s.cover||'logo.png';document.querySelector('#player .playerBtn').textContent='⏸';renderSongs();renderHome();renderChart();}
-function togglePlayer(){let a=document.getElementById('mainAudio');if(a.paused){a.play();document.querySelector('#player .playerBtn').textContent='⏸';}else{a.pause();document.querySelector('#player .playerBtn').textContent='▶';}}
-function nextSong(){if(songs.length===0)return;let nxt=(curSongIdx===null?0:curSongIdx+1)%songs.length;playSong(nxt);}
+async function playSong(ri){
+ let s=songs[ri];if(!s)return;
+ const a=document.getElementById('mainAudio');
+ try{
+  if(!s.url){
+   await openDB();
+   const blob=s.fileId?await dbGet(s.fileId):null;
+   if(!blob){siteToast('This audio file is unavailable. Please contact Big Life support.');return;}
+   s.url=URL.createObjectURL(blob);
+  }
+  curSongIdx=ri;
+  a.src=s.url;
+  document.getElementById('player').style.display='block';
+  document.body.classList.add('is-playing');
+  document.getElementById('pTitle').textContent=s.title||'Unknown track';
+  document.getElementById('pArtist').textContent=s.artist||'Big Life';
+  document.getElementById('pCover').src=s.cover||'logo.png';
+  const seek=document.getElementById('playerSeek');if(seek)seek.value=0;
+  await a.play();
+  s.plays=(s.plays||0)+1;save();
+  renderSongs();renderHome();renderChart();
+ }catch(e){siteToast('Unable to play this track. Please try again.');}
+}
+function syncPlayerButton(playing){
+ const b=document.getElementById('playerPlayGlyph');const btn=document.querySelector('#player .playerBtn');
+ if(b)b.textContent=playing?'Ⅱ':'▶';if(btn)btn.setAttribute('aria-label',playing?'Pause':'Play');
+}
+async function togglePlayer(){
+ const a=document.getElementById('mainAudio');
+ try{if(a.paused){await a.play();syncPlayerButton(true);}else{a.pause();syncPlayerButton(false);}}catch(e){siteToast('Tap play again to start the track.');}
+}
+function previousSong(){if(songs.length===0)return;if(document.getElementById('mainAudio').currentTime>3){document.getElementById('mainAudio').currentTime=0;return;}let prev=(curSongIdx===null?0:(curSongIdx-1+songs.length)%songs.length);playSong(prev);}
+function nextSong(){if(songs.length===0)return;let nxt=(curSongIdx===null?0:(curSongIdx+1)%songs.length);playSong(nxt);}
+function seekPlayer(value){const a=document.getElementById('mainAudio');if(a.duration&&isFinite(a.duration))a.currentTime=(Number(value)/1000)*a.duration;}
 function fmt(t){if(!t||isNaN(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
-function updatePlayer(){let a=document.getElementById('mainAudio');if(a.duration){document.getElementById('pProg').style.width=(a.currentTime/a.duration*100)+'%';document.getElementById('pCur').textContent=fmt(a.currentTime);document.getElementById('pDur').textContent=fmt(a.duration);}}
+function updatePlayer(){let a=document.getElementById('mainAudio');if(a.duration){let pct=(a.currentTime/a.duration*100);document.getElementById('pProg').style.width=pct+'%';let seek=document.getElementById('playerSeek');if(seek&&document.activeElement!==seek)seek.value=Math.round(pct*10);document.getElementById('pCur').textContent=fmt(a.currentTime);document.getElementById('pDur').textContent=fmt(a.duration);}}
 function doSearch(){let q=document.getElementById('q').value.toLowerCase().trim();if(!q)return;let res=songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('searchResults').classList.add('active');document.getElementById('searchInfo').textContent=res.length+' result(s)';document.getElementById('searchList').innerHTML=res.map(s=>`<div class="songRow" onclick="openSong(${songs.indexOf(s)})"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div></div>`).join('')||'<p class="empty">No results.</p>';}
 function openSong(i){curSongIdx=i;let s=songs[i];if(!s)return;document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('songdetail').classList.add('active');document.getElementById('songDetailContent').innerHTML=`<div class="card song-detail-premium"><img src="${s.cover||'logo.png'}" alt="${esc(s.title)} cover artwork" class="detail-art" onerror="this.src='logo.png'"><div class="detail-copy"><span class="eyebrow">BIG LIFE RELEASE</span><h2>${esc(s.title)}</h2><p class="detail-artist" onclick="openProfile('${esc(s.artist)}')">${esc(s.artist)}</p><p class="detail-meta">${esc(s.genre)} · ${(s.plays||0).toLocaleString()} plays · ${(s.downloads||0).toLocaleString()} downloads</p><p class="detail-description">${esc(s.bio||'Discover this release on Big Life Entertainment.')}</p><div class="detail-actions"><button class="btn" onclick="playSong(${i})">Play track ▶</button><button class="btn download-primary" onclick="downloadSong(${i})">Download</button></div></div></div>`;window.scrollTo(0,0);}
 function gateTab(t){document.getElementById('tabReg').classList.toggle('active',t==='reg');document.getElementById('tabLog').classList.toggle('active',t==='log');document.getElementById('gateReg').style.display=t==='reg'?'block':'none';document.getElementById('gateLog').style.display=t==='log'?'block':'none';}
