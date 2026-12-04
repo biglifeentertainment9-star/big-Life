@@ -613,6 +613,17 @@ footer a{color:#ffbd56}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Google sign-in: neutral button, never render a remembered account identity in the page */
+.bl-google-button{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:13px;
+ background:#fff!important;color:#202124!important;border:1px solid #dadce0!important;border-radius:9px!important;
+ font-size:15px!important;font-weight:650!important;letter-spacing:0!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;cursor:pointer}
+.bl-google-button:hover{background:#f7f8f8!important;box-shadow:0 2px 5px rgba(0,0,0,.18)!important}
+.bl-google-mark{font-family:Arial,sans-serif;font-size:23px;font-weight:800;line-height:1;
+ background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);color:transparent;background-clip:text;-webkit-background-clip:text}
+#googleBtnWrap,#welcomeGoogleBtn{width:100%;display:block}
+#googleErr,#welcomeGoogleErr{min-height:16px}
+
 </style>
 
 </head><body>
@@ -639,7 +650,7 @@ footer a{color:#ffbd56}
 <div class="upload-layout">
 <div class="upload-guidance"><h3>Before you upload</h3><p>Give listeners everything they need to discover your release.</p><div class="guide-item"><b>Song details</b><span>Use the official title and choose the closest genre.</span></div><div class="guide-item"><b>Audio file</b><span>Upload a clear MP3, WAV or supported audio file. Maximum 20 MB for this browser version.</span></div><div class="guide-item"><b>Cover artwork</b><span>Use artwork you own or have permission to publish.</span></div><div class="upload-note"><b>Artist support</b><br>Need help with a release? Contact the Big Life team on WhatsApp.</div></div>
 <div class="upload-form-wrap">
-<div id="uploadLocked" class="card upload-card locked-card"><div class="upload-icon">♫</div><h3>Creator access</h3><p>Anyone can explore and download music for free. Create a free Big Life account or log in when you are ready to upload a song.</p><button class="btn" onclick="show('account',null)">Sign up to upload →</button></div>
+<div id="uploadLocked" class="card upload-card locked-card"><div class="upload-icon">♫</div><h3>Creator access</h3><p>Uploading is reserved for signed-in Big Life members. Create a free account or log in to unlock the song submission form. You can still explore music without signing in.</p><button class="btn" onclick="show('account',null)">Sign up to upload →</button></div>
 <div id="uploadForm" style="display:none"><div class="card upload-card"><div class="form-heading"><div><span class="eyebrow">NEW RELEASE</span><h3>Song submission</h3></div><span class="free-pill">FREE UPLOAD</span></div><label>Song title <strong>*</strong></label><input id="uTitle" placeholder="Enter the official song title" autocomplete="off"><label>Artist / group name <strong>*</strong></label><input id="uArtist" placeholder="Enter the artist or group name" autocomplete="off"><label>Music genre</label><select id="uGenre"><option>Afrobeat</option><option>Amapiano</option><option>Dancehall</option><option>Gospel</option><option>HipHop</option><option>R&B</option><option>Zouk</option><option>Other</option></select><label>About this song</label><textarea id="uBio" placeholder="Tell listeners about the song, its story or inspiration..."></textarea><label>Audio file <strong>*</strong></label><input type="file" id="uAudio" accept="audio/*,.mp3,.wav,.m4a"><small class="field-hint">MP3 / WAV / M4A · Maximum 20 MB</small><label>Cover artwork <strong>*</strong></label><input type="file" id="uCover" accept="image/*"><small class="field-hint">Square artwork is recommended.</small><button class="btn upload-publish" id="upBtnSong" onclick="uploadSong()">Publish song <span>→</span></button><p id="upMsg" style="margin-top:10px;color:#27c78b;font-weight:700"></p><p class="form-terms">Only upload music and artwork you have the rights to share.</p></div></div>
 </div></div></div>
 <div id="about" class="sec">
@@ -851,10 +862,24 @@ function openProfile(name,navigate=true){
  document.getElementById('profileSection').innerHTML=`<div class="profTop"><div class="profAvatar">${isOwn&&currentUser&&currentUser.avatar?`<img src="${esc(currentUser.avatar)}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((name||'H')[0])}</div><h3 style="margin-top:8px">${esc(name)}</h3><p class="profile-handle">@${esc((name||'member').toLowerCase().replace(/\s/g,''))} · ${isOwn?'Big Life Member':'Artist Profile'}</p>${followBlock}<div style="margin-top:18px;text-align:left"><h4>${isOwn?'Your uploads':'Songs by '+esc(name)}</h4><div style="margin-top:8px">${myS.map(s=>`<div class="songRow" onclick="playSong(${songs.indexOf(s)})"><img src="${s.cover||'logo.png'}"><div class="meta"><b>${esc(s.title)}</b><span>${s.plays||0} plays</span></div><button class="playBtn">▶</button></div>`).join('')||(isOwn?'<p class="empty">No uploads yet. You can enjoy Big Life as a listener, or upload music whenever you are ready.</p>':'<p class="empty">No songs yet.</p>')}</div></div></div>`;
  const form=document.getElementById('accountFormBox');if(form)form.style.display='none';
 }
-function signOut(){currentUser=null;localStorage.removeItem('bl_current');document.getElementById('profileSection').innerHTML='';show('home',null);renderHome();renderAccount();renderUpload();}
+function signOut(){
+ currentUser=null;
+ localStorage.removeItem('bl_current');
+ try{if(window.google&&google.accounts&&google.accounts.id){google.accounts.id.disableAutoSelect();google.accounts.id.cancel();}}catch(e){}
+ const profile=document.getElementById('profileSection');if(profile)profile.innerHTML='';
+ ['gName','gEmail','gPass','gWhats','gLocation','gBio','glEmail','glPass','welcomeName','welcomeEmail','welcomePassword','welcomeWhats','welcomeLocation','welcomeLoginEmail','welcomeLoginPassword'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+ const ge=document.getElementById('googleErr');if(ge)ge.textContent='';
+ const we=document.getElementById('welcomeGoogleErr');if(we)we.textContent='';
+ show('home',null);renderHome();renderAccount();renderUpload();
+}
 function renderAccount(){let logged=!!currentUser;document.getElementById('accountFormBox').style.display=logged?'none':'block';if(logged&&currentUser){openProfile(currentUser.name,false);document.getElementById('profileSection').insertAdjacentHTML('beforeend',`<div class=\"account-summary\"><div><strong>${esc(currentUser.name)}</strong><span>${esc(currentUser.email||'')}</span></div><button class=\"account-signout\" onclick=\"signOut()\">Sign out</button></div>`);}else{document.getElementById('profileSection').innerHTML='';}let myS=songs.filter(s=>logged&&s.artist===currentUser.name);document.getElementById('mySongsList').innerHTML=myS.length?myS.map(s=>`<div class="songRow"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${s.plays||0} plays • ${s.downloads||0} downloads</span></div><button class="smallBtn" onclick="downloadSong(${songs.indexOf(s)})">Download</button></div>`).join(''):'<p class="empty">No uploads yet. Uploading is optional — you can use Big Life to enjoy music too.</p>';initGoogle();}
-function renderUpload(){if(!currentUser){document.getElementById('uploadLocked').style.display='block';document.getElementById('uploadForm').style.display='none';}else{document.getElementById('uploadLocked').style.display='none';document.getElementById('uploadForm').style.display='block';let artist=document.getElementById('uArtist');if(artist&&!artist.value)artist.value=currentUser.name;}}
-async function uploadSong(){if(uploading)return;if(!currentUser)return show('account',null);if(currentUser.status==='blocked')return alert('This account is restricted. Contact Big Life support.');let t=document.getElementById('uTitle').value.trim();let artistName=document.getElementById('uArtist').value.trim();let f=document.getElementById('uAudio').files[0];let cov=document.getElementById('uCover').files[0];if(!t||!artistName||!f)return alert('Add song title, artist name and audio file');if(!cov)return alert('Add Cover Art - fans need to see you!');if(f.size>20*1024*1024)return alert('Audio too big! Max 20MB');if(songs.find(s=>s.title.toLowerCase()===t.toLowerCase()&&s.artist===currentUser.name))return alert('You already uploaded this song!');uploading=true;let btn=document.getElementById('upBtnSong');btn.disabled=true;btn.textContent='Uploading... Please wait';try{await openDB();let fid='song_'+Date.now();await dbPut(fid,f);let url=URL.createObjectURL(f);let cid='cover_'+Date.now();await dbPut(cid,cov);let cover=URL.createObjectURL(cov);songs.unshift({title:t,artist:artistName,genre:document.getElementById('uGenre').value,bio:document.getElementById('uBio').value,url,cover,fileId:fid,coverId:cid,plays:0,likes:0,downloads:0});save();notifyAdminEvent('New song uploaded',t+' by '+artistName+' was submitted.');document.getElementById('upMsg').textContent='Published! 🎉';document.getElementById('uTitle').value='';document.getElementById('uBio').value='';renderHome();renderSongs();show('home',null);}catch(e){alert('Upload failed - storage full, try smaller file');}uploading=false;btn.disabled=false;btn.textContent='Publish Song →';}
+function renderUpload(){
+ const allowed=!!(currentUser&&currentUser.email&&currentUser.status!=='blocked');
+ document.getElementById('uploadLocked').style.display=allowed?'none':'block';
+ document.getElementById('uploadForm').style.display=allowed?'block':'none';
+ if(allowed){let artist=document.getElementById('uArtist');if(artist&&!artist.value)artist.value=currentUser.name;}
+}
+async function uploadSong(){if(uploading)return;if(!currentUser||!currentUser.email){renderUpload();siteToast('Create an account or log in to upload music.');show('account',null);return;}if(currentUser.status==='blocked'){renderUpload();return alert('This account is restricted. Contact Big Life support.');}let t=document.getElementById('uTitle').value.trim();let artistName=document.getElementById('uArtist').value.trim();let f=document.getElementById('uAudio').files[0];let cov=document.getElementById('uCover').files[0];if(!t||!artistName||!f)return alert('Add song title, artist name and audio file');if(!cov)return alert('Add Cover Art - fans need to see you!');if(f.size>20*1024*1024)return alert('Audio too big! Max 20MB');if(songs.find(s=>s.title.toLowerCase()===t.toLowerCase()&&s.artist===currentUser.name))return alert('You already uploaded this song!');uploading=true;let btn=document.getElementById('upBtnSong');btn.disabled=true;btn.textContent='Uploading... Please wait';try{await openDB();let fid='song_'+Date.now();await dbPut(fid,f);let url=URL.createObjectURL(f);let cid='cover_'+Date.now();await dbPut(cid,cov);let cover=URL.createObjectURL(cov);songs.unshift({title:t,artist:artistName,genre:document.getElementById('uGenre').value,bio:document.getElementById('uBio').value,url,cover,fileId:fid,coverId:cid,plays:0,likes:0,downloads:0});save();notifyAdminEvent('New song uploaded',t+' by '+artistName+' was submitted.');document.getElementById('upMsg').textContent='Published! 🎉';document.getElementById('uTitle').value='';document.getElementById('uBio').value='';renderHome();renderSongs();show('home',null);}catch(e){alert('Upload failed - storage full, try smaller file');}uploading=false;btn.disabled=false;btn.textContent='Publish Song →';}
 function clearDuplicates(){let seen={};let before=songs.length;songs=songs.filter(s=>{let k=(s.title+'|'+s.artist).toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true;});save();renderSongs();renderChart();alert('Removed '+(before-songs.length)+' duplicate songs!');}
 function renderMsgs(){let list=document.getElementById('smsList');if(!notifs.length){list.innerHTML='<p class="empty">No messages.</p>';return;}list.innerHTML=notifs.map((n,i)=>`<div class="smsHeader" onclick="openThread(${i})"><div class="smsAvatar">${esc((n.from||'B')[0])}</div><div style="flex:1"><b>${esc(n.from||'Big Life')}</b><p style="color:#aaa;font-size:13px">${esc(n.text||'').slice(0,60)}</p></div></div>`).join('');document.getElementById('bellDot').textContent=notifs.length;document.getElementById('bellDot').style.display=notifs.length?'block':'none';updateNotifStatus();}
 function openThread(i){let n=notifs[i];document.getElementById('smsList').style.display='none';document.getElementById('smsThread').style.display='block';document.getElementById('threadHeader').innerHTML=`<b>${esc(n.from||'Big Life')}</b>`;document.getElementById('threadMsgs').innerHTML=`<div class="smsBubble">${esc(n.text)}</div>`;}
@@ -866,20 +891,72 @@ function openComments(i,type){curCommentSong=i;curCommentType=type;document.getE
 function addComment(){let v=document.getElementById('commentInput').value.trim();if(!v)return;let key=curCommentType+curCommentSong;if(!comments[key])comments[key]=[];comments[key].push({name:currentUser?currentUser.name:'Guest',text:v,time:'now'});save();document.getElementById('commentInput').value='';openComments(curCommentSong,curCommentType);renderHome();renderDiscover();}
 function closeDrawer(){document.getElementById('commentDrawer').style.display='none';}
 function initGoogle(){
- if(!window.google||!google.accounts||!google.accounts.id)return;
+ const ids=[['welcomeGoogleBtn','welcomeGoogleErr'],['googleBtnWrap','googleErr']];
+ ids.forEach(([wrapId,errorId])=>{
+  const wrap=document.getElementById(wrapId);
+  if(!wrap||wrap.dataset.rendered==='yes')return;
+  wrap.innerHTML='<button type="button" class="bl-google-button" onclick="startGoogleSignIn()"><span class="bl-google-mark">G</span><span>Continue with Google</span></button>';
+  wrap.dataset.rendered='yes';
+ });
+}
+let blGoogleTokenClient=null;
+function startGoogleSignIn(){
+ const err=document.getElementById('googleErr')||document.getElementById('welcomeGoogleErr');
+ if(!window.google||!google.accounts||!google.accounts.oauth2){
+  if(err)err.textContent='Google sign-in is still loading. Please try again in a moment.';
+  return;
+ }
  try{
-  google.accounts.id.initialize({client_id:CLIENT_ID,callback:handleCredentialResponse,auto_select:false,use_fedcm_for_prompt:false});
-  [['welcomeGoogleBtn','welcomeGoogleErr'],['googleBtnWrap','googleErr']].forEach(([wrapId,errorId])=>{
-   const wrap=document.getElementById(wrapId);if(!wrap||wrap.dataset.rendered==='yes')return;
-   google.accounts.id.renderButton(wrap,{type:'standard',theme:'filled_black',size:'large',width:Math.min(360,wrap.clientWidth||340),text:'signup_with',shape:'rectangular',logo_alignment:'left'});
-   wrap.dataset.rendered='yes';
-  });
+  if(!blGoogleTokenClient){
+   blGoogleTokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:CLIENT_ID,
+    scope:'openid email profile',
+    callback:async(tokenResponse)=>{
+     const errorTarget=document.getElementById('googleErr')||document.getElementById('welcomeGoogleErr');
+     if(tokenResponse.error||!tokenResponse.access_token){
+      if(errorTarget)errorTarget.textContent='Google sign-in was cancelled or could not be completed.';
+      return;
+     }
+     try{
+      const response=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{
+       headers:{Authorization:'Bearer '+tokenResponse.access_token}
+      });
+      if(!response.ok)throw new Error('Google profile unavailable');
+      const profile=await response.json();
+      if(!profile.email)throw new Error('Google did not return an email address');
+      const email=profile.email.toLowerCase();
+      let user=users.find(x=>(x.email||'').toLowerCase()===email);
+      if(user&&user.status==='blocked'){
+       if(errorTarget)errorTarget.textContent='This account has been restricted. Contact Big Life support.';
+       return;
+      }
+      if(!user){
+       user={name:profile.name||email.split('@')[0],email,pass:'google',whats:'',loc:'',bio:'',role:'member',avatar:profile.picture||'',status:'active'};
+       users.push(user);
+       notifyAdminEvent('New member joined',user.name+' ('+email+') created an account with Google.');
+      }else{
+       user.role=user.role||'member';
+       user.avatar=user.avatar||profile.picture||'';
+       user.status=user.status||'active';
+      }
+      currentUser=user;save();unlockSite();
+     }catch(e){
+      if(errorTarget)errorTarget.textContent='Could not verify your Google account. Please try again.';
+     }
+    }
+   });
+  }
+  // Always show Google's account chooser instead of displaying a previously selected email on the page.
+  blGoogleTokenClient.requestAccessToken({prompt:'select_account'});
  }catch(e){
-  ['welcomeGoogleErr','googleErr'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Google sign-in could not load. Check that this website address is authorised in Google Cloud.';});
+  if(err)err.textContent='Google sign-in could not start. Check the authorised website address in Google Cloud.';
  }
 }
-window.addEventListener("load",()=>{let tries=0;const retry=setInterval(()=>{initGoogle();tries++;if((document.getElementById("welcomeGoogleBtn")&&document.getElementById("welcomeGoogleBtn").dataset.rendered==="yes")||tries>12)clearInterval(retry);},500);});
-function handleCredentialResponse(res){try{let payload=JSON.parse(atob(res.credential.split('.')[1]));let name=payload.name||payload.email.split('@')[0];let u=users.find(x=>x.email===payload.email);if(!u){u={name,email:payload.email,pass:'google',whats:'',loc:'',bio:'',role:'member',avatar:payload.picture||''};users.push(u);}else{u.role=u.role||'member';u.avatar=u.avatar||payload.picture||'';}currentUser=u;save();unlockSite();}catch(e){document.getElementById('googleErr').textContent='Google login failed. Check Google Console origins.';}}
+function handleCredentialResponse(res){
+ // Kept only for compatibility with any older Google Identity callback.
+ if(res&&res.credential){document.getElementById('googleErr').textContent='Please use the Continue with Google button to choose an account.';}
+}
+window.addEventListener('load',()=>{initGoogle();setTimeout(initGoogle,700);});
 
 function adminLogin(){if(document.getElementById('aPass').value===ADMIN_PASS){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';refreshAdmin();}else document.getElementById('adminErr').textContent='Incorrect password. Try again.';}
 function adminLogout(){document.getElementById('adminPanel').style.display='none';document.getElementById('adminLoginBox').style.display='block';document.getElementById('aPass').value='';document.getElementById('adminErr').textContent='';}
