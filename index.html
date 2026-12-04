@@ -624,6 +624,53 @@ footer a{color:#ffbd56}
 #googleBtnWrap,#welcomeGoogleBtn{width:100%;display:block}
 #googleErr,#welcomeGoogleErr{min-height:16px}
 
+
+/* Official Google Identity Services button container */
+#googleBtnWrap,#welcomeGoogleBtn{width:100%;display:flex;justify-content:center;align-items:center;min-height:44px}
+#googleBtnWrap iframe,#welcomeGoogleBtn iframe{max-width:100%!important}
+#googleBtnWrap>div,#welcomeGoogleBtn>div{max-width:100%}
+#googleErr,#welcomeGoogleErr{min-height:18px;color:#ffb1a8!important}
+#pStatus{font-size:11px;color:#ffbd56;letter-spacing:.3px}
+.playerTime{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.playerTime span:last-child{text-align:right}
+
+
+/* BIG LIFE NEXT — premium listening-room interface */
+:root{--bl-bg:#09070e;--bl-panel:#17111f;--bl-panel2:#21162c;--bl-line:#392747;--bl-text:#fffaff;--bl-muted:#b9adc2;--bl-gold:#ffb52e;--bl-pink:#d979d7}
+body{background:radial-gradient(ellipse at 80% 0%,#32153b55,transparent 35%),#09070e;color:var(--bl-text)}
+header{background:rgba(10,7,15,.96);border-bottom:1px solid #38233f}
+nav{background:#100b17;border-color:#33203b}
+nav a.active{background:linear-gradient(120deg,#4b2b53,#2b1a36);color:#ffc45d}
+.wrap{max-width:1500px}
+.hero{background:radial-gradient(circle at 78% 35%,#ffb52e24,transparent 22%),radial-gradient(circle at 90% 90%,#d979d744,transparent 40%),linear-gradient(120deg,#211329,#351d3e 62%,#1b1024);border:1px solid #60436a;border-radius:25px;box-shadow:0 24px 65px #0008}
+.hero h1{letter-spacing:-1.8px;line-height:1.02}
+.hero h1 i{color:#ffbd50}
+.card,.songCard,.artistCard{background:linear-gradient(145deg,#21162b,#15101d);border:1px solid #3d2a49;box-shadow:0 14px 38px #0004;border-radius:18px}
+.songCard:hover,.artistCard:hover{transform:translateY(-3px);border-color:#a36ca6;transition:.2s ease}
+.songCover{background:#21142a}
+.songCover img{transition:transform .35s ease}
+.songCard:hover .songCover img{transform:scale(1.035)}
+.btn,.btnWhite,.songInfo .actions button.dl{background:linear-gradient(110deg,#ffc13d,#ff9829);color:#211226;border:0;font-weight:850;letter-spacing:.6px}
+.btnDark2,.iconBtn,.songInfo .actions button{background:#2a1b34;color:#f9eafa;border:1px solid #563c60}
+.searchBar{background:#17111f;border:1px solid #543b60;border-radius:14px}
+.searchBar input{background:transparent}
+.sectionTitle{border-bottom:1px solid #33233d;padding-bottom:12px}
+.sectionTitle h2{font-weight:850;letter-spacing:-.5px}
+.songRow{background:#1a1322;border:1px solid #3b2946;border-radius:13px}
+.songRow:hover{background:#261832}
+.artistCard{padding:18px 13px}
+.artistCard img{border:2px solid #ffb52e;box-shadow:0 0 0 5px #ffb52e16}
+.player{background:rgba(11,8,16,.97);border-top:1px solid #67466e;box-shadow:0 -16px 45px #0009;backdrop-filter:blur(18px)}
+.playerBtn{background:linear-gradient(140deg,#ffc13d,#ff9a2b);color:#1b1022;width:54px;height:54px;box-shadow:0 6px 22px #ffad2733}
+.playerSkip{color:#f5e8f8}
+.playerSeek{accent-color:#ffb52e}
+.playerProgress i{background:linear-gradient(90deg,#ffb52e,#d979d7)}
+input,select,textarea{background:#130e1a;color:#fff;border:1px solid #493452;border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:#d979d7;box-shadow:0 0 0 3px #d979d71c}
+footer{background:#08060c;border-top:1px solid #34213d}
+.wa{background:#261630;border:1px solid #68456e}
+@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.hero{border-radius:19px}.player{padding-left:12px;padding-right:12px}}
+
 </style>
 
 </head><body>
@@ -693,8 +740,8 @@ footer a{color:#ffbd56}
     <button class="playerDownload" type="button" onclick="downloadSong(curSongIdx)">Download</button>
   </div>
   <input class="playerSeek" id="playerSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through track" oninput="seekPlayer(this.value)">
-  <div class="playerTime"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
-  <audio id="mainAudio" ontimeupdate="updatePlayer()" onended="nextSong()" onplay="syncPlayerButton(true)" onpause="syncPlayerButton(false)"></audio>
+  <div class="playerTime"><span id="pCur">0:00</span><span id="pStatus" role="status" aria-live="polite">Ready to play</span><span id="pDur">0:00</span></div>
+  <audio id="mainAudio" preload="metadata" playsinline ontimeupdate="updatePlayer()" onended="nextSong()"></audio>
 </div>
 <div class="drawer" id="commentDrawer" aria-hidden="true" style="display:none"><div class="cmtHead"><b id="cmtCount">0 comments</b><button onclick="closeDrawer()">✕</button></div><div id="commentList"></div><div class="cmtInputBar"><input id="commentInput" placeholder="Add comment..."><button class="btn" style="width:auto;padding:10px 18px" onclick="addComment()">Post</button></div></div>
 </div>
@@ -810,28 +857,43 @@ function likeSong(ri,btn){let key='s'+ri;if(likes.includes(key)){likes=likes.fil
 function saveSong(ri,btn){let key='s'+ri;if(saved.includes(key)){saved=saved.filter(x=>x!==key);alert('Removed from saved');}else{saved.push(key);alert('Saved ❤️');}save();renderHome();renderDiscover();}
 async function downloadSong(ri){if(ri===null||ri===undefined) return alert('Choose a song to download.');let s=songs[ri];if(!s) return;try{await openDB();let blob=await dbGet(s.fileId);if(!blob) return alert('File not found - please re-upload this song (old songs used temporary links)');let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=s.title+' - '+s.artist+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);s.downloads=(s.downloads||0)+1;save();renderHome();renderDiscover();renderSongs();siteToast('Your download is ready: '+s.title);}catch(e){alert('Download failed - try again');}}
 async function playSong(ri){
- let s=songs[ri];if(!s)return;
+ const s=songs[ri];if(!s)return;
  const a=document.getElementById('mainAudio');
+ const status=document.getElementById('pStatus');
+ const setStatus=t=>{if(status)status.textContent=t;};
  try{
-  if(!s.url){
+  setStatus('Loading audio…');
+  if(!s.url||!s.url.startsWith('blob:')&&!/^https?:/i.test(s.url)){
    await openDB();
    const blob=s.fileId?await dbGet(s.fileId):null;
-   if(!blob){siteToast('This audio file is unavailable. Please contact Big Life support.');return;}
+   if(!blob)throw new Error('The audio file is missing. Please upload the song again.');
    s.url=URL.createObjectURL(blob);
+  }else if(s.fileId&&s.url.startsWith('blob:')){
+   // Blob URLs are session-specific; recreate them from IndexedDB when stale.
+   try{const check=await fetch(s.url,{method:'HEAD'});if(!check.ok)throw new Error('stale');}
+   catch(e){await openDB();const blob=await dbGet(s.fileId);if(!blob)throw new Error('The audio file is missing. Please upload the song again.');s.url=URL.createObjectURL(blob);}
   }
   curSongIdx=ri;
+  a.pause();a.removeAttribute('src');a.load();
   a.src=s.url;
+  a.preload='auto';
+  a.load();
   document.getElementById('player').style.display='block';
   document.body.classList.add('is-playing');
   document.getElementById('pTitle').textContent=s.title||'Unknown track';
   document.getElementById('pArtist').textContent=s.artist||'Big Life';
   document.getElementById('pCover').src=s.cover||'logo.png';
   const seek=document.getElementById('playerSeek');if(seek)seek.value=0;
+  document.getElementById('pCur').textContent='0:00';
+  document.getElementById('pDur').textContent='—:—';
   await a.play();
-  s.plays=(s.plays||0)+1;save();
-  renderSongs();renderHome();renderChart();
- }catch(e){siteToast('Unable to play this track. Please try again.');}
+  syncPlayerButton(true);
+ }catch(e){
+  syncPlayerButton(false);setStatus('Playback unavailable');
+  siteToast(e.message||'Unable to play this track. Check the audio file and try again.');
+ }
 }
+
 function syncPlayerButton(playing){
  const b=document.getElementById('playerPlayGlyph');const btn=document.querySelector('#player .playerBtn');
  if(b)b.textContent=playing?'Ⅱ':'▶';if(btn)btn.setAttribute('aria-label',playing?'Pause':'Play');
@@ -844,7 +906,33 @@ function previousSong(){if(songs.length===0)return;if(document.getElementById('m
 function nextSong(){if(songs.length===0)return;let nxt=(curSongIdx===null?0:(curSongIdx+1)%songs.length);playSong(nxt);}
 function seekPlayer(value){const a=document.getElementById('mainAudio');if(a.duration&&isFinite(a.duration))a.currentTime=(Number(value)/1000)*a.duration;}
 function fmt(t){if(!t||isNaN(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
-function updatePlayer(){let a=document.getElementById('mainAudio');if(a.duration){let pct=(a.currentTime/a.duration*100);document.getElementById('pProg').style.width=pct+'%';let seek=document.getElementById('playerSeek');if(seek&&document.activeElement!==seek)seek.value=Math.round(pct*10);document.getElementById('pCur').textContent=fmt(a.currentTime);document.getElementById('pDur').textContent=fmt(a.duration);}}
+function updatePlayer(){
+ const a=document.getElementById('mainAudio');
+ const seek=document.getElementById('playerSeek');
+ if(Number.isFinite(a.duration)&&a.duration>0){
+  const pct=(a.currentTime/a.duration*100);
+  const prog=document.getElementById('pProg');if(prog)prog.style.width=pct+'%';
+  if(seek&&document.activeElement!==seek)seek.value=Math.round(pct*10);
+  document.getElementById('pCur').textContent=fmt(a.currentTime);
+  document.getElementById('pDur').textContent=fmt(a.duration);
+ }
+}
+function bindAudioEvents(){
+ const a=document.getElementById('mainAudio');if(!a||a.dataset.bound==='yes')return;a.dataset.bound='yes';
+ const status=document.getElementById('pStatus');
+ const say=t=>{if(status)status.textContent=t;};
+ a.addEventListener('loadstart',()=>say('Connecting…'));
+ a.addEventListener('loadedmetadata',()=>{say('Ready');if(Number.isFinite(a.duration))document.getElementById('pDur').textContent=fmt(a.duration);});
+ a.addEventListener('canplay',()=>{if(!a.paused)say('Playing');else say('Ready to play');});
+ a.addEventListener('playing',()=>{say('Playing now');syncPlayerButton(true);});
+ a.addEventListener('waiting',()=>say('Buffering…'));
+ a.addEventListener('pause',()=>{if(a.currentTime>0)say('Paused');syncPlayerButton(false);});
+ a.addEventListener('ended',()=>say('Track finished'));
+ a.addEventListener('error',()=>{
+  const e=a.error;const reason=e?(e.code===2?'Network error':e.code===3?'Audio format/decoding error':e.code===4?'Unsupported or missing audio file':'Playback error'):'Audio playback error';
+  say(reason);syncPlayerButton(false);siteToast(reason+'. Please upload a valid MP3, WAV or M4A file.');
+ });
+}
 function doSearch(){let q=document.getElementById('q').value.toLowerCase().trim();if(!q)return;let res=songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('searchResults').classList.add('active');document.getElementById('searchInfo').textContent=res.length+' result(s)';document.getElementById('searchList').innerHTML=res.map(s=>`<div class="songRow" onclick="openSong(${songs.indexOf(s)})"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div></div>`).join('')||'<p class="empty">No results.</p>';}
 function openSong(i){curSongIdx=i;let s=songs[i];if(!s)return;document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('songdetail').classList.add('active');document.getElementById('songDetailContent').innerHTML=`<div class="card song-detail-premium"><img src="${s.cover||'logo.png'}" alt="${esc(s.title)} cover artwork" class="detail-art" onerror="this.src='logo.png'"><div class="detail-copy"><span class="eyebrow">BIG LIFE RELEASE</span><h2>${esc(s.title)}</h2><p class="detail-artist" onclick="openProfile('${esc(s.artist)}')">${esc(s.artist)}</p><p class="detail-meta">${esc(s.genre)} · ${(s.plays||0).toLocaleString()} plays · ${(s.downloads||0).toLocaleString()} downloads</p><p class="detail-description">${esc(s.bio||'Discover this release on Big Life Entertainment.')}</p><div class="detail-actions"><button class="btn" onclick="playSong(${i})">Play track ▶</button><button class="btn download-primary" onclick="downloadSong(${i})">Download</button></div></div></div>`;window.scrollTo(0,0);}
 function gateTab(t){document.getElementById('tabReg').classList.toggle('active',t==='reg');document.getElementById('tabLog').classList.toggle('active',t==='log');document.getElementById('gateReg').style.display=t==='reg'?'block':'none';document.getElementById('gateLog').style.display=t==='log'?'block':'none';}
@@ -891,72 +979,64 @@ function openComments(i,type){curCommentSong=i;curCommentType=type;document.getE
 function addComment(){let v=document.getElementById('commentInput').value.trim();if(!v)return;let key=curCommentType+curCommentSong;if(!comments[key])comments[key]=[];comments[key].push({name:currentUser?currentUser.name:'Guest',text:v,time:'now'});save();document.getElementById('commentInput').value='';openComments(curCommentSong,curCommentType);renderHome();renderDiscover();}
 function closeDrawer(){document.getElementById('commentDrawer').style.display='none';}
 function initGoogle(){
- const ids=[['welcomeGoogleBtn','welcomeGoogleErr'],['googleBtnWrap','googleErr']];
- ids.forEach(([wrapId,errorId])=>{
-  const wrap=document.getElementById(wrapId);
-  if(!wrap||wrap.dataset.rendered==='yes')return;
-  wrap.innerHTML='<button type="button" class="bl-google-button" onclick="startGoogleSignIn()"><span class="bl-google-mark">G</span><span>Continue with Google</span></button>';
-  wrap.dataset.rendered='yes';
+ const slots=['welcomeGoogleBtn','googleBtnWrap'];
+ if(!window.google||!google.accounts||!google.accounts.id)return;
+ slots.forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el||el.dataset.rendered==='yes')return;
+  el.innerHTML='';
+  google.accounts.id.initialize({
+   client_id:CLIENT_ID,
+   callback:handleGoogleCredential,
+   auto_select:false,
+   cancel_on_tap_outside:true,
+   itp_support:true
+  });
+  google.accounts.id.renderButton(el,{
+   type:'standard',
+   theme:'outline',
+   size:'large',
+   text:'continue_with',
+   shape:'rectangular',
+   logo_alignment:'left',
+   width:Math.max(220,Math.min(520,el.clientWidth||360))
+  });
+  el.dataset.rendered='yes';
  });
 }
-let blGoogleTokenClient=null;
-function startGoogleSignIn(){
+async function handleGoogleCredential(response){
  const err=document.getElementById('googleErr')||document.getElementById('welcomeGoogleErr');
- if(!window.google||!google.accounts||!google.accounts.oauth2){
-  if(err)err.textContent='Google sign-in is still loading. Please try again in a moment.';
+ try{
+  if(!response||!response.credential)throw new Error('Google did not return a sign-in credential.');
+  const verify=await fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(response.credential));
+  if(!verify.ok)throw new Error('Google could not verify this sign-in.');
+  const profile=await verify.json();
+  if(profile.aud!==CLIENT_ID||!profile.email||profile.email_verified!=='true')throw new Error('Google account verification failed.');
+  const email=profile.email.toLowerCase();
+  let user=users.find(x=>(x.email||'').toLowerCase()===email);
+  if(user&&user.status==='blocked')throw new Error('This account has been restricted. Contact Big Life support.');
+  if(!user){
+   user={name:profile.name||email.split('@')[0],email,pass:'google',whats:'',loc:'',bio:'',role:'member',avatar:profile.picture||'',status:'active'};
+   users.push(user);
+   notifyAdminEvent('New member joined',user.name+' ('+email+') created an account with Google.');
+  }else{
+   user.role=user.role||'member';user.avatar=user.avatar||profile.picture||'';user.status=user.status||'active';
+  }
+  currentUser=user;save();unlockSite();
+ }catch(e){
+  if(err)err.textContent=e.message||'Google sign-in failed. Please try again.';
+ }
+}
+function startGoogleSignIn(){
+ if(!window.google||!google.accounts||!google.accounts.id){
+  const err=document.getElementById('googleErr')||document.getElementById('welcomeGoogleErr');
+  if(err)err.textContent='Google sign-in is loading. Please try again.';
   return;
  }
- try{
-  if(!blGoogleTokenClient){
-   blGoogleTokenClient=google.accounts.oauth2.initTokenClient({
-    client_id:CLIENT_ID,
-    scope:'openid email profile',
-    callback:async(tokenResponse)=>{
-     const errorTarget=document.getElementById('googleErr')||document.getElementById('welcomeGoogleErr');
-     if(tokenResponse.error||!tokenResponse.access_token){
-      if(errorTarget)errorTarget.textContent='Google sign-in was cancelled or could not be completed.';
-      return;
-     }
-     try{
-      const response=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{
-       headers:{Authorization:'Bearer '+tokenResponse.access_token}
-      });
-      if(!response.ok)throw new Error('Google profile unavailable');
-      const profile=await response.json();
-      if(!profile.email)throw new Error('Google did not return an email address');
-      const email=profile.email.toLowerCase();
-      let user=users.find(x=>(x.email||'').toLowerCase()===email);
-      if(user&&user.status==='blocked'){
-       if(errorTarget)errorTarget.textContent='This account has been restricted. Contact Big Life support.';
-       return;
-      }
-      if(!user){
-       user={name:profile.name||email.split('@')[0],email,pass:'google',whats:'',loc:'',bio:'',role:'member',avatar:profile.picture||'',status:'active'};
-       users.push(user);
-       notifyAdminEvent('New member joined',user.name+' ('+email+') created an account with Google.');
-      }else{
-       user.role=user.role||'member';
-       user.avatar=user.avatar||profile.picture||'';
-       user.status=user.status||'active';
-      }
-      currentUser=user;save();unlockSite();
-     }catch(e){
-      if(errorTarget)errorTarget.textContent='Could not verify your Google account. Please try again.';
-     }
-    }
-   });
-  }
-  // Always show Google's account chooser instead of displaying a previously selected email on the page.
-  blGoogleTokenClient.requestAccessToken({prompt:'select_account'});
- }catch(e){
-  if(err)err.textContent='Google sign-in could not start. Check the authorised website address in Google Cloud.';
- }
+ google.accounts.id.prompt();
 }
-function handleCredentialResponse(res){
- // Kept only for compatibility with any older Google Identity callback.
- if(res&&res.credential){document.getElementById('googleErr').textContent='Please use the Continue with Google button to choose an account.';}
-}
-window.addEventListener('load',()=>{initGoogle();setTimeout(initGoogle,700);});
+function handleCredentialResponse(res){handleGoogleCredential(res);}
+window.addEventListener('load',()=>{initGoogle();setTimeout(initGoogle,800);});
 
 function adminLogin(){if(document.getElementById('aPass').value===ADMIN_PASS){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';refreshAdmin();}else document.getElementById('adminErr').textContent='Incorrect password. Try again.';}
 function adminLogout(){document.getElementById('adminPanel').style.display='none';document.getElementById('adminLoginBox').style.display='block';document.getElementById('aPass').value='';document.getElementById('adminErr').textContent='';}
@@ -993,7 +1073,7 @@ document.querySelector('.bl-footer').addEventListener('click',()=>{
  else footerTapTimer=setTimeout(()=>footerTapCount=0,1400);
 });
 window.addEventListener('load',()=>{setTimeout(initGoogle,1000);});
-(async()=>{await openDB();await loadSongURLs();document.getElementById('siteShell').hidden=false;document.getElementById('welcomeGate').classList.remove('visible');renderHome();renderSongs();renderDiscover();renderAccount();renderUpload();renderMsgs();updateNotifStatus();setTimeout(initGoogle,1000);})();
+(async()=>{bindAudioEvents();await openDB();await loadSongURLs();document.getElementById('siteShell').hidden=false;document.getElementById('welcomeGate').classList.remove('visible');renderHome();renderSongs();renderDiscover();renderAccount();renderUpload();renderMsgs();updateNotifStatus();setTimeout(initGoogle,1000);})();
 </script>
 </body></html>
 
