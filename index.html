@@ -1,665 +1,264 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b18"><meta name="description" content="Big Life Entertainment — discover, stream and download the best of Ugandan music.">
-<title>Big Life Entertainment - Uganda's Music Streaming</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
-body{background:#07070C;color:#fff;padding-bottom:180px}
-a{color:inherit;text-decoration:none}button{cursor:pointer}
-header{position:sticky;top:0;z-index:100;background:rgba(7,7,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid #1E1E28}
-.topbar{display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:1100px;margin:auto}
-.logoBox{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#FFC400,#FF2D55);display:flex;align-items:center;justify-content:center;font-weight:900;color:#000;font-size:22px;overflow:hidden;box-shadow:0 0 20px rgba(255,196,0,.5)}
-.logoBox img{width:100%;height:100%;object-fit:cover}
-.brand b{font-size:20px;letter-spacing:1px}.brand b span{color:#FF2D55}.brand small{display:block;color:#FFC400;font-size:8px;letter-spacing:3px;font-weight:900}
-.searchBar{flex:1;display:flex;background:#1A1A22;border:1px solid #2A2A35;border-radius:999px;overflow:hidden;height:44px}
-.searchBar input{flex:1;border:0;outline:0;padding:0 14px;background:transparent;color:#fff}
-.searchBar button{border:0;background:#FFC400;padding:0 16px;font-weight:900;font-size:16px}
-.iconBtn{width:42px;height:42px;border-radius:50%;border:0;background:#1A1A22;color:#fff;font-size:18px;position:relative}
-.bellDot{position:absolute;top:0;right:0;background:#FF2D55;color:#fff;font-size:10px;padding:2px 5px;border-radius:999px;display:none}
-nav{display:flex;gap:22px;overflow-x:auto;padding:2px 14px 10px;max-width:1100px;margin:auto;white-space:nowrap;scrollbar-width:none}
-nav a{color:#A0A0AC;font-size:13px;font-weight:700;padding:6px 2px;flex-shrink:0}
-nav a.active{color:#fff;border-bottom:3px solid #FFC400}
-.wrap{max-width:1100px;margin:auto;padding:14px}
-.sec{display:none}.sec.active{display:block}
-.card{background:#13131C;border-radius:22px;padding:18px;border:1px solid #23232E}
-.hero{background:linear-gradient(135deg,#FFC400 0%,#FF2D55 45%,#6A00FF 100%);border-radius:28px;padding:26px;color:#fff;position:relative;overflow:hidden}
-.hero h1{font-size:34px;line-height:1.02}.hero h1 i{font-style:normal;color:#FFE600}.hero p{margin:10px 0;font-size:14px;line-height:1.5;opacity:.92}
-.heroBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btnWhite{background:#fff;border:0;padding:12px 20px;border-radius:999px;font-weight:900;color:#000;font-size:13px}
-.btnDark2{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px}
-.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.sectionTitle h2{font-size:20px}.sectionTitle span{font-size:12px;color:#FFC400;font-weight:800;cursor:pointer}
-.chipRow{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.chipRow button{border:1px solid #2A2A35;background:#15151D;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
-.chipRow button.active{background:#FFC400;color:#000;border-color:#FFC400}
-.artistGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.artistCard{background:linear-gradient(180deg,#1A1A24,#101018);border:1px solid #26262F;border-radius:20px;padding:16px;text-align:center;cursor:pointer}
-.artistCard img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #FFC400;margin:auto;display:block}
-.artistCard b{display:block;margin-top:10px;font-size:15px}.artistCard span{font-size:12px;color:#999}
-.artistCard button{margin-top:10px;background:#FFC400;border:0;padding:8px 16px;border-radius:999px;font-weight:900;font-size:12px;width:100%}
-.artistCard button.done{background:#222;color:#fff}
-.songGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.songCard{background:#13131C;border:1px solid #23232E;border-radius:20px;overflow:hidden;cursor:pointer}
-.songCover{position:relative;width:100%;aspect-ratio:1/1;background:#222;overflow:hidden}
-.songCover img{width:100%;height:100%;object-fit:cover}
-.songCover .playOver{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
-.songCover .playOver button{width:52px;height:52px;border-radius:50%;background:#FFC400;border:0;font-size:20px;font-weight:900;box-shadow:0 8px 20px rgba(255,196,0,.6)}
-.songCover .playOver span{background:rgba(0,0,0,.6);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.songInfo{padding:12px}.songInfo b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songInfo span{font-size:12px;color:#999}
-.songInfo .actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.songInfo .actions button{flex:1;border:1px solid #333;background:#1A1A22;color:#fff;padding:8px;border-radius:999px;font-size:12px;font-weight:800;min-width:70px}
-.songInfo .actions button.active{background:#FF2D55;border-color:#FF2D55}
-.songInfo .actions button.dl{background:#FFC400;color:#000;border-color:#FFC400}
-.songRow{display:flex;align-items:center;gap:12px;padding:12px;background:#15151D;border:1px solid #22222E;border-radius:16px;margin-bottom:10px;cursor:pointer}
-.songRow img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#222}
-.songRow .meta{flex:1;min-width:0}.songRow b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songRow span{font-size:12px;color:#999}
-.rank{font-weight:900;font-size:20px;color:#FFC400;width:28px;text-align:center}
-.playBtn{width:42px;height:42px;border-radius:50%;background:#FFC400;border:0;font-size:16px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #2A2A35;border-radius:12px;background:#1B1B24;color:#fff;outline:none}
-.btn{width:100%;background:#FF2D55;border:0;padding:14px;border-radius:12px;font-weight:900;color:#fff}
-.btnDark{background:#000;color:#fff}.btn:disabled{opacity:.6}
-.tabRow{display:flex;gap:8px}.tabBtn{flex:1;padding:13px;border:0;border-radius:14px;font-weight:900;background:#22222E;color:#fff}.tabBtn.active{background:#FFC400;color:#000}
-footer{background:#000;text-align:center;padding:30px 18px 34px;font-size:13px;line-height:1.9;margin-top:30px}
-footer a{color:#FFC400}
-.bottomNav{position:fixed;bottom:92px;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:90;font-size:11px;text-align:center;color:#999}
-.bottomNav div{cursor:pointer}.bottomNav div.active{color:#fff;font-weight:900}
-.wa{position:fixed;bottom:170px;right:14px;background:#25D366;color:#fff;padding:12px 16px;border-radius:999px;font-weight:900;z-index:90}
-.delBtn{background:#FF3B30;color:#fff;border:0;padding:7px 10px;border-radius:8px;font-weight:800;font-size:12px}
-.smallBtn{border:1px solid #333;background:#222;color:#fff;padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px}
-.pill{background:#15151D;border:1px solid #2A2A35;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
-#googleBtnWrap{width:100%;display:flex;justify-content:center}#googleBtnWrap>div{width:100%!important}#googleBtnWrap iframe{width:100%!important}
-.smsHeader{display:flex;align-items:center;gap:10px;padding:12px;background:#15151D;border-radius:16px;margin-bottom:10px;cursor:pointer;border:1px solid #22222E}
-.smsAvatar{width:48px;height:48px;border-radius:50%;background:#FFC400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.smsBubble{background:#fff;color:#000;padding:12px 14px;border-radius:18px;border-bottom-left-radius:4px;max-width:85%;font-size:14px;line-height:1.5;margin-bottom:8px}
-.empty{color:#888;font-size:13px;padding:12px 0}.notifStatus{font-size:12px;color:#1ED760;text-align:center;margin-top:8px;font-weight:700}
-.player{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #FFC400;z-index:200;padding:10px 12px 12px}
-.playerTop{display:flex;align-items:center;gap:8px}
-.playerTop img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#222}
-.playerTop .meta{flex:1;min-width:0}.playerTop b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playerTop span{font-size:12px;color:#999}
-.playerBtn{width:44px;height:44px;border-radius:50%;background:#FFC400;border:0;font-size:18px;font-weight:900;flex-shrink:0}
-.playerProgress{height:4px;background:#333;border-radius:999px;margin-top:10px;overflow:hidden}
-.playerProgress i{display:block;height:100%;background:#FFC400;width:0%}
-.playerTime{display:flex;justify-content:space-between;font-size:11px;color:#999;margin-top:4px}
-.drawer{position:fixed;left:0;right:0;bottom:0;background:#fff;color:#000;border-top-left-radius:18px;border-top-right-radius:18px;padding:14px;z-index:300;max-height:72vh;overflow:auto;display:none}
-.cmtHead{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px}.cmtHead b{font-size:14px}.cmtHead button{border:0;background:none;font-size:20px}
-.cmtRow{display:flex;gap:10px;padding:10px 0}.cmtAvatar{width:38px;height:38px;border-radius:50%;background:#FFC400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}.cmtBody{flex:1}.cmtBody b{font-size:13px;color:#666}.cmtBody p{font-size:14px;line-height:1.45;margin:2px 0}
-.cmtInputBar{position:sticky;bottom:0;background:#fff;display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #eee}.cmtInputBar input{flex:1;border:0;background:#f1f1f1;border-radius:999px;padding:10px 14px;color:#000;outline:none}
-.profTop{background:#fff;color:#000;border-radius:22px;padding:18px;text-align:center}.profAvatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#FFC400,#FF2D55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;margin:auto}.profStats{display:flex;justify-content:center;gap:24px;margin:12px 0}.profStats div{text-align:center}.profStats b{font-size:18px;display:block}.profStats span{font-size:13px;color:#666}
-.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-.statCard{background:#1B1B24;border:1px solid #2A2A35;border-radius:16px;padding:14px}.statCard b{font-size:22px;display:block}.statCard span{font-size:12px;color:#999}
-.adminTab{padding:10px 14px;border-radius:999px;border:1px solid #333;background:#1B1B24;color:#fff;font-weight:800;font-size:12px}.adminTab.active{background:#FFC400;color:#000;border-color:#FFC400}
-@media(max-width:640px){.hero h1{font-size:28px}.artistGrid{grid-template-columns:repeat(3,1fr);gap:8px}.artistCard{padding:10px}.artistCard img{width:64px;height:64px}.songGrid{grid-template-columns:1fr 1fr;gap:10px}}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Life Entertainment — Uganda's Music Streaming</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-sidebar: #111115;
+      --bg-card: #18181f;
+      --bg-card-hover: #22222c;
+      --accent-gold: #f59e0b;
+      --accent-amber: #fbbf24;
+      --accent-red: #ef4444;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --border: #27272a;
+      --radius: 14px;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 95px;
+    }
 
-/* BIG LIFE ENTERTAINMENT — premium Ugandan music platform refresh */
-:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#171d27;--line:#252d39;--muted:#9aa5b4;--gold:#f7c928;--red:#e83d4f;--green:#21b879;--radius:20px}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:radial-gradient(ellipse at 50% -18%,rgba(247,201,40,.10),transparent 42%),var(--bg);color:#f7f8fa;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em;padding-bottom:190px}
-button,input,select,textarea{font:inherit}
-button{transition:transform .18s ease,background .18s ease,border-color .18s ease,opacity .18s ease}
-button:active{transform:scale(.97)}
-header{background:rgba(9,11,16,.94);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 8px 30px rgba(0,0,0,.22)}
-.topbar{max-width:1280px;padding:14px 22px;gap:14px;min-height:76px}
-.logoBox{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f7c928,#e83d4f);box-shadow:0 7px 24px rgba(247,201,40,.17);border:1px solid rgba(255,255,255,.15)}
-.brand b{font-size:19px;letter-spacing:1.5px;font-weight:950}.brand b span{color:var(--gold)}
-.brand small{font-size:8px;letter-spacing:2px;color:#c2cad4;margin-top:3px}
-.searchBar{height:44px;max-width:490px;background:#141a23;border:1px solid #2b3441;border-radius:13px}
-.searchBar:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,201,40,.10)}
-.searchBar input{font-size:13px;padding:0 16px}.searchBar button{background:var(--gold);color:#101010;padding:0 17px}
-.iconBtn{width:42px;height:42px;border-radius:13px;background:#171e28;border:1px solid #2b3441;font-size:16px}
-.iconBtn:hover{border-color:var(--gold);background:#202936}
-nav{max-width:1280px;padding:0 22px 12px;gap:28px}
-nav a{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#9ca8b7;padding:10px 1px 9px}
-nav a.active{color:#fff;border-bottom:2px solid var(--gold)}
-.wrap{max-width:1280px;padding:26px 22px 34px}
-.sec>h2{font-size:25px;letter-spacing:-.7px;font-weight:850}
-.sec>p{color:var(--muted)!important}
-.card{background:linear-gradient(145deg,#151b25,#10151d);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 12px 34px rgba(0,0,0,.12)}
-.hero{min-height:300px;padding:clamp(28px,5vw,58px);border:1px solid rgba(255,255,255,.18);border-radius:28px;background:radial-gradient(circle at 82% 28%,rgba(255,255,255,.2),transparent 19%),radial-gradient(circle at 90% 95%,rgba(10,12,18,.35),transparent 34%),linear-gradient(112deg,#181e28 0%,#25202a 48%,#4b2029 100%);box-shadow:0 22px 55px rgba(0,0,0,.24)}
-.hero:before{content:"🇺🇬  THE SOUND OF UGANDA";display:inline-flex;align-items:center;margin-bottom:24px;padding:8px 12px;border-radius:999px;border:1px solid rgba(247,201,40,.45);background:rgba(8,10,14,.25);color:#ffe58a;font-size:10px;font-weight:900;letter-spacing:1.7px}
-.hero:after{content:"BL";position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-9deg);font-size:clamp(130px,24vw,290px);font-weight:1000;letter-spacing:-.12em;line-height:1;color:rgba(255,255,255,.045);pointer-events:none}
-.hero h1{position:relative;z-index:1;font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-2.7px;font-weight:950;max-width:720px}
-.hero h1 i{color:var(--gold)}.hero p{position:relative;z-index:1;max-width:560px;color:#d7dbe1;font-size:15px;line-height:1.7;margin:18px 0}
-.heroBtns{position:relative;z-index:1;margin-top:22px}.btnWhite{background:var(--gold);color:#111;border-radius:11px;padding:13px 19px;box-shadow:0 8px 22px rgba(247,201,40,.16)}.btnWhite:hover{background:#ffdc55}.btnDark2{background:rgba(8,10,14,.35);border:1px solid rgba(255,255,255,.3);border-radius:11px;padding:13px 19px}
-.sectionTitle{margin:34px 0 15px;align-items:end}.sectionTitle h2{font-size:21px;letter-spacing:-.5px;font-weight:850}.sectionTitle span{color:var(--gold);font-size:12px;letter-spacing:.4px}
-.songGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.songCard{background:#111720;border:1px solid #242d39;border-radius:17px;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.songCard:hover{transform:translateY(-4px);border-color:#59606a;box-shadow:0 16px 30px rgba(0,0,0,.25)}
-.songCover{background:#1b2430}.songCover img{transition:transform .35s ease}.songCard:hover .songCover img{transform:scale(1.035)}
-.songCover .playOver{background:linear-gradient(transparent 38%,rgba(0,0,0,.78));padding:13px}
-.songCover .playOver button{width:44px;height:44px;background:var(--gold);color:#111;box-shadow:0 5px 18px rgba(247,201,40,.25)}
-.songCover .playOver span{border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
-.songInfo{padding:14px}.songInfo b{font-size:14px;font-weight:800}.songInfo span{color:#9ca8b7}
-.songInfo .actions{gap:7px}.songInfo .actions button{background:#1b2430;border:1px solid #303b49;border-radius:9px;padding:9px 7px}.songInfo .actions button.dl{background:var(--gold);border-color:var(--gold);color:#111}
-.artistGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.artistCard{background:linear-gradient(160deg,#171f2a,#111720);border:1px solid #27313e;border-radius:18px;padding:18px 13px;transition:transform .2s,border-color .2s}
-.artistCard:hover{transform:translateY(-3px);border-color:#59606a}.artistCard img{width:88px;height:88px;border:2px solid var(--gold);padding:3px;background:#111}
-.artistCard b{font-size:14px;font-weight:800}.artistCard span{color:#9ca8b7}.artistCard button{background:var(--gold);color:#111;border-radius:9px}
-.songRow{background:#131a24;border:1px solid #27313e;border-radius:14px;padding:11px 13px;transition:border-color .18s}.songRow:hover{border-color:#58616d}.songRow img{border-radius:10px}.songRow span{color:#9ca8b7}.rank{color:var(--gold)}.playBtn,.playerBtn{background:var(--gold);color:#111}
-.chipRow button{background:#151d27;border:1px solid #2b3542;color:#c5cbd4;border-radius:10px}.chipRow button.active{background:var(--gold);color:#111;border-color:var(--gold)}
-input,select,textarea{background:#111923;border:1px solid #2b3542;border-radius:11px;color:#f7f8fa;padding:14px}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,201,40,.09)}input::placeholder,textarea::placeholder{color:#748092}
-.btn{background:var(--gold);color:#101010;border-radius:10px;padding:14px;font-weight:900}.btn:hover{background:#ffdc55}.btnDark{background:#27313e;color:#fff}.tabBtn{background:#202a37;border:1px solid #2d3948;border-radius:10px}.tabBtn.active{background:var(--gold);color:#111}
-.pill{background:#151e29;border:1px solid #303b49;color:#d6dce4}.statGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.statCard{background:linear-gradient(145deg,#18212d,#111720);border:1px solid #2a3542;border-radius:15px}.statCard b{color:var(--gold)}
-.adminTab{background:#18212d;border-color:#303b49}.adminTab.active{background:var(--gold);border-color:var(--gold)}
-.profTop{background:linear-gradient(145deg,#f7c928,#e8a91b);border-radius:18px}
-footer{background:#07090d;border-top:1px solid #202833;color:#9ca8b7;padding:30px 16px 185px}footer a{color:var(--gold)}
-.bottomNav{bottom:92px;background:rgba(13,17,24,.97);backdrop-filter:blur(14px);border-top:1px solid #293340;padding:11px 0 calc(11px + env(safe-area-inset-bottom));color:#8e9aaa}.bottomNav div.active{color:var(--gold)}
-.wa{bottom:174px;right:18px;background:#168f59;border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.3);border-radius:12px}
-.player{background:rgba(13,17,24,.98);backdrop-filter:blur(16px);border-top:1px solid #3a414b;padding:10px 18px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 35px rgba(0,0,0,.3)}
-.playerTop img{border-radius:9px}.playerTop b{font-weight:800}.playerProgress{background:#303a47;height:4px}.playerProgress i{background:var(--gold)}.playerBtn{box-shadow:0 4px 15px rgba(247,201,40,.2)}
-.drawer{background:#121923;color:#f7f8fa;border:1px solid #303b49;box-shadow:0 -15px 40px rgba(0,0,0,.4)}.cmtHead button{color:#fff}.cmtBody b{color:#cbd2dc}.cmtInputBar{background:#121923;border-color:#303b49}.cmtInputBar input{background:#202a37;color:#fff}
-.empty{color:#9ca8b7}.delBtn{border-radius:9px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(min-width:900px){body{padding-bottom:110px}.wrap{padding-top:30px}.bottomNav{display:none}.player{padding-left:max(22px,calc((100vw - 1236px)/2));padding-right:max(22px,calc((100vw - 1236px)/2))}.hero{min-height:330px}.songGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1200px){.songGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:760px){.topbar{padding:10px 12px;gap:8px;min-height:66px}.logoBox{width:40px;height:40px;border-radius:12px}.brand b{font-size:16px}.brand small{font-size:6px;letter-spacing:1.2px}.searchBar{height:40px;min-width:0}.searchBar input{padding:0 10px;font-size:12px}.searchBar button{padding:0 12px}.iconBtn{width:38px;height:38px;border-radius:11px}.wrap{padding:16px 13px 28px}.hero{min-height:290px;border-radius:21px;padding:25px 21px}.hero:before{font-size:9px;margin-bottom:20px}.hero h1{font-size:clamp(35px,9vw,48px);letter-spacing:-1.8px}.hero p{font-size:13px;max-width:360px}.sectionTitle{margin:27px 0 13px}.sectionTitle h2{font-size:18px}.songGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.songInfo{padding:10px}.songInfo b{font-size:13px}.songInfo .actions button{font-size:10px;min-width:0;padding:8px 5px}.songCover .playOver button{width:38px;height:38px}.artistGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.artistCard{padding:12px 7px}.artistCard img{width:62px;height:62px}.artistCard b{font-size:12px}.artistCard button{padding:8px 5px;font-size:10px}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:20px;padding-left:14px;padding-right:14px}.sec>h2{font-size:22px}}
-@media(max-width:380px){.brand small{display:none}.topbar{gap:6px}.searchBar input{font-size:11px}.iconBtn{width:34px;height:36px}.hero h1{font-size:34px}.songInfo .actions{gap:4px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    h1, h2, h3, .brand-font { font-family: 'Outfit', sans-serif; }
 
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 250px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 85px; left: 0;
+      z-index: 40;
+      transition: transform 0.3s ease;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand img {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--accent-gold);
+    }
+    .brand-text strong { display: block; font-size: 1.15rem; letter-spacing: 0.5px; color: var(--accent-amber); }
+    .brand-text span { font-size: 0.68rem; color: var(--text-secondary); letter-spacing: 1px; text-transform: uppercase; }
 
-/* Requested layout and account-entry updates */
-body{padding-bottom:0}
-footer{padding:28px 16px 30px;margin-bottom:0}
-.bottomNav{display:none!important}
-#siteShell[hidden]{display:none!important}
-body.is-playing{padding-bottom:112px}
-#siteShell{min-height:100vh}
-#siteShell footer{margin-top:28px}
-#siteShell .player{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-#siteShell .wa{bottom:24px}
-#welcomeGate{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow-y:auto;padding:24px 15px;background:radial-gradient(ellipse at 50% 0%,rgba(247,201,40,.14),transparent 42%),#080b10}
-#welcomeGate.visible{display:flex}
-.gate-panel{width:min(100%,470px);margin:auto;padding:clamp(22px,5vw,38px);border:1px solid #2b3542;border-radius:24px;background:linear-gradient(145deg,#171f2a,#0e141c);box-shadow:0 28px 90px rgba(0,0,0,.5)}
-.gate-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.gate-mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f7c928,#e83d4f);color:#111;font-weight:1000;font-size:21px}
-.gate-brand strong{display:block;font-size:17px;letter-spacing:1px}.gate-brand strong span{color:#f7c928}
-.gate-brand small{display:block;margin-top:4px;color:#9ca8b7;font-size:9px;letter-spacing:2px;font-weight:800}
-.gate-kicker{color:#f7c928;font-size:10px;font-weight:900;letter-spacing:1.6px;margin-bottom:13px}
-.gate-panel h1{font-size:clamp(36px,9vw,48px);line-height:1;letter-spacing:-1.8px;font-weight:950}
-.gate-panel h1 em{font-style:normal;color:#f7c928}
-.gate-intro{margin:13px 0 22px;color:#aeb8c5;font-size:13px;line-height:1.65}
-.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;margin-bottom:16px;border:1px solid #293443;border-radius:12px;background:#0c121a}
-.gate-tabs button{border:0;border-radius:8px;background:transparent;color:#9ca8b7;padding:11px;font-size:12px;font-weight:850}
-.gate-tabs button.selected{background:#f7c928;color:#111}
-#welcomeGate label{display:block;margin:12px 0 5px;color:#cbd3dd;font-size:11px;font-weight:800}
-#welcomeGate input{margin:0 0 2px;padding:13px 14px;background:#0d141d;border:1px solid #2b3542;border-radius:10px;font-size:13px}
-#welcomeGate input:focus{border-color:#f7c928}
-.gate-submit{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:15px 17px;border:0;border-radius:11px;background:#f7c928;color:#111;font-size:13px;font-weight:950}
-.gate-submit span{font-size:18px}
-.gate-error{min-height:18px;margin-top:10px;color:#ff7777;font-size:12px;line-height:1.5}
-.gate-foot{margin-top:14px;padding-top:14px;border-top:1px solid #293443;color:#758294;font-size:10px;line-height:1.6;text-align:center}
-@media(min-width:900px){body{padding-bottom:0}body.is-playing{padding-bottom:112px}}
+    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+    }
 
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .ug-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1f1f27; padding: 6px 10px; border-radius: 8px;
+      margin-top: 8px; font-weight: 600; color: #fff;
+    }
 
-/* BIG LIFE ENTERTAINMENT — independent Ugandan identity */
-:root{--bl-bg:#071b18;--bl-panel:#0d2924;--bl-panel2:#12352e;--bl-line:#24483f;--bl-green:#22bd83;--bl-green2:#16865f;--bl-gold:#e9c875;--bl-white:#f5f4ed;--bl-muted:#aabbb2;--bl-red:#d77d68}
-html{background:var(--bl-bg);scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 50% -20%,rgba(34,189,131,.13),transparent 48%),var(--bl-bg);color:var(--bl-white);padding-bottom:0}
-#siteShell{background:transparent;color:var(--bl-white)}
-header{background:rgba(7,27,24,.94);border-bottom:1px solid var(--bl-line);box-shadow:0 8px 30px rgba(0,0,0,.12)}
-.topbar{max-width:1200px;padding:13px 18px}
-.logoBox{background:linear-gradient(135deg,var(--bl-green),var(--bl-gold));box-shadow:0 5px 22px rgba(34,189,131,.2)}
-.brand b{letter-spacing:.5px}.brand b span{color:var(--bl-green)}
-.brand small{color:var(--bl-muted);letter-spacing:1.2px}
-.searchBar input{background:#0d2924;border:1px solid var(--bl-line);color:var(--bl-white)}
-.searchBar button,.iconBtn{background:#12352e;color:var(--bl-white);border:1px solid var(--bl-line)}
-nav{max-width:1200px;margin:auto;padding:0 18px;gap:5px}
-nav a{color:#bdcbc3;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:750}
-nav a:hover,nav a.active{background:rgba(34,189,131,.13);color:var(--bl-green)}
-.wrap{max-width:1200px;padding:24px 18px 38px}
-.sec h2{color:var(--bl-white)}
-.hero{position:relative;overflow:hidden;border:1px solid #2b5a4b;border-radius:24px;background:radial-gradient(circle at 85% 20%,rgba(233,200,117,.19),transparent 25%),linear-gradient(120deg,#103b30 0%,#0b2924 54%,#10221f 100%);padding:clamp(30px,6vw,66px);box-shadow:0 18px 55px rgba(0,0,0,.18)}
-.hero:after{content:"UG";position:absolute;right:3%;bottom:-28%;font-size:clamp(150px,25vw,310px);font-weight:1000;letter-spacing:-.1em;color:rgba(233,200,117,.055);pointer-events:none}
-.hero h1{position:relative;z-index:1;font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-2px}
-.hero h1 i{color:var(--bl-gold)}
-.hero p{position:relative;z-index:1;max-width:610px;color:#c5d5cc;line-height:1.8}
-.heroBtns{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap}
-.btn,.btnWhite,.btnDark2{border-radius:11px;font-weight:850;transition:transform .18s,filter .18s}
-.btn{background:var(--bl-green);color:#062018}
-.btn:hover,.btnWhite:hover,.btnDark2:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btnWhite{background:var(--bl-gold);color:#19231d}
-.btnDark2{background:rgba(5,18,15,.3);border:1px solid #547568;color:var(--bl-white)}
-.card,.songCard,.artistCard,.panel{background:linear-gradient(160deg,#103129,#0c241f);border:1px solid var(--bl-line);border-radius:16px;color:var(--bl-white);box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.sectionTitle{margin-top:32px}
-.sectionTitle h2{font-size:clamp(18px,3vw,23px);letter-spacing:-.3px}
-.sectionTitle span{color:var(--bl-gold)}
-.songGrid,.artistGrid{gap:14px}
-.songCard:hover,.artistCard:hover{border-color:#39896d;transform:translateY(-2px)}
-input,select,textarea{background:#0a211c;color:var(--bl-white);border:1px solid #2a5145;border-radius:10px}
-input:focus,select:focus,textarea:focus{border-color:var(--bl-green);box-shadow:0 0 0 3px rgba(34,189,131,.1)}
-label{color:#d5e0d9}
-.chipRow button,.pill,.smallBtn{background:#12352e;border:1px solid var(--bl-line);color:#dce8e0}
-.chipRow button.active,.pill.active{background:var(--bl-green);color:#062018;border-color:var(--bl-green)}
-footer{background:#051512;border-top:1px solid var(--bl-line);color:#b9c9c0;padding:30px 18px 34px;margin-top:36px}
-footer a{color:var(--bl-gold)}
-.wa{background:var(--bl-green);color:#052219;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.player{background:#09231e;border-top:2px solid var(--bl-green);box-shadow:0 -10px 35px rgba(0,0,0,.2)}
-.playerProgress i{background:var(--bl-green)}
-.playerBtn{background:var(--bl-green);color:#062018}
-.drawer{background:#0b251f;border-color:var(--bl-line)}
-.smsHeader{background:#103129;border-color:var(--bl-line)}
-.smsAvatar{background:var(--bl-gold);color:#14241d}
-.smsBubble{background:#e8eee8;color:#12221b}
-.empty{color:var(--bl-muted)}
-.delBtn{background:var(--bl-red)}
-.smallBtn{border-color:var(--bl-line)}
-#siteShell .gate-panel{background:linear-gradient(145deg,#10352c,#0a211c);border-color:#315b4e}
-#welcomeGate{background:radial-gradient(ellipse at 50% 0%,rgba(34,189,131,.16),transparent 42%),#061713}
-.gate-mark{background:linear-gradient(135deg,var(--bl-green),var(--bl-gold));color:#092019}
-.gate-brand strong span,.gate-kicker{color:var(--bl-gold)}
-.gate-tabs button.selected,.gate-submit{background:var(--bl-green);color:#062018}
-.gate-tabs{background:#071b18;border-color:var(--bl-line)}
-#welcomeGate input{background:#071b18;border-color:var(--bl-line);color:var(--bl-white)}
-#welcomeGate input:focus{border-color:var(--bl-green)}
-.gate-panel h1 em{color:var(--bl-gold)}
-.gate-intro{color:#b7c9bf}
-.gate-foot{border-color:var(--bl-line)}
-.upload-hero{padding:clamp(24px,5vw,48px);border-radius:22px;border:1px solid #315d4f;background:radial-gradient(circle at 85% 0%,rgba(233,200,117,.14),transparent 32%),linear-gradient(120deg,#123b30,#0a241e);margin-bottom:18px}
-.eyebrow{display:inline-block;color:var(--bl-gold);font-size:10px;font-weight:950;letter-spacing:1.8px}
-.upload-hero h2{font-size:clamp(32px,6vw,52px);letter-spacing:-1.6px;margin:12px 0 8px}
-.upload-hero h2 em{font-style:normal;color:var(--bl-green)}
-.upload-hero p{max-width:640px;color:#c0d0c7;line-height:1.75;font-size:14px}
-.upload-steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
-.upload-steps span{border:1px solid #386151;background:rgba(4,19,15,.25);padding:10px 13px;border-radius:10px;color:#d7e2da;font-size:11px;font-weight:750}
-.upload-steps b{color:var(--bl-gold);margin-right:7px}
-.upload-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.35fr);gap:18px;align-items:start}
-.upload-guidance,.upload-card{border:1px solid var(--bl-line);border-radius:17px;background:linear-gradient(160deg,#103129,#0b241f);padding:22px}
-.upload-guidance h3,.upload-card h3{font-size:19px;margin-bottom:8px}
-.upload-guidance>p,.locked-card p{color:var(--bl-muted);font-size:13px;line-height:1.7}
-.guide-item{padding:15px 0;border-bottom:1px solid var(--bl-line)}
-.guide-item b{display:block;color:var(--bl-gold);font-size:13px;margin-bottom:5px}
-.guide-item span{display:block;color:#b7c8be;font-size:12px;line-height:1.65}
-.upload-note{margin-top:18px;padding:14px;border-radius:12px;background:rgba(34,189,131,.09);border:1px solid rgba(34,189,131,.22);font-size:12px;line-height:1.7;color:#c4d6cc}
-.upload-note b{color:var(--bl-green)}
-.upload-form-wrap{min-width:0}
-.form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.form-heading h3{margin-top:5px}
-.free-pill{white-space:nowrap;border-radius:99px;padding:7px 10px;background:rgba(34,189,131,.12);border:1px solid rgba(34,189,131,.3);color:var(--bl-green);font-size:9px;font-weight:950;letter-spacing:1px}
-.artist-line{background:#0a211c;border:1px solid var(--bl-line);border-radius:9px;padding:12px;color:#b9cbc1;font-size:12px;margin-bottom:15px}
-.artist-line b{color:var(--bl-gold)}
-.upload-card label{display:block;font-size:12px;font-weight:800;margin:14px 0 5px}
-.upload-card label strong{color:var(--bl-gold)}
-.upload-card input,.upload-card select,.upload-card textarea{margin:0;padding:12px;font-size:13px}
-.field-hint{display:block;color:#8fa99b;font-size:10px;margin-top:5px}
-.upload-publish{margin-top:20px;display:flex;align-items:center;justify-content:space-between;padding:15px 17px}
-.upload-publish span{font-size:18px}
-.form-terms{margin-top:12px;color:#82998e;font-size:10px;line-height:1.6}
-.locked-card{text-align:center;padding:38px 24px}
-.upload-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:17px;background:rgba(34,189,131,.12);border:1px solid rgba(34,189,131,.3);color:var(--bl-gold);font-size:30px}
-.locked-card .btn{margin-top:18px}
-@media(max-width:720px){.wrap{padding:16px 13px 30px}.topbar{padding:10px 12px;gap:8px}.brand small{font-size:8px}.searchBar{min-width:0}.searchBar input{font-size:11px;padding:10px}.iconBtn{padding:8px}.upload-layout{grid-template-columns:1fr}.upload-guidance{order:2}.upload-form-wrap{order:1}.upload-steps span{flex:1 1 140px}.hero{border-radius:17px}.hero h1{letter-spacing:-1px}}
+    /* Main Content Area */
+    .main-wrapper {
+      margin-left: 250px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
 
-</style>
-<style id="big-life-premium-rebuild">
-:root{
- --ink:#0b1115;--ink-2:#111a20;--surface:#152129;--surface-2:#1b2931;
- --stroke:rgba(225,235,230,.12);--paper:#f3f1e9;--muted:#aab6b5;
- --accent:#c5a66b;--accent-2:#5ca98b;--white:#f7f7f3;
-}
-html{background:var(--ink);scroll-behavior:smooth}
-body{background:var(--ink);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;padding-bottom:0}
-*{box-sizing:border-box}
-header{background:rgba(10,16,20,.97);border-bottom:1px solid var(--stroke);box-shadow:none;backdrop-filter:blur(18px)}
-.topbar{max-width:1320px;min-height:76px;padding:14px 28px;gap:16px}
-.logoBox{width:46px;height:46px;border-radius:7px;background:#101a1f;box-shadow:none;border:1px solid var(--stroke);padding:0}
-.logoBox img{display:block;width:100%;height:100%;object-fit:cover}
-.brand b{font-size:18px;letter-spacing:1.7px;font-weight:850;color:#f4f2eb}
-.brand b span{color:var(--accent)}
-.brand small{font-size:8px;letter-spacing:2.1px;color:#aeb9b5}
-.searchBar{height:42px;max-width:420px;background:#111b21;border:1px solid var(--stroke);border-radius:5px}
-.searchBar input{font-size:13px;color:var(--white)}
-.searchBar button{background:var(--accent);color:#101519;font-size:14px}
-.iconBtn{width:40px;height:40px;border-radius:5px;background:#152129;border:1px solid var(--stroke);font-size:15px}
-nav{max-width:1320px;padding:0 28px 13px;gap:30px;overflow-x:auto}
-nav a{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#aab5b3;padding:10px 0 9px}
-nav a.active{background:none;border-bottom:2px solid var(--accent);color:var(--white)}
-.wrap{max-width:1320px;padding:30px 28px 48px}
-.sec>h2{font-size:26px;letter-spacing:-.6px;font-weight:750}
-.sec>p{color:var(--muted)!important}
-.hero{min-height:365px;border-radius:5px;padding:clamp(34px,6vw,76px);border:1px solid rgba(197,166,107,.25);
- background:linear-gradient(90deg,rgba(7,13,17,.97) 0%,rgba(7,13,17,.86) 48%,rgba(7,13,17,.35) 100%),linear-gradient(135deg,#1b3436,#17272b 55%,#3c3022);
- box-shadow:none}
-.hero:before{content:"BIG LIFE ENTERTAINMENT  /  UGANDA";display:block;color:var(--accent);font-size:10px;letter-spacing:2.4px;font-weight:800;margin-bottom:26px;padding:0;border:0;background:none}
-.hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:42%;background:linear-gradient(90deg,transparent,rgba(197,166,107,.07));pointer-events:none}
-.hero h1{font-size:clamp(42px,6.8vw,78px);line-height:.99;letter-spacing:-2.6px;font-weight:850;max-width:760px}
-.hero h1 i{color:var(--accent);font-style:normal}
-.hero p{max-width:570px;color:#c1cbc7;font-size:15px;line-height:1.8;margin:20px 0}
-.heroBtns{gap:10px;margin-top:24px}
-.btnWhite,.btnDark2,.btn{border-radius:4px;min-height:45px;padding:13px 19px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;box-shadow:none}
-.btnWhite,.btn{background:var(--accent);color:#101619;border:1px solid var(--accent)}
-.btnDark2{background:transparent;border:1px solid rgba(243,241,233,.42);color:var(--white)}
-.sectionTitle{margin:42px 0 17px;padding-bottom:12px;border-bottom:1px solid var(--stroke);align-items:center}
-.sectionTitle h2{font-size:19px;letter-spacing:-.25px;font-weight:750}
-.sectionTitle span{color:var(--accent);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.songGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.songCard{background:transparent;border:0;border-radius:3px;overflow:hidden;box-shadow:none}
-.songCover{aspect-ratio:1/1;background:#172127;border-radius:3px}
-.songCover img{transition:transform .35s ease}
-.songCard:hover .songCover img{transform:scale(1.035)}
-.songCover .playOver{padding:12px;background:linear-gradient(transparent 50%,rgba(0,0,0,.78))}
-.songCover .playOver button{width:40px;height:40px;background:var(--accent);color:#101619;box-shadow:none;border-radius:50%;font-size:16px}
-.songCover .playOver span{font-size:9px;letter-spacing:.3px;border-radius:2px}
-.songInfo{padding:11px 0}
-.songInfo b{font-size:13px;font-weight:750;color:#f2f1eb}
-.songInfo span{font-size:11px;color:#98a6a2}
-.songInfo .actions{gap:6px;margin-top:9px}
-.songInfo .actions button{background:#142027;border:1px solid var(--stroke);border-radius:3px;color:#dfe4df;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
-.songInfo .actions button.dl{background:var(--accent);color:#11181b;border-color:var(--accent)}
-.artistGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.artistCard{background:#111b20;border:1px solid var(--stroke);border-radius:3px;padding:19px 12px;box-shadow:none}
-.artistCard img{width:82px;height:82px;border:1px solid var(--accent);padding:2px}
-.artistCard b{font-size:13px;letter-spacing:.1px}
-.artistCard span{font-size:10px;color:var(--muted)}
-.artistCard button{background:transparent;color:var(--accent);border:1px solid rgba(197,166,107,.45);border-radius:3px;text-transform:uppercase;letter-spacing:.7px;font-size:9px}
-.card,.songRow,.statCard,.upload-guidance,.upload-card{background:#111b20;border:1px solid var(--stroke);border-radius:4px;box-shadow:none}
-.songRow{padding:12px;border-radius:3px}
-.rank{color:var(--accent)}
-input,select,textarea{background:#0e181d;border:1px solid #34434a;border-radius:3px;color:var(--white)}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(197,166,107,.12)}
-.tabBtn,.adminTab,.pill,.smallBtn{border-radius:3px}
-.tabBtn.active,.adminTab.active{background:var(--accent);color:#11181b}
-.profTop{background:#d8c394;color:#17201f;border-radius:4px}
-.upload-hero{border-radius:4px;background:linear-gradient(110deg,#132c2b,#15232a 68%,#342d22);border:1px solid rgba(197,166,107,.25)}
-.upload-hero h2 em{color:var(--accent)}
-.upload-guidance,.upload-card{border-radius:4px}
-.upload-icon{border-radius:4px;background:#1b302c;border:1px solid rgba(197,166,107,.3)}
-.free-pill{border-radius:3px;color:#d7c08d;background:rgba(197,166,107,.09);border-color:rgba(197,166,107,.25)}
-footer.bl-footer{margin-top:52px;padding:0;background:#080e12;border-top:1px solid var(--stroke);text-align:left;color:#aab6b2}
-.footer-inner{max-width:1320px;margin:auto;padding:48px 28px 38px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:34px}
-.footer-brandline{display:flex;align-items:center;gap:12px;color:#f3f1e9;font-weight:850;letter-spacing:1.2px;font-size:14px}
-.footer-brandline img{width:42px;height:42px;object-fit:cover;border-radius:4px;border:1px solid var(--stroke)}
-.footer-brandline b{color:var(--accent)}
-.footer-brand p{max-width:310px;margin:17px 0;color:#9ba9a5;font-size:12px;line-height:1.8}
-.footer-tag{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.8px}
-.footer-col{display:flex;flex-direction:column;gap:12px}
-.footer-col h4{margin:4px 0 7px;color:var(--accent);font-size:10px;letter-spacing:1.8px}
-.footer-col a,.footer-col span{color:#aab6b2;font-size:12px;line-height:1.6}
-.footer-col a:hover{color:#fff}
-.footer-bottom{max-width:1320px;margin:auto;padding:17px 28px 20px;border-top:1px solid var(--stroke);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#71807b;font-size:10px}
-.wa{background:#183d32;color:#eaf4ed;border:1px solid rgba(92,169,139,.45);border-radius:4px;box-shadow:none;font-size:12px}
-.player{background:rgba(9,17,21,.98);border-top:1px solid var(--accent);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
-.playerBtn{background:var(--accent);color:#111;border-radius:50%;box-shadow:none}
-.drawer{background:#111b20;color:var(--white);border:1px solid var(--stroke)}
-.gate-panel{border-radius:5px!important;background:#111b20!important;border:1px solid var(--stroke)!important;box-shadow:0 25px 70px rgba(0,0,0,.35)!important}
-.gate-mark{background:#111b20!important;border:1px solid var(--stroke);border-radius:4px!important;color:var(--accent)!important;box-shadow:none}
-.gate-logo img{width:100%;height:100%;object-fit:cover}
-.gate-panel h1{font-size:clamp(36px,7vw,48px);letter-spacing:-1.6px}
-.gate-panel h1 em,.gate-brand strong span,.gate-kicker{color:var(--accent)!important}
-.gate-tabs{border-radius:4px!important}.gate-tabs button{border-radius:3px!important}
-.gate-tabs button.selected,.gate-submit{background:var(--accent)!important;color:#101619!important;border-radius:3px!important}
-#welcomeGate input{border-radius:3px!important}
-#siteShell[hidden]{display:none!important}
-.bottomNav{display:none!important}
-@media(min-width:900px){body{padding-bottom:0}.bottomNav{display:none!important}}
-@media(max-width:760px){
- .topbar{display:grid;grid-template-columns:42px minmax(0,1fr) 38px 38px;gap:8px;padding:10px 12px}
- .brand{min-width:0}.brand b{font-size:15px;white-space:nowrap}.brand small{font-size:6px;letter-spacing:1px;white-space:nowrap}
- .searchBar{grid-column:1/-1;grid-row:2;max-width:none;width:100%;height:39px}
- .iconBtn{width:38px;height:38px}
- nav{padding:0 13px 10px;gap:22px}
- nav a{font-size:10px;letter-spacing:1px}
- .wrap{padding:17px 14px 32px}
- .hero{min-height:300px;padding:30px 22px;border-radius:3px}
- .hero h1{font-size:clamp(37px,9vw,54px);letter-spacing:-1.7px}
- .hero p{font-size:13px;line-height:1.7}
- .sectionTitle{margin:30px 0 13px}
- .songGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .artistGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
- .artistCard{padding:12px 7px}
- .artistCard img{width:62px;height:62px}
- .footer-inner{padding:34px 18px 27px;grid-template-columns:1fr 1fr;gap:26px 20px}
- .footer-brand{grid-column:1/-1}
- .footer-bottom{padding:15px 18px 20px;display:grid;gap:8px}
- .wa{right:12px;bottom:16px}
-}
-@media(max-width:380px){
- .brand b{font-size:13px}.brand small{display:none}
- .topbar{grid-template-columns:38px minmax(0,1fr) 35px 35px}
- .iconBtn{width:35px;height:36px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .search-box {
+      display: flex; align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 16px;
+      width: 100%; max-width: 400px;
+    }
+    .search-box input {
+      background: transparent; border: none; outline: none;
+      color: var(--text-primary); width: 100%; margin-left: 8px; font-size: 0.9rem;
+    }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-primary); padding: 8px 14px; border-radius: 99px;
+      cursor: pointer; font-weight: 600; font-size: 0.85rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .icon-btn:hover { border-color: var(--accent-gold); }
 
-<style id="big-life-upload-account-fixes">
-.google-access{margin:18px 0 8px}.google-divider{display:flex;align-items:center;gap:12px;color:#84918d;font-size:9px;letter-spacing:1.6px;font-weight:800;margin:12px 0}.google-divider:before,.google-divider:after{content:"";height:1px;background:rgba(220,230,225,.16);flex:1}.google-button-slot{display:flex;justify-content:center;min-height:44px}.google-button-slot iframe{max-width:100%}.gate-error{color:#d99b8b;font-size:11px;margin-top:7px;text-align:center}
-.artist-line{display:none!important}#uArtist{border:1px solid #53635e;background:#101a1e;color:#f7f7f3}
-.upload-form-wrap .upload-card{padding:clamp(20px,4vw,34px)}.upload-form-wrap label{display:block;margin:17px 0 7px;color:#d9dfda;font-size:12px;font-weight:750;letter-spacing:.2px}.upload-form-wrap input,.upload-form-wrap select,.upload-form-wrap textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:3px;background:#0c1519;border:1px solid #34444a;color:#f4f4ee;font-size:14px}.upload-form-wrap input[type=file]{padding:9px;color:#aebbb5}.upload-form-wrap .field-hint{display:block;color:#8d9b96;font-size:10px;margin-top:6px}.upload-publish{width:100%;min-height:52px;margin-top:22px;background:#c5a66b;color:#101619;border:0;border-radius:3px;font-size:12px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
-.songInfo .actions{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}.songInfo .actions button{min-height:39px;padding:8px 10px;border-radius:3px;font-size:10px;letter-spacing:.45px;font-weight:800}.songInfo .actions button.dl{background:#c5a66b;border:1px solid #c5a66b;color:#101619}
-.song-detail-premium{display:grid;grid-template-columns:minmax(220px,360px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(18px,4vw,42px);background:#111b20;border:1px solid rgba(225,235,230,.12);border-radius:4px}.detail-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}.detail-copy h2{font-size:clamp(28px,4vw,46px);margin:12px 0 6px;letter-spacing:-1px}.detail-artist{color:#c5a66b;font-weight:800;cursor:pointer}.detail-meta{color:#9eaaa5;font-size:11px;margin:12px 0}.detail-description{color:#c2ccc6;line-height:1.8;font-size:13px}.detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.detail-actions button{min-height:44px;padding:12px 16px;border-radius:3px;font-size:10px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}.detail-actions .download-primary{background:#c5a66b;color:#101619;border:1px solid #c5a66b}.detail-actions .save-detail{background:transparent;color:#e9eee9;border:1px solid #586761}
-.account-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:15px;background:#111b20;border:1px solid rgba(225,235,230,.12);border-radius:3px}.account-summary div{display:grid;gap:4px}.account-summary strong{font-size:14px}.account-summary span{font-size:11px;color:#9eaaa5}.account-signout{background:transparent;color:#d5b67b;border:1px solid rgba(197,166,107,.45);padding:9px 13px;border-radius:3px;font-size:10px;font-weight:800;text-transform:uppercase}
-@media(max-width:650px){.song-detail-premium{grid-template-columns:1fr}.detail-art{max-width:300px;margin:auto}.detail-actions{display:grid;grid-template-columns:1fr 1fr}.detail-actions .save-detail{grid-column:1/-1}}
+    /* Sections */
+    .content { padding: 28px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .page-section { display: none; animation: fadeIn 0.25s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Big Life member dashboard: consistent dark premium visual system */
-.profTop{background:linear-gradient(145deg,#14231f 0%,#101820 58%,#171d24 100%)!important;color:#f4f5f2!important;border:1px solid rgba(197,166,107,.34);border-radius:16px!important;padding:24px!important;text-align:left!important;box-shadow:0 16px 38px rgba(0,0,0,.22)}
-.profAvatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#c5a66b,#8b6b37)!important;color:#101619!important;font-size:30px;border:3px solid rgba(255,255,255,.12);margin:0 0 14px!important}
-.profTop h3{font-size:22px;color:#f7f7f3;margin:0!important}
-.profTop .profile-handle{color:#aab6af!important;font-size:12px;margin:5px 0 18px;letter-spacing:.2px}
-.profTop .profile-note{color:#c5a66b;font-size:12px;font-weight:800;letter-spacing:.7px;margin:10px 0 18px}
-.profTop .profStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
-.profTop .profStats div{text-align:left}.profTop .profStats b{font-size:21px;color:#f4f5f2}.profTop .profStats span{display:block;color:#aab6af;font-size:11px;margin-top:3px}
-.profTop h4{color:#f4f5f2;font-size:14px;letter-spacing:.2px}
-.profTop .empty{color:#aab6af!important;line-height:1.6;font-size:13px}
-#account .card{background:linear-gradient(145deg,#111c20,#0d171b);border:1px solid rgba(197,166,107,.2);border-radius:14px}
-.google-button-slot{width:100%;min-height:44px;justify-content:center}.google-button-slot iframe{max-width:100%}
-</style>
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e1507 0%, #18181f 55%, #261010 100%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber); padding: 6px 12px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2.6rem; line-height: 1.1; margin-bottom: 14px; }
+    .hero h1 em { color: var(--accent-amber); font-style: italic; }
+    .hero p { color: var(--text-secondary); max-width: 580px; line-height: 1.6; margin-bottom: 24px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--accent-gold); color: #09090b; border: none;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-amber); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border);
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent-amber); }
 
-</head><body>
-<div id="siteShell" hidden>
-<header><div class="topbar"><div class="logoBox"><img src="logo.png" onerror="this.style.display='none';this.parentElement.textContent='B'"></div><div class="brand"><b>BIG <span>LIFE</span></b><small>UGANDAN MUSIC • CULTURE • SOUND</small></div>
-<div class="searchBar"><input id="q" placeholder="Search songs, artists..." autocomplete="off"><button onclick="doSearch()">🔍</button></div>
-<button class="iconBtn" onclick="show('notifs',null)">🔔<span class="bellDot" id="bellDot">0</span></button>
-<button class="iconBtn" onclick="show('account',null)">👤</button></div>
-<nav><a href="#" onclick="show('home',this)" class="active">Home</a><a href="#" onclick="show('discover',this)">Discover</a><a href="#" onclick="show('chart',this)">Chart</a><a href="#" onclick="show('artists',this)">Artists</a><a href="#" onclick="show('upload',this)">Upload</a><a href="#" onclick="show('account',this)">Account</a><a href="#" onclick="show('about',this)">About</a></nav></header>
-<div class="wrap">
-<div id="home" class="sec active"><div class="hero"><h1>UGANDA'S SOUND.<br><i>YOUR STAGE.</i></h1><p>Stream 100% Ugandan music. Follow artists you love. Download songs to listen offline. Discover the next star before everyone else.</p><div class="heroBtns"><button class="btnWhite" onclick="show('upload',null)">+ Upload Your Song</button><button class="btnDark2" onclick="show('discover',null)">▶ Discover Music</button></div></div>
-<div class="sectionTitle"><h2>Trending now</h2><span onclick="show('chart',null)">See all →</span></div><div class="songGrid" id="homeGrid"></div>
-<div class="sectionTitle"><h2>Featured artists</h2><span onclick="show('artists',null)">See all →</span></div><div class="artistGrid" id="homeArtists"></div>
-<div class="sectionTitle"><h2>New releases</h2><span onclick="show('discover',null)">See all →</span></div><div id="list"></div><div id="emptyHome" class="card" style="display:none"><h3>No songs yet</h3><p>Be first to upload!</p><br><button class="btn" onclick="show('upload',null)">Upload Song →</button></div></div>
-<div id="discover" class="sec"><h2>Discover music</h2><p style="color:#aaa;font-size:13px;margin:6px 0">Find your next favourite song</p><div class="chipRow" style="margin:12px 0"><button class="active" onclick="filterGenre('All',this)">All</button><button onclick="filterGenre('Afrobeat',this)">Afrobeat</button><button onclick="filterGenre('Amapiano',this)">Amapiano</button><button onclick="filterGenre('Dancehall',this)">Dancehall</button><button onclick="filterGenre('Gospel',this)">Gospel</button><button onclick="filterGenre('HipHop',this)">HipHop</button><button onclick="filterGenre('R&B',this)">R&B</button></div><div class="songGrid" id="discoverGrid"></div><div id="emptyDiscover" class="card" style="display:none">No songs in this genre yet.</div></div>
-<div id="searchResults" class="sec"><h2>🔍 Search Results</h2><p id="searchInfo" style="color:#aaa;font-size:13px;margin:6px 0"></p><div id="searchList"></div><button class="btn btnDark" onclick="show('home',null)">← Back</button></div>
-<div id="chart" class="sec"><h2>Big Life chart</h2><p style="color:#aaa;font-size:13px">Most played this week - 100% real plays</p><div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><span class="pill" id="statSongs">0 Songs</span><span class="pill" id="statArtists">0 Artists</span><span class="pill">🇺🇬 100% Ugandan</span></div><div id="chartList"></div><br><button class="smallBtn" onclick="clearDuplicates()">🧹 Remove Duplicate Songs</button></div>
-<div id="songdetail" class="sec"><div id="songDetailContent"></div><br><button class="btn btnDark" onclick="show('home',null)">← Back</button></div>
-<div id="artists" class="sec"><h2>Artists</h2><p style="color:#aaa;font-size:13px;margin:6px 0">Follow your favourite Ugandan artists</p><br><div class="artistGrid" id="artistList"></div></div>
-<div id="notifs" class="sec"><h2>Messages</h2><button class="btn" onclick="enableNotify()">🔔 Enable Phone Notifications</button><p id="notifStatus" class="notifStatus"></p><br><button class="smallBtn" onclick="clearAllMessages()">🗑️ Clear All Messages</button><br><br><div id="smsList"></div><div id="smsThread" style="display:none"><button class="smallBtn" onclick="closeThread()">← All Messages</button><br><br><div id="threadHeader"></div><div id="threadMsgs"></div></div></div>
-<div id="account" class="sec"><h2>Your account</h2><br><div class="card" id="accountFormBox"><div class="tabRow"><button class="tabBtn active" id="tabReg" onclick="gateTab('reg')">Create Account</button><button class="tabBtn" id="tabLog" onclick="gateTab('log')">Login</button></div><br><div id="googleBtnWrap"></div><p id="googleErr" style="font-size:12px;color:#FF3B30;text-align:center;margin-top:8px"></p><p style="font-size:12px;color:#888;margin:12px 0;text-align:center">OR continue with Email</p><div id="gateReg"><input id="gName" placeholder="Full / Stage Name *" autocomplete="off"><input id="gEmail" placeholder="Email *" autocomplete="off"><input type="password" id="gPass" placeholder="Create Password *" autocomplete="new-password"><input id="gWhats" placeholder="WhatsApp e.g 256744512203 *" autocomplete="off"><input id="gLocation" placeholder="Location e.g Kampala *" autocomplete="off"><textarea id="gBio" placeholder="Bio *"></textarea><button class="btn" onclick="gateRegister()">Create Account →</button></div><div id="gateLog" style="display:none"><input id="glEmail" placeholder="Email" autocomplete="off"><input type="password" id="glPass" placeholder="Password" autocomplete="off"><button class="btn" onclick="gateLogin()">Login →</button></div></div><div id="profileSection"></div><br><div class="card"><h3>Your uploads</h3><div id="mySongsList"></div><h3 style="margin-top:14px">Saved music</h3><div id="mySavedList"></div></div></div>
-<div id="upload" class="sec">
-<div class="upload-hero"><span class="eyebrow">BIG LIFE ARTIST HUB</span><h2>Put your sound <em>out there.</em></h2><p>Upload your music, reach new listeners and help move Ugandan sound forward. Artist uploads are free.</p><div class="upload-steps"><span><b>01</b> Add song details</span><span><b>02</b> Add your audio</span><span><b>03</b> Publish to Big Life</span></div></div>
-<div class="upload-layout">
-<div class="upload-guidance"><h3>Before you upload</h3><p>Give listeners everything they need to discover your release.</p><div class="guide-item"><b>Song details</b><span>Use the official title and choose the closest genre.</span></div><div class="guide-item"><b>Audio file</b><span>Upload a clear MP3, WAV or supported audio file. Maximum 20 MB for this browser version.</span></div><div class="guide-item"><b>Cover artwork</b><span>Use artwork you own or have permission to publish.</span></div><div class="upload-note"><b>Artist support</b><br>Need help with a release? Contact the Big Life team on WhatsApp.</div></div>
-<div class="upload-form-wrap">
-<div id="uploadLocked" class="card upload-card locked-card"><div class="upload-icon">♫</div><h3>Artist access</h3><p>Create a free Big Life account or log in to submit your music.</p><button class="btn" onclick="show('account',null)">Create account / Log in →</button></div>
-<div id="uploadForm" style="display:none"><div class="card upload-card"><div class="form-heading"><div><span class="eyebrow">NEW RELEASE</span><h3>Song submission</h3></div><span class="free-pill">FREE UPLOAD</span></div><label>Song title <strong>*</strong></label><input id="uTitle" placeholder="Enter the official song title" autocomplete="off"><label>Artist / group name <strong>*</strong></label><input id="uArtist" placeholder="Enter the artist or group name" autocomplete="off"><label>Music genre</label><select id="uGenre"><option>Afrobeat</option><option>Amapiano</option><option>Dancehall</option><option>Gospel</option><option>HipHop</option><option>R&B</option><option>Zouk</option><option>Other</option></select><label>About this song</label><textarea id="uBio" placeholder="Tell listeners about the song, its story or inspiration..."></textarea><label>Audio file <strong>*</strong></label><input type="file" id="uAudio" accept="audio/*,.mp3,.wav,.m4a"><small class="field-hint">MP3 / WAV / M4A · Maximum 20 MB</small><label>Cover artwork <strong>*</strong></label><input type="file" id="uCover" accept="image/*"><small class="field-hint">Square artwork is recommended.</small><button class="btn upload-publish" id="upBtnSong" onclick="uploadSong()">Publish song <span>→</span></button><p id="upMsg" style="margin-top:10px;color:#27c78b;font-weight:700"></p><p class="form-terms">Only upload music and artwork you have the rights to share.</p></div></div>
-</div></div></div>
-<div id="about" class="sec"><div class="card"><h2>ABOUT BIG LIFE</h2><br><p style="line-height:1.9">Big Life Entertainment is Uganda's music streaming platform.<br><br>Artists upload their songs. Fans discover new music, follow artists, like, save and download songs.<br><br>We built Big Life to give every talented artist a stage - whether you are famous or just starting. No barriers. Just upload and be heard.<br><br>This is the home of Ugandan music.<br><br><b>Big Life. Big Sound. Big Future.</b><br><br>📱 WhatsApp: +256744512203<br>✉️ biglifeentertainment9@gmail.com<br>📍 Kampala, Uganda</p></div></div>
-<div id="admin-secret" class="sec"><h2>👑 Control Center</h2><br><div class="card" id="adminLoginBox" style="text-align:center"><div style="font-size:48px">👑</div><h3>Welcome Boss</h3><br><input type="password" id="aPass" placeholder="Password" style="text-align:center" autocomplete="off"><button class="btn btnDark" onclick="adminLogin()">Unlock →</button><p id="adminErr" style="color:#FF3B30;margin-top:10px"></p></div><div id="adminPanel" style="display:none"><div class="statGrid"><div class="statCard"><b id="stUsers">0</b><span>Total Users</span></div><div class="statCard"><b id="stSongs">0</b><span>Songs</span></div><div class="statCard"><b id="stArtists">0</b><span>Artists</span></div><div class="statCard"><b id="stPlays">0</b><span>Total Plays</span></div></div><div style="display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin:10px 0"><button class="adminTab active" onclick="adminTab('overview',this)">Overview</button><button class="adminTab" onclick="adminTab('users',this)">👥 Users</button><button class="adminTab" onclick="adminTab('songs',this)">🎵 Songs</button><button class="adminTab" onclick="adminTab('msgs',this)">Messages</button><button class="adminTab" onclick="adminTab('broadcast',this)">📢 Broadcast</button></div><div id="admOverview"><div class="card"><h3>📢 Broadcast to All</h3><input id="broadcastMsg" placeholder="Type message to ALL users..."><button class="btn" onclick="broadcast()">Send Message To All →</button></div><br><div class="card"><h3>Fix Duplicates</h3><button class="btn btnDark" onclick="clearDuplicates()">🧹 Remove Duplicate Songs</button></div></div><div id="admUsers" style="display:none"><div id="adminArtists" style="margin-top:10px"></div></div><div id="admSongs" style="display:none"><div id="liveList"></div></div><div id="admMsgs" style="display:none"><div id="adminMsgList"></div></div><div id="admBroadcast" style="display:none"><div class="card"><h3>📢 Broadcast</h3><input id="broadcastMsg2" placeholder="Message to ALL users"><button class="btn" onclick="broadcast2()">Send →</button></div></div><br><button class="btn" onclick="enableNotify()">🔔 Enable Admin Phone Notifications</button></div></div>
-</div>
-<footer class="bl-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-brandline"><img src="logo.png" alt="Big Life Entertainment logo" onerror="this.style.display='none'"><span>BIG LIFE <b>ENTERTAINMENT</b></span></div>
-      <p>Ugandan music. Independent voices. A bigger stage for the sound of home.</p>
-      <div class="footer-tag">UGANDAN MUSIC · CULTURE · SOUND</div>
-    </div>
-    <div class="footer-col"><h4>EXPLORE</h4><a href="#" onclick="show('home',null)">Home</a><a href="#" onclick="show('discover',null)">Discover music</a><a href="#" onclick="show('chart',null)">Big Life Chart</a><a href="#" onclick="show('artists',null)">Artists</a></div>
-    <div class="footer-col"><h4>FOR ARTISTS</h4><a href="#" onclick="show('upload',null)">Submit your music</a><a href="#" onclick="show('account',null)">Your account</a><a href="https://wa.me/256744512203">Creator support</a></div>
-    <div class="footer-col footer-contact"><h4>CONTACT</h4><a href="https://wa.me/256744512203">WhatsApp: +256 744 512203</a><a href="mailto:biglifeentertainment9@gmail.com">biglifeentertainment9@gmail.com</a><span>Kampala, Uganda</span></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 Big Life Entertainment. All rights reserved.</span><span>Promoting Ugandan talent to the world.</span><span id="secretFooter">Big Life. Big Sound. Big Future.</span></div>
-</footer>
+    /* Section Headers */
+    .sec-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 28px 0 16px;
+    }
+    .sec-header h2 { font-size: 1.4rem; }
+    .link-btn { background: none; border: none; color: var(--accent-amber); font-weight: 600; cursor: pointer; }
 
-<a class="wa" href="https://wa.me/256744512203">💬 Chat Us</a>
-<div class="player" id="player" style="display:none"><div class="playerTop"><img id="pCover" src="logo.png"><div class="meta"><b id="pTitle">No song playing</b><span id="pArtist">Big Life</span></div><button class="playerBtn" onclick="togglePlayer()">⏸</button><button class="smallBtn" onclick="downloadSong(curSongIdx)">⬇ Download</button><button class="smallBtn" onclick="nextSong()">Next ⏭</button></div><div class="playerProgress"><i id="pProg"></i></div><div class="playerTime"><span id="pCur">0:00</span><span id="pDur">0:00</span></div><audio id="mainAudio" ontimeupdate="updatePlayer()" onended="nextSong()"></audio></div>
-<div class="drawer" id="commentDrawer" aria-hidden="true" style="display:none"><div class="cmtHead"><b id="cmtCount">0 comments</b><button onclick="closeDrawer()">✕</button></div><div id="commentList"></div><div class="cmtInputBar"><input id="commentInput" placeholder="Add comment..."><button class="btn" style="width:auto;padding:10px 18px" onclick="addComment()">Post</button></div></div>
-</div>
-<section id="welcomeGate" aria-label="Big Life account access">
-  <div class="gate-panel">
-    <div class="gate-brand">
-      <div class="gate-mark gate-logo"><img src="logo.png" alt="Big Life Entertainment" onerror="this.parentElement.textContent='BIG LIFE'"></div>
-      <div><strong>BIG LIFE <span>ENTERTAINMENT</span></strong><small>THE SOUND OF UGANDA</small></div>
-    </div>
-    <div class="gate-kicker">🇺🇬  UGANDA'S MUSIC. ONE HOME.</div>
-    <h1>Welcome to<br><em>Big Life.</em></h1>
-    <p class="gate-intro">Create your free account to discover, stream, save and download music from Uganda.</p>
-    <div class="gate-tabs">
-      <button type="button" id="welcomeRegTab" class="selected" onclick="welcomeTab('register')">Create account</button>
-      <button type="button" id="welcomeLoginTab" onclick="welcomeTab('login')">Log in</button>
-    </div>
-    <div class="google-access">
-      <div class="google-divider"><span>OR CONTINUE WITH</span></div>
-      <div id="welcomeGoogleBtn" class="google-button-slot"></div>
-      <p id="welcomeGoogleErr" class="gate-error" role="alert"></p>
-    </div>
-    <div id="welcomeRegisterForm">
-      <label for="welcomeName">Your name</label><input id="welcomeName" autocomplete="name" placeholder="e.g. Keita Beats">
-      <label for="welcomeEmail">Email address</label><input id="welcomeEmail" type="email" autocomplete="email" placeholder="you@example.com">
-      <label for="welcomePassword">Create password</label><input id="welcomePassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
-      <label for="welcomeWhats">WhatsApp number</label><input id="welcomeWhats" autocomplete="tel" placeholder="e.g. 256744512203">
-      <label for="welcomeLocation">Your location</label><input id="welcomeLocation" autocomplete="address-level2" placeholder="e.g. Kampala, Uganda">
-      <button class="gate-submit" type="button" onclick="welcomeRegister()">Create my free account <span>→</span></button>
-    </div>
-    <div id="welcomeLoginForm" style="display:none">
-      <label for="welcomeLoginEmail">Email address</label><input id="welcomeLoginEmail" type="email" autocomplete="email" placeholder="you@example.com">
-      <label for="welcomeLoginPassword">Password</label><input id="welcomeLoginPassword" type="password" autocomplete="current-password" placeholder="Your password">
-      <button class="gate-submit" type="button" onclick="welcomeLogin()">Log in to Big Life <span>→</span></button>
-    </div>
-    <p id="welcomeError" class="gate-error" role="alert"></p>
-    <div class="gate-foot">By continuing, you agree to use Big Life respectfully and support Ugandan music.</div>
-  </div>
-</section>
-<script>
-const CLIENT_ID="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com";
-window.addEventListener("load",()=>{initGoogle();});
-document.addEventListener("DOMContentLoaded",()=>{initGoogle();});
-const ADMIN_PASS="kei4";
-let songs=JSON.parse(localStorage.getItem('bl_songs')||'[]');
-let users=JSON.parse(localStorage.getItem('bl_users')||'[]');
-let notifs=JSON.parse(localStorage.getItem('bl_notifs')||'[]');
-let follows=JSON.parse(localStorage.getItem('bl_follows')||'[]');
-let likes=JSON.parse(localStorage.getItem('bl_likes')||'[]');
-let saved=JSON.parse(localStorage.getItem('bl_saved')||'[]');
-let comments=JSON.parse(localStorage.getItem('bl_comments')||'{}');
-let currentUser=JSON.parse(localStorage.getItem('bl_current')||'null');
-let curGenre='All', curSongIdx=null, curCommentSong=null, curCommentType='song', uploading=false, db=null;
-function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('biglife_db',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});}
-function dbPut(id,blob){return new Promise((res,rej)=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').put(blob,id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
-function dbGet(id){return new Promise((res,rej)=>{let tx=db.transaction('files','readonly');let q=tx.objectStore('files').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
-async function loadSongURLs(){if(!db)await openDB();for(let s of songs){if(s.fileId && !s.url){let blob=await dbGet(s.fileId);if(blob)s.url=URL.createObjectURL(blob);}if(s.coverId && !s.cover){let blob=await dbGet(s.coverId);if(blob)s.cover=URL.createObjectURL(blob);}else if(s.cover && s.cover.startsWith('blob:')){s.cover='';}}}
-function save(){try{let ss=songs.map(s=>({title:s.title,artist:s.artist,genre:s.genre,bio:s.bio,fileId:s.fileId,coverId:s.coverId,plays:s.plays||0,likes:s.likes||0,downloads:s.downloads||0}));localStorage.setItem('bl_songs',JSON.stringify(ss));localStorage.setItem('bl_users',JSON.stringify(users));localStorage.setItem('bl_notifs',JSON.stringify(notifs));localStorage.setItem('bl_follows',JSON.stringify(follows));localStorage.setItem('bl_likes',JSON.stringify(likes));localStorage.setItem('bl_saved',JSON.stringify(saved));localStorage.setItem('bl_comments',JSON.stringify(comments));localStorage.setItem('bl_current',JSON.stringify(currentUser));}catch(e){alert('Storage full');}}
-function esc(s){return String(s||'').replace(/</g,'&lt;')}
+    /* Genre Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-secondary); padding: 7px 16px; border-radius: 99px;
+      cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .pill.active, .pill:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
 
-function lockSite(){
-  document.getElementById('siteShell').hidden=true;
-  document.getElementById('welcomeGate').classList.add('visible');
-  document.body.classList.remove('is-playing');
-  document.getElementById('welcomeError').textContent='';
-}
-function unlockSite(){
-  document.getElementById('siteShell').hidden=false;
-  document.getElementById('welcomeGate').classList.remove('visible');
-  document.getElementById('welcomeError').textContent='';
-  renderHome();renderSongs();renderDiscover();renderAccount();renderMsgs();updateNotifStatus();
-}
-function welcomeTab(which){
-  const reg=which==='register';
-  document.getElementById('welcomeRegisterForm').style.display=reg?'block':'none';
-  document.getElementById('welcomeLoginForm').style.display=reg?'none':'block';
-  document.getElementById('welcomeRegTab').classList.toggle('selected',reg);
-  document.getElementById('welcomeLoginTab').classList.toggle('selected',!reg);
-  document.getElementById('welcomeError').textContent='';
-  initGoogle();
-}
-function welcomeRegister(){
-  const n=document.getElementById('welcomeName').value.trim();
-  const e=document.getElementById('welcomeEmail').value.trim().toLowerCase();
-  const p=document.getElementById('welcomePassword').value;
-  const w=document.getElementById('welcomeWhats').value.trim();
-  const l=document.getElementById('welcomeLocation').value.trim();
-  const err=document.getElementById('welcomeError');
-  if(!n||!e||!p||!w||!l){err.textContent='Please complete all the fields to create your account.';return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){err.textContent='Please enter a valid email address.';return;}
-  if(p.length<8){err.textContent='Your password must be at least 8 characters.';return;}
-  if(users.some(u=>(u.email||'').toLowerCase()===e)){err.textContent='That email is already registered. Please log in.';welcomeTab('login');document.getElementById('welcomeLoginEmail').value=e;return;}
-  const u={name:n,email:e,pass:p,whats:w,loc:l,bio:''};
-  users.push(u);currentUser=u;save();unlockSite();
-}
-function welcomeLogin(){
-  const e=document.getElementById('welcomeLoginEmail').value.trim().toLowerCase();
-  const p=document.getElementById('welcomeLoginPassword').value;
-  const u=users.find(x=>(x.email||'').toLowerCase()===e&&x.pass===p);
-  if(!u){document.getElementById('welcomeError').textContent='Email or password is incorrect. Please try again.';return;}
-  currentUser=u;save();unlockSite();
-}
-function show(id,el){if(!currentUser){lockSite();return;}document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));document.querySelectorAll('.bottomNav div').forEach(d=>d.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='notifs')renderMsgs();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home'){renderHome();renderSongs();}if(id==='discover')renderDiscover();}
-function filterGenre(g,el){curGenre=g;document.querySelectorAll('.chipRow button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderDiscover();renderSongs();}
-function buildSongCard(s,ri){let isSaved=saved.includes('s'+ri);return `<div class="songCard"><div class="songCover" onclick="openSong(${ri})"><img src="${s.cover||'logo.png'}" loading="lazy" onerror="this.src='logo.png'"><div class="playOver"><span>${esc(s.genre)} · ${s.plays||0} plays</span><button aria-label="Play ${esc(s.title)}" onclick="event.stopPropagation();playSong(${ri})">▶</button></div></div><div class="songInfo"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span><div class="actions"><button onclick="saveSong(${ri},this)">${isSaved?'Saved':'Save to library'}</button><button class="dl" onclick="downloadSong(${ri})">Download track ↓</button></div></div></div>`;}
-function renderHome(){let sorted=[...songs].sort((a,b)=>(b.plays||0)-(a.plays||0));document.getElementById('homeGrid').innerHTML=sorted.slice(0,4).map(s=>buildSongCard(s,songs.indexOf(s))).join('')||'<p class="empty">No songs yet. Be first!</p>';let map={};songs.forEach(s=>{if(!map[s.artist])map[s.artist]={name:s.artist,img:s.cover,count:0};map[s.artist].count++;});let arts=Object.values(map).slice(0,3);document.getElementById('homeArtists').innerHTML=arts.map(a=>`<div class="artistCard" onclick="openProfile('${esc(a.name)}')"><img src="${a.img||'logo.png'}" onerror="this.src='logo.png'"><b>${esc(a.name)}</b><span>${a.count} song(s)</span><button class="${follows.includes(a.name)?'done':''}" onclick="event.stopPropagation();followArtist('${esc(a.name)}');renderHome()">${follows.includes(a.name)?'Following ✓':'Follow'}</button></div>`).join('')||'<p class="empty">No artists yet.</p>';}
-function renderSongs(){let f=songs.filter(s=>curGenre==='All'||s.genre===curGenre);document.getElementById('emptyHome').style.display=f.length?'none':'block';document.getElementById('list').innerHTML=f.map(s=>{let ri=songs.indexOf(s);return `<div class="songRow" onclick="openSong(${ri})"><span class="rank">${f.indexOf(s)+1}</span><img src="${s.cover||''}" loading="lazy" onerror="this.src='logo.png'"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)} • ${esc(s.genre)} • ${s.plays||0} plays • ${s.downloads||0} downloads</span></div><button class="playBtn" onclick="event.stopPropagation();playSong(${ri})">▶</button></div>`}).join('');document.getElementById('statSongs').textContent=songs.length+' Songs';document.getElementById('statArtists').textContent=new Set(songs.map(s=>s.artist)).size+' Artists';}
-function renderDiscover(){let f=songs.filter(s=>curGenre==='All'||s.genre===curGenre);document.getElementById('emptyDiscover').style.display=f.length?'none':'block';document.getElementById('discoverGrid').innerHTML=f.map(s=>buildSongCard(s,songs.indexOf(s))).join('');}
-function renderChart(){let sorted=[...songs].sort((a,b)=>(b.plays||0)-(a.plays||0));document.getElementById('chartList').innerHTML=sorted.map(s=>{let ri=songs.indexOf(s);return `<div class="songRow" onclick="openSong(${ri})"><span class="rank">${sorted.indexOf(s)+1}</span><img src="${s.cover||''}" loading="lazy" onerror="this.src='logo.png'"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)} • ${s.plays||0} plays • ${s.downloads||0} downloads</span></div><button class="playBtn" onclick="event.stopPropagation();playSong(${ri})">▶</button></div>`}).join('')||'<p class="empty">No songs yet.</p>';}
-function renderArtists(){let map={};songs.forEach(s=>{if(!map[s.artist])map[s.artist]={name:s.artist,img:s.cover,count:0};map[s.artist].count++;});let arr=Object.values(map);document.getElementById('artistList').innerHTML=arr.map(a=>`<div class="artistCard" onclick="openProfile('${esc(a.name)}')"><img src="${a.img||'logo.png'}" onerror="this.src='logo.png'"><b>${esc(a.name)}</b><span>${a.count} song(s)</span><button class="${follows.includes(a.name)?'done':''}" onclick="event.stopPropagation();followArtist('${esc(a.name)}');renderArtists()">${follows.includes(a.name)?'Following ✓':'Follow'}</button></div>`).join('')||'<p class="empty">No artists yet.</p>';}
-function followArtist(n){if(follows.includes(n))follows=follows.filter(x=>x!==n);else follows.push(n);save();}
-function likeSong(ri,btn){let key='s'+ri;if(likes.includes(key)){likes=likes.filter(x=>x!==key);songs[ri].likes=Math.max(0,(songs[ri].likes||1)-1);}else{likes.push(key);songs[ri].likes=(songs[ri].likes||0)+1;}save();renderHome();renderDiscover();renderSongs();if(curSongIdx===ri)openSong(ri);}
-function saveSong(ri,btn){let key='s'+ri;if(saved.includes(key)){saved=saved.filter(x=>x!==key);alert('Removed from saved');}else{saved.push(key);alert('Saved ❤️');}save();renderHome();renderDiscover();}
-async function downloadSong(ri){if(ri===null||ri===undefined) return alert('Play a song first');let s=songs[ri];if(!s) return;try{await openDB();let blob=await dbGet(s.fileId);if(!blob) return alert('File not found - please re-upload this song (old songs used temporary links)');let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=s.title+' - '+s.artist+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);s.downloads=(s.downloads||0)+1;save();renderHome();renderDiscover();renderSongs();alert('Downloading '+s.title+' 🎵 - Check your Downloads');}catch(e){alert('Download failed - try again');}}
-function playSong(ri){let s=songs[ri];if(!s||!s.url)return alert('Song file not found - please re-upload (old songs used temporary links)');curSongIdx=ri;s.plays=(s.plays||0)+1;save();let a=document.getElementById('mainAudio');a.src=s.url;a.play();document.getElementById('player').style.display='block';document.body.classList.add('is-playing');document.getElementById('pTitle').textContent=s.title;document.getElementById('pArtist').textContent=s.artist;document.getElementById('pCover').src=s.cover||'logo.png';document.querySelector('#player .playerBtn').textContent='⏸';renderSongs();renderHome();renderChart();}
-function togglePlayer(){let a=document.getElementById('mainAudio');if(a.paused){a.play();document.querySelector('#player .playerBtn').textContent='⏸';}else{a.pause();document.querySelector('#player .playerBtn').textContent='▶';}}
-function nextSong(){if(songs.length===0)return;let nxt=(curSongIdx===null?0:curSongIdx+1)%songs.length;playSong(nxt);}
-function fmt(t){if(!t||isNaN(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
-function updatePlayer(){let a=document.getElementById('mainAudio');if(a.duration){document.getElementById('pProg').style.width=(a.currentTime/a.duration*100)+'%';document.getElementById('pCur').textContent=fmt(a.currentTime);document.getElementById('pDur').textContent=fmt(a.duration);}}
-function doSearch(){let q=document.getElementById('q').value.toLowerCase().trim();if(!q)return;let res=songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('searchResults').classList.add('active');document.getElementById('searchInfo').textContent=res.length+' result(s)';document.getElementById('searchList').innerHTML=res.map(s=>`<div class="songRow" onclick="openSong(${songs.indexOf(s)})"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div></div>`).join('')||'<p class="empty">No results.</p>';}
-function openSong(i){curSongIdx=i;let s=songs[i];if(!s)return;document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active'));document.getElementById('songdetail').classList.add('active');document.getElementById('songDetailContent').innerHTML=`<div class="card song-detail-premium"><img src="${s.cover||'logo.png'}" alt="${esc(s.title)} cover artwork" class="detail-art" onerror="this.src='logo.png'"><div class="detail-copy"><span class="eyebrow">BIG LIFE RELEASE</span><h2>${esc(s.title)}</h2><p class="detail-artist" onclick="openProfile('${esc(s.artist)}')">${esc(s.artist)}</p><p class="detail-meta">${esc(s.genre)} · ${(s.plays||0).toLocaleString()} plays · ${(s.downloads||0).toLocaleString()} downloads</p><p class="detail-description">${esc(s.bio||'Discover this release on Big Life Entertainment.')}</p><div class="detail-actions"><button class="btn" onclick="playSong(${i})">Play track ▶</button><button class="btn download-primary" onclick="downloadSong(${i})">Download track ↓</button><button class="save-detail" onclick="saveSong(${i},this)">Save to library</button></div></div></div>`;window.scrollTo(0,0);}
-function gateTab(t){document.getElementById('tabReg').classList.toggle('active',t==='reg');document.getElementById('tabLog').classList.toggle('active',t==='log');document.getElementById('gateReg').style.display=t==='reg'?'block':'none';document.getElementById('gateLog').style.display=t==='log'?'block':'none';}
-function gateRegister(){let n=document.getElementById('gName').value.trim(),e=document.getElementById('gEmail').value.trim().toLowerCase(),p=document.getElementById('gPass').value,w=document.getElementById('gWhats').value.trim(),l=document.getElementById('gLocation').value.trim(),b=document.getElementById('gBio').value.trim();if(!n||!e||!p||!w||!l)return alert('Fill in your name, email, password, WhatsApp and location');if(users.find(u=>(u.email||'').toLowerCase()===e))return alert('Email already registered. Please login.');let u={name:n,email:e,pass:p,whats:w,loc:l,bio:b};users.push(u);currentUser=u;save();unlockSite();}
-function gateLogin(){let e=document.getElementById('glEmail').value.trim().toLowerCase(),p=document.getElementById('glPass').value;let u=users.find(x=>(x.email||'').toLowerCase()===e&&x.pass===p);if(!u)return alert('Wrong email or password');currentUser=u;save();unlockSite();}
-function logout(){currentUser=null;save();lockSite();welcomeTab('login');}
-function openProfile(name,navigate=true){
- let myS=songs.filter(s=>s.artist===name);
- let totalPlays=myS.reduce((a,s)=>a+(s.plays||0),0);
- const isOwn=!!(currentUser&&currentUser.name===name);
- if(navigate)show('account',null);
- const followBlock=isOwn
-  ? `<div class="profStats"><div><b>${myS.length}</b><span>Uploads</span></div><div><b>${totalPlays}</b><span>Plays</span></div><div><b>${myS.reduce((a,s)=>a+(s.downloads||0),0)}</b><span>Downloads</span></div></div><p class="profile-note">Big Life member</p>`
-  : `<div class="profFollow"><div class="profStats"><div><b>${myS.length}</b><span>Songs</span></div><div><b>${totalPlays}</b><span>Plays</span></div><div><b>${follows.includes(name)?'✓':'—'}</b><span>${follows.includes(name)?'Following':'Followers'}</span></div></div><button style="background:#c5a66b;color:#101619;border:0;padding:11px 26px;border-radius:4px;font-weight:900" onclick="followArtist('${esc(name)}');openProfile('${esc(name)}')">${follows.includes(name)?'Following ✓':'Follow Artist'}</button></div>`;
- document.getElementById('profileSection').innerHTML=`<div class="profTop"><div class="profAvatar">${esc((name||'H')[0])}</div><h3 style="margin-top:8px">${esc(name)}</h3><p class="profile-handle">@${esc((name||'member').toLowerCase().replace(/\s/g,''))} · ${isOwn?'Big Life Member':'Artist'}</p>${followBlock}<div style="margin-top:18px;text-align:left"><h4>${isOwn?'Your uploads':'Songs by '+esc(name)}</h4><div style="margin-top:8px">${myS.map(s=>`<div class="songRow" onclick="playSong(${songs.indexOf(s)})"><img src="${s.cover||'logo.png'}"><div class="meta"><b>${esc(s.title)}</b><span>${s.plays||0} plays</span></div><button class="playBtn">▶</button></div>`).join('')||(isOwn?'<p class="empty">No uploads yet. You can enjoy Big Life as a listener, or upload music whenever you are ready.</p>':'<p class="empty">No songs yet.</p>')}</div></div></div>`;
- const form=document.getElementById('accountFormBox');if(form)form.style.display='none';
-}
-function signOut(){currentUser=null;localStorage.removeItem('bl_current');lockSite();welcomeTab('register');}
-function renderAccount(){let logged=!!currentUser;document.getElementById('accountFormBox').style.display=logged?'none':'block';if(logged&&currentUser){openProfile(currentUser.name,false);document.getElementById('profileSection').insertAdjacentHTML('beforeend',`<div class=\"account-summary\"><div><strong>${esc(currentUser.name)}</strong><span>${esc(currentUser.email||'')}</span></div><button class=\"account-signout\" onclick=\"signOut()\">Sign out</button></div>`);}else{document.getElementById('profileSection').innerHTML='';}let myS=songs.filter(s=>logged&&s.artist===currentUser.name);document.getElementById('mySongsList').innerHTML=myS.length?myS.map(s=>`<div class="songRow"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${s.plays||0} plays • ${s.downloads||0} downloads</span></div><button class="smallBtn" onclick="downloadSong(${songs.indexOf(s)})">⬇</button></div>`).join(''):'<p class="empty">No uploads yet. Uploading is optional — you can use Big Life to enjoy music too.</p>';let savedSongs=songs.filter((s,i)=>saved.includes('s'+i));document.getElementById('mySavedList').innerHTML=savedSongs.length?savedSongs.map(s=>`<div class="songRow" onclick="playSong(${songs.indexOf(s)})"><img src="${s.cover||''}"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div><button class="playBtn">▶</button></div>`).join(''):'<p class="empty">Songs you save will appear here.</p>';initGoogle();}
-function renderUpload(){if(!currentUser){document.getElementById('uploadLocked').style.display='block';document.getElementById('uploadForm').style.display='none';}else{document.getElementById('uploadLocked').style.display='none';document.getElementById('uploadForm').style.display='block';let artist=document.getElementById('uArtist');if(artist&&!artist.value)artist.value=currentUser.name;}}
-async function uploadSong(){if(uploading)return;if(!currentUser)return show('account',null);let t=document.getElementById('uTitle').value.trim();let artistName=document.getElementById('uArtist').value.trim();let f=document.getElementById('uAudio').files[0];let cov=document.getElementById('uCover').files[0];if(!t||!artistName||!f)return alert('Add song title, artist name and audio file');if(!cov)return alert('Add Cover Art - fans need to see you!');if(f.size>20*1024*1024)return alert('Audio too big! Max 20MB');if(songs.find(s=>s.title.toLowerCase()===t.toLowerCase()&&s.artist===currentUser.name))return alert('You already uploaded this song!');uploading=true;let btn=document.getElementById('upBtnSong');btn.disabled=true;btn.textContent='Uploading... Please wait';try{await openDB();let fid='song_'+Date.now();await dbPut(fid,f);let url=URL.createObjectURL(f);let cid='cover_'+Date.now();await dbPut(cid,cov);let cover=URL.createObjectURL(cov);songs.unshift({title:t,artist:artistName,genre:document.getElementById('uGenre').value,bio:document.getElementById('uBio').value,url,cover,fileId:fid,coverId:cid,plays:0,likes:0,downloads:0});save();document.getElementById('upMsg').textContent='Published! 🎉';document.getElementById('uTitle').value='';document.getElementById('uBio').value='';renderHome();renderSongs();show('home',null);}catch(e){alert('Upload failed - storage full, try smaller file');}uploading=false;btn.disabled=false;btn.textContent='Publish Song →';}
-function clearDuplicates(){let seen={};let before=songs.length;songs=songs.filter(s=>{let k=(s.title+'|'+s.artist).toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true;});save();renderSongs();renderChart();alert('Removed '+(before-songs.length)+' duplicate songs!');}
-function renderMsgs(){let list=document.getElementById('smsList');if(!notifs.length){list.innerHTML='<p class="empty">No messages.</p>';return;}list.innerHTML=notifs.map((n,i)=>`<div class="smsHeader" onclick="openThread(${i})"><div class="smsAvatar">${esc((n.from||'B')[0])}</div><div style="flex:1"><b>${esc(n.from||'Big Life')}</b><p style="color:#aaa;font-size:13px">${esc(n.text||'').slice(0,60)}</p></div></div>`).join('');document.getElementById('bellDot').textContent=notifs.length;document.getElementById('bellDot').style.display=notifs.length?'block':'none';updateNotifStatus();}
-function openThread(i){let n=notifs[i];document.getElementById('smsList').style.display='none';document.getElementById('smsThread').style.display='block';document.getElementById('threadHeader').innerHTML=`<b>${esc(n.from||'Big Life')}</b>`;document.getElementById('threadMsgs').innerHTML=`<div class="smsBubble">${esc(n.text)}</div>`;}
-function closeThread(){document.getElementById('smsList').style.display='block';document.getElementById('smsThread').style.display='none';}
-function clearAllMessages(){notifs=[];save();renderMsgs();}
-function updateNotifStatus(){let el=document.getElementById('notifStatus');if(!el)return;if(!('Notification' in window)){el.textContent='Notifications not supported';return;}if(Notification.permission==='granted')el.textContent='✅ Notifications ON';else if(Notification.permission==='denied')el.textContent='⚠️ Blocked - Tap 🔒 > Site settings > Notifications > Allow';else el.textContent='';}
-async function enableNotify(){if(!('Notification' in window))return alert('Browser does not support notifications');if(Notification.permission==='granted'){new Notification('Big Life',{body:'Notifications are ON!'});updateNotifStatus();return;}if(Notification.permission==='denied'){alert('You blocked notifications before. Fix: Tap 🔒 > Site settings > Notifications > Allow > Reload');updateNotifStatus();return;}let p=await Notification.requestPermission();if(p==='granted')new Notification('Big Life',{body:'Welcome!'});updateNotifStatus();}
-function openComments(i,type){curCommentSong=i;curCommentType=type;document.getElementById('commentDrawer').style.display='block';let key=type+i;let list=comments[key]||[];document.getElementById('cmtCount').textContent=list.length+' comments';document.getElementById('commentList').innerHTML=list.map((c,ci)=>{let obj=typeof c==='string'?{name:'Guest',text:c,time:'1d'}:c;return `<div class="cmtRow"><div class="cmtAvatar">${esc(obj.name[0]||'G')}</div><div class="cmtBody"><b>${esc(obj.name)}</b><p>${esc(obj.text)}</p><div style="font-size:12px;color:#999">${esc(obj.time||'now')}</div></div></div>`}).join('')||'<p class="empty">No comments yet. Be first!</p>';}
-function addComment(){let v=document.getElementById('commentInput').value.trim();if(!v)return;let key=curCommentType+curCommentSong;if(!comments[key])comments[key]=[];comments[key].push({name:currentUser?currentUser.name:'Guest',text:v,time:'now'});save();document.getElementById('commentInput').value='';openComments(curCommentSong,curCommentType);renderHome();renderDiscover();}
-function closeDrawer(){document.getElementById('commentDrawer').style.display='none';}
-function initGoogle(){
- if(!window.google||!google.accounts||!google.accounts.id)return;
- try{
-  google.accounts.id.initialize({client_id:CLIENT_ID,callback:handleCredentialResponse,auto_select:false,use_fedcm_for_prompt:false});
-  [['welcomeGoogleBtn','welcomeGoogleErr'],['googleBtnWrap','googleErr']].forEach(([wrapId,errorId])=>{
-   const wrap=document.getElementById(wrapId);if(!wrap||wrap.dataset.rendered==='yes')return;
-   google.accounts.id.renderButton(wrap,{type:'standard',theme:'filled_black',size:'large',width:Math.min(360,wrap.clientWidth||340),text:'signup_with',shape:'rectangular',logo_alignment:'left'});
-   wrap.dataset.rendered='yes';
-  });
- }catch(e){
-  ['welcomeGoogleErr','googleErr'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Google sign-in could not load. Check that this website address is authorised in Google Cloud.';});
- }
-}
-window.addEventListener("load",()=>{let tries=0;const retry=setInterval(()=>{initGoogle();tries++;if((document.getElementById("welcomeGoogleBtn")&&document.getElementById("welcomeGoogleBtn").dataset.rendered==="yes")||tries>12)clearInterval(retry);},500);});
-function handleCredentialResponse(res){try{let payload=JSON.parse(atob(res.credential.split('.')[1]));let name=payload.name||payload.email.split('@')[0];let u=users.find(x=>x.email===payload.email);if(!u){u={name,email:payload.email,pass:'google',whats:'',loc:'',bio:''};users.push(u);}currentUser=u;save();unlockSite();}catch(e){document.getElementById('googleErr').textContent='Google login failed. Check Google Console origins.';}}
-function adminLogin(){if(document.getElementById('aPass').value===ADMIN_PASS){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';refreshAdmin();}else document.getElementById('adminErr').textContent='Wrong password';}
-function adminTab(t,el){document.querySelectorAll('.adminTab').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');['overview','users','songs','msgs','broadcast'].forEach(x=>document.getElementById('adm'+x.charAt(0).toUpperCase()+x.slice(1)).style.display='none');document.getElementById('adm'+t.charAt(0).toUpperCase()+t.slice(1)).style.display='block';}
-function refreshAdmin(){document.getElementById('stUsers').textContent=users.length;document.getElementById('stSongs').textContent=songs.length;document.getElementById('stArtists').textContent=new Set(songs.map(s=>s.artist)).size;document.getElementById('stPlays').textContent=songs.reduce((a,s)=>a+(s.plays||0),0);document.getElementById('adminArtists').innerHTML=users.map(u=>`<div class="songRow"><div class="meta"><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div></div>`).join('')||'<p class="empty">No users.</p>';document.getElementById('liveList').innerHTML=songs.map((s,i)=>`<div class="songRow"><div class="meta"><b>${esc(s.title)}</b><span>${esc(s.artist)} • ${s.downloads||0} downloads</span></div><button class="delBtn" onclick="delSong(${i})">Delete</button></div>`).join('');document.getElementById('adminMsgList').innerHTML=notifs.map(n=>`<div class="card" style="margin-bottom:8px"><b>${esc(n.from||'')}</b><p>${esc(n.text||'')}</p></div>`).join('')||'<p class="empty">No messages.</p>';}
-function delSong(i){songs.splice(i,1);save();refreshAdmin();renderSongs();}
-function broadcast(){let m=document.getElementById('broadcastMsg').value.trim();if(!m)return;notifs.unshift({from:'Big Life',text:m});save();alert('Sent to all');}
-function broadcast2(){let m=document.getElementById('broadcastMsg2').value.trim();if(!m)return;notifs.unshift({from:'Big Life',text:m});save();alert('Sent to all');}
-document.getElementById('secretFooter').addEventListener('click',()=>{show('admin-secret',null);});
-window.addEventListener('load',()=>{setTimeout(initGoogle,1000);});
-(async()=>{await openDB();await loadSongURLs();if(currentUser){unlockSite();}else{lockSite();welcomeTab('register');}setTimeout(initGoogle,1000);})();
-</script>
-</body></html>
+    /* Song Grid & Cards */
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .song-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); }
+    .cover-wrap {
+      position: relative; width: 100%; aspect-ratio: 1/1;
+      border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #27272a;
+    }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .play-overlay {
+      position: absolute; bottom: 10px; right: 10px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--accent-gold); color: #000; border: none;
+      font-size: 1rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .song-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-artist { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 10px; }
+    .song-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .card-actions button {
+      background: none; border: none; color: var(--text-secondary);
+      cursor: pointer; font-size: 0.95rem; margin-left: 6px;
+    }
+    .card-actions button:hover { color: var(--accent-amber); }
 
+    /* Empty State */
+    .empty-box {
+      background: var(--bg-card); border: 1px dashed var(--border);
+      border-radius: var(--radius); padding: 40px 20px; text-align: center;
+      color: var(--text-secondary);
+    }
+    .empty-box h3 { color: var(--text-primary); margin-bottom: 8px; }
+
+    /* Forms & Panels */
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 20px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+    .form-control {
+      width: 100%; background: var(--bg-main); border: 1px solid var(--border);
+      color: var(--text-primary); padding: 11px 14px; border-radius: 10px; font-size: 0.92rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent-gold); }
+
+    .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+    .step-card { background: var(--bg-main); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
+    .step-card strong { color: var(--accent-amber); font-size: 1.1rem; display: block; margin-bottom: 4px; }
+
+    /* Chart Table */
+    .chart-row {
