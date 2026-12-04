@@ -503,6 +503,116 @@ footer.bl-footer{margin-top:52px;padding:0;background:#080e12;border-top:1px sol
 .playerSeek{display:block;width:100%;height:16px;margin:6px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
 .playerTime{margin-top:0;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.playerTop{gap:7px}.playerTop img{width:38px;height:38px;flex-basis:38px}.playerControls{gap:2px}.playerSkip{width:24px;font-size:12px}.playerBtn{width:36px;height:36px}.playerDownload{padding:8px 7px;font-size:9px}}
+
+/* BIG LIFE — MuFy-inspired dark music dashboard redesign */
+:root{
+  --bl-bg:#100914;--bl-panel:#1d1024;--bl-panel2:#291532;--bl-line:#402447;
+  --bl-text:#f7effa;--bl-muted:#b9a9c1;--bl-gold:#ffad27;--bl-pink:#dc70d9;
+  --gold:var(--bl-gold);
+}
+html{background:var(--bl-bg);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 76% 8%,rgba(109,43,130,.25),transparent 34%),linear-gradient(145deg,#100914,#160b1c 60%,#100914);color:var(--bl-text)}
+#siteShell{max-width:none;overflow-x:hidden}
+header{background:rgba(15,8,19,.96);border:0;border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+.topbar{max-width:1480px;min-height:76px;padding:13px 28px;gap:16px}
+.logoBox{border-radius:13px;background:linear-gradient(135deg,#ffb02e,#d95fbd);box-shadow:0 7px 25px #d95fbd30}
+.brand b{font-size:19px;letter-spacing:1.8px}.brand b span{color:#ffad27}
+.brand small{color:#c99bd3;letter-spacing:2px}
+.searchBar{max-width:430px;margin-left:auto;background:#24152b;border:1px solid #49314f;border-radius:12px}
+.searchBar button{background:transparent;color:#ffbd56}
+.iconBtn{background:#28172f;border:1px solid #49314f;border-radius:12px}
+nav{max-width:none;gap:8px;padding:10px 26px 13px;border-top:1px solid rgba(255,255,255,.035)}
+nav a{padding:9px 13px;border-radius:9px;color:#b9a9c1}
+nav a.active{color:#ffbd56;background:#3a2142;border:0}
+.wrap{max-width:1480px;padding:28px 30px 46px}
+.card,.songCard,.artistCard{background:linear-gradient(145deg,#291632,#1b1022);border:1px solid #45284d;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.hero{min-height:340px;padding:38px;border:1px solid #613b63;border-radius:24px;background:
+ radial-gradient(ellipse at 78% 30%,rgba(255,169,49,.22),transparent 28%),
+ radial-gradient(ellipse at 100% 100%,rgba(204,91,207,.34),transparent 38%),
+ linear-gradient(115deg,#24102b 0%,#321b3d 53%,#51294d 100%);box-shadow:0 22px 60px #0005}
+.hero:before{color:#ffd28c;border-color:#a56a5d;background:#1b0d24}
+.hero:after{color:rgba(255,255,255,.035)}
+.hero h1{font-size:clamp(42px,5vw,68px);max-width:760px}
+.hero h1 i{color:#ffad27}
+.hero p{color:#d7c5dc;max-width:590px}
+.btnWhite,.btn{background:linear-gradient(100deg,#ffad27,#ff8c27);color:#25112a;border:0;border-radius:10px}
+.btnDark2{background:#291633;border:1px solid #78527e;border-radius:10px}
+.sectionTitle{margin:32px 0 15px}
+.sectionTitle h2{font-size:21px;letter-spacing:-.3px}
+.sectionTitle span{color:#ffbd56}
+.songGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.songCard{border-radius:17px;overflow:hidden}
+.songCover{background:#321d3a}
+.songCover .playOver button,.playBtn,.playerBtn{background:#ffad27;color:#1c1021;box-shadow:0 6px 18px #ffad2730}
+.songInfo span,.songRow span,.artistCard span{color:#b9a9c1}
+.songInfo .actions button{background:#382342;border-color:#593a60}
+.songInfo .actions button.dl{background:#ffad27;border-color:#ffad27;color:#211025}
+.artistGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.artistCard{border-radius:18px}
+.artistCard img{border-color:#ffad27}
+.artistCard button{background:#ffad27;color:#211025;border-radius:9px}
+.songRow{background:#291632;border:1px solid #45284d}
+.rank{color:#ffbd56}
+input,select,textarea{background:#1b1022;border:1px solid #4b3153;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:#d77bd6;box-shadow:0 0 0 3px #d77bd61c}
+.chipRow button,.tabBtn,.pill{background:#291632;border-color:#4b3153;color:#dfd1e4}
+.chipRow button.active,.tabBtn.active{background:#ffad27;color:#241329;border-color:#ffad27}
+.statCard{background:linear-gradient(145deg,#321d3d,#1d1024);border:1px solid #4b3153}
+footer{background:#0b0610;border-top:1px solid #38223f;color:#b9a9c1}
+footer a{color:#ffbd56}
+.wa{background:#2b1834;border:1px solid #754b7d;color:#ffd28c}
+.player{background:rgba(19,9,24,.97);border-top:1px solid #593d62;box-shadow:0 -12px 40px #0007}
+.playerProgress i{background:linear-gradient(90deg,#ffad27,#df70d7)}
+.drawer{background:#1b1022;color:#fff;border-color:#49314f}
+.cmtInputBar{background:#1b1022;border-color:#49314f}
+.empty{color:#b9a9c1}
+.adminTab{background:#291632;border-color:#4b3153}
+.adminTab.active{background:#ffad27;border-color:#ffad27;color:#241329}
+.profTop{background:linear-gradient(145deg,#ffad27,#df70d7)}
+#siteToast{background:#321d3d;color:#fff;border:1px solid #754b7d}
+:focus-visible{outline:2px solid #ffbd56;outline-offset:3px}
+@media(min-width:1000px){
+  header{padding-left:205px}
+  nav{position:fixed;z-index:110;left:0;top:0;bottom:0;width:190px;height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:28px 16px;background:rgba(19,8,23,.98);border:0;border-right:1px solid #3a2341;overflow-y:auto}
+  nav:before{content:"BIG LIFE";display:block;font-size:18px;font-weight:950;letter-spacing:2px;color:#fff;padding:12px 10px 32px}
+  nav:after{content:"UGANDAN MUSIC  •  CULTURE  •  SOUND";display:block;margin:18px 8px;color:#876d91;font-size:9px;line-height:1.8;letter-spacing:1.2px}
+  nav a{padding:13px 12px;font-size:13px}
+  .topbar{padding-left:28px;padding-right:34px}
+  .wrap{margin-left:190px;max-width:calc(1480px - 190px);padding:28px 32px 55px}
+  .hero{min-height:315px}
+  #home .songGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player{padding-left:220px;padding-right:35px}
+}
+@media(min-width:1300px){
+  #home .hero{min-height:340px}
+  .songGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:999px){
+  header{position:sticky;top:0}
+  .topbar{padding:10px 12px;min-height:64px}
+  nav{background:#170d1d;padding:9px 12px;gap:7px}
+  nav a{padding:8px 11px}
+  .wrap{padding:18px 14px 34px}
+  .hero{min-height:290px;padding:26px 22px}
+  .songGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .artistGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .brand small{font-size:6px;letter-spacing:1px}
+  .brand b{font-size:15px}
+  .logoBox{width:38px;height:38px}
+  .searchBar{max-width:none}
+  .searchBar input{font-size:11px}
+  .iconBtn{width:35px;height:36px}
+  .hero{border-radius:18px;min-height:275px}
+  .hero h1{font-size:clamp(34px,9vw,45px)}
+  .sectionTitle h2{font-size:17px}
+  .songGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .artistGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .player{padding:9px 10px calc(10px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 
 </head><body>
