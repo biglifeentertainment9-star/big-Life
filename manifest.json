@@ -1,18 +1,16 @@
 {
-  "name": "Big Life Entertainment",
-  "short_name": "Big Life",
-  "description": "Big Life Entertainment - Ugandan Music, Artists & Videos",
-  "start_url": "/big-Life/",
+  "name": "BIG LIFE ENTERTAINMENT",
+  "short_name": "BIG LIFE",
+  "description": "Uganda's Sound. Your Stage.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#FFD700",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "orientation": "portrait",
   "icons": [
-    {
-      "src": "logo.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
