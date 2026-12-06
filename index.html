@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BIG LIFE ENTERTAINMENT</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BIG LIFE">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="logo.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -89,7 +97,6 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#1c1c1c;bo
 .volRow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 8px}
 .volRow svg{width:20px;height:20px;fill:#aaa;flex-shrink:0}
 .volRow input{flex:1;margin:0;accent-color:#D4AF37}
-/* ADMIN - CLEAN PRO */
 .adminHeader{background:linear-gradient(135deg,#1a1a1a,#0f0f0f);border:1px solid #2a2a2a;border-radius:18px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 .adminHeader b{font-size:20px}.adminHeader span{color:#999;font-size:12px;display:block;margin-top:2px}
 .adminStat{background:#161616;border:1px solid #222;border-radius:16px;padding:16px;text-align:left}.adminStat b{font-size:26px;color:#fff;display:block}.adminStat span{font-size:12px;color:#999}.adminStat small{font-size:11px;color:#FFD700}
@@ -128,6 +135,7 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 .cmt{border-bottom:1px solid #222;padding:10px 0}.cmt b{font-size:13px}.cmt p{color:#ddd;font-size:14px}
 .avatarBig{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37}
 .tabBar{display:flex;gap:8px;margin:10px 0}.tabBar button{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:20px;font-weight:700}.tabBar button.on{background:#D4AF37;color:#000}
+.installBanner{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#000;border-radius:14px;padding:12px 14px;margin:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px}.installBanner b{font-size:14px}.installBanner span{font-size:12px;display:block}.installBanner button{background:#000;color:#FFD700;border:none;padding:10px 16px;border-radius:20px;font-weight:900;white-space:nowrap}
 @media(min-width:768px){
  body{padding-bottom:20px}.wrap{max-width:1180px;margin:0 auto;display:flex}.sidebar{display:flex;flex-direction:column;width:240px;flex-shrink:0;background:#0f0f0f;border-right:1px solid #222;min-height:100vh;position:sticky;top:0;padding:18px 14px;gap:6px}
  .sidebar button{background:none;border:none;color:#ccc;text-align:left;padding:12px;border-radius:10px;font-size:15px;display:flex;gap:12px;align-items:center;cursor:pointer}.sidebar button.on{background:#222;color:#FFD700;font-weight:800}.sidebar button svg{width:20px;height:20px;fill:currentColor}.sidebar h4{color:#888;font-size:12px;letter-spacing:1px;margin:18px 0 6px 12px}
@@ -150,6 +158,8 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 </div>
 </div>
 
+<div id="installBanner" class="installBanner"><div><b>Install BIG LIFE App</b><span>Fast, full-screen, works offline</span></div><button onclick="installApp()">Install</button></div>
+
 <div class="wrap">
 <nav class="sidebar">
 <div style="display:flex;align-items:center;gap:10px;padding:6px"><img src="logo.png" style="width:40px;height:40px;border-radius:50%;border:1px solid #D4AF37"><b>BIG LIFE<br><span style="color:#D4AF37;font-size:11px">ENTERTAINMENT</span></b></div>
@@ -169,11 +179,12 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 <h4>ACCOUNT</h4>
 <button onclick="navTo('account',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Account</button>
 <button onclick="navTo('support',this)"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>Support</button>
+<button onclick="installApp()" style="color:#FFD700">📱 Install App</button>
 </nav>
 
 <div class="mainContent">
 <div id="home" class="page active">
-<div class="hero"><img class="bg" src="logo.png"><div class="hero-text"><small>BIG LIFE ENTERTAINMENT</small><h1>UGANDA'S SOUND.<br><i>YOUR STAGE.</i></h1><p>Discover, stream and upload music.</p><div><button class="goldBtn" onclick="showPage('upload')">Upload Song</button> <button class="darkBtn" onclick="showPage('discover')">Discover</button></div></div></div>
+<div class="hero"><img class="bg" src="logo.png"><div class="hero-text"><small>BIG LIFE ENTERTAINMENT</small><h1>UGANDA'S SOUND.<br><i>YOUR STAGE.</i></h1><p>Discover, stream and upload music.</p><div><button class="goldBtn" onclick="showPage('upload')">Upload Song</button> <button class="darkBtn" onclick="showPage('discover')">Discover</button> <button class="darkBtn" id="installBtnHero" onclick="installApp()" style="display:none">📱 Install App</button></div></div></div>
 <form class="searchBar" onsubmit="doSearch();return false;"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="Search songs, artists..." enterkeyhint="search" autocomplete="off"><button type="submit" style="background:none;border:none;color:#FFD700;font-weight:900;font-size:13px">Search</button></form>
 <div class="chips"><button class="on" onclick="filterGenre('All',this)">All</button><button onclick="filterGenre('Afrobeat',this)">Afrobeat</button><button onclick="filterGenre('Amapiano',this)">Amapiano</button><button onclick="filterGenre('Gospel',this)">Gospel</button><button onclick="filterGenre('Hip Hop',this)">Hip Hop</button><button onclick="filterGenre('Dancehall',this)">Dancehall</button><button onclick="filterGenre('R&B',this)">R&B</button><button onclick="filterGenre('Zouk',this)">Zouk</button><button onclick="filterGenre('Beats',this)">Beats</button></div>
 <div class="sec"><h3>Trending Now</h3><div style="display:flex;gap:8px;margin-bottom:10px"><select id="sortSel" onchange="sortSongs(this.value)" style="width:auto;margin:0"><option value="plays">Sort: Most Played</option><option value="new">Sort: Newest</option><option value="likes">Sort: Most Liked</option><option value="az">Sort: A-Z</option></select></div><div id="songList"></div></div>
@@ -216,7 +227,7 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 <button class="btn" onclick="uploadSong()">Publish Song</button><p id="upMsg" style="color:#22c55e"></p>
 </div></div></div>
 <div id="dashboard" class="page"><div class="sec"><h3>Dashboard</h3><div class="statGrid"><div class="statCard"><b id="dPlays">0</b><span>Total Plays</span></div><div class="statCard"><b id="dDownloads">0</b><span>Downloads</span></div><div class="statCard"><b id="dFollowers">0</b><span>Followers</span></div><div class="statCard"><b id="dLikes">0</b><span>Likes</span></div></div><div class="card"><b>Listeners This Month</b><p id="dListeners">0 listeners • 0 plays this week</p></div><div class="card"><b>Your Releases</b><div id="dashSongs"></div></div></div></div>
-<div id="account" class="page"><div class="sec"><h3>Your Account</h3><div id="accountBox"></div><div id="accountActions"></div><div id="profileEdit"></div><h3>Your Uploads</h3><div id="mySongsList"></div><button class="btn" onclick="showPage('dashboard')">Open Dashboard</button><button class="btnDark" onclick="showPage('playlists')">Open Playlists</button><button class="btnDark" onclick="copyBioLink()">Copy My Link-in-Bio Link</button></div></div>
+<div id="account" class="page"><div class="sec"><h3>Your Account</h3><div id="accountBox"></div><div id="accountActions"></div><div id="profileEdit"></div><h3>Your Uploads</h3><div id="mySongsList"></div><button class="btn" onclick="showPage('dashboard')">Open Dashboard</button><button class="btnDark" onclick="showPage('playlists')">Open Playlists</button><button class="btnDark" onclick="copyBioLink()">Copy My Link-in-Bio Link</button><button class="btnDark" onclick="installApp()">📱 Install BIG LIFE App</button></div></div>
 <div id="notifs" class="page"><div class="sec"><h3>Notifications</h3><div id="notifList"></div><button class="btn" onclick="clearAdminNotifs()">Clear All</button><button class="btnDark" onclick="lockAdmin()">Lock</button></div></div>
 <div id="about" class="page"><div class="sec"><div class="card"><h3>About BIG LIFE</h3><p>Music brings us together. Home for Ugandan sound.<br><br>WhatsApp: +256 744 512203<br>Email: info.biglifeentertainment@gmail.com<br>Kampala, Uganda</p><button class="btn" onclick="showPage('support')">Contact Support</button></div></div></div>
 <div id="support" class="page"><div class="sec"><h3>Support</h3><input placeholder="Your name"><input placeholder="Issue"><textarea placeholder="Describe problem..."></textarea><button class="btn" onclick="toast('Ticket Sent! We reply in 24h')">Send Ticket</button><button class="btnDark" onclick="window.open('https://wa.me/256744512203')">Chat on WhatsApp</button></div></div>
@@ -257,26 +268,18 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 
 <div id="admin" class="page"><div class="sec">
 <div class="adminHeader"><div><b>BIG LIFE ADMIN</b><span id="adminWelcome">Welcome back</span><span id="notifStatus" style="color:#22c55e;margin-top:4px;font-weight:700"><span class="dot green"></span> Notifications ON</span></div><button class="smallBtn" onclick="lockAdmin()" style="padding:10px 18px">Lock</button></div>
-
 <div class="statGrid" style="margin-bottom:12px">
 <div class="adminStat"><b id="stUsers">0</b><span>Users</span><br><small id="stUsersSub">Total accounts</small></div>
 <div class="adminStat"><b id="stSongs">0</b><span>Songs</span><br><small id="stSongsSub">Total uploads</small></div>
 <div class="adminStat"><b id="stPlays">0</b><span>Plays</span><br><small>Total plays</small></div>
 <div class="adminStat"><b id="stArtists">0</b><span>Creators</span><br><small>Active creators</small></div>
 </div>
-
 <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" style="margin:0" onclick="enableAdminNotifications()">Enable Notifications</button><button class="btnDark" style="margin:0" onclick="testAdminNotification()">Test</button></div>
-
 <div class="adminSection"><h4>Listen & Review - New Uploads <span>Tap Play to listen</span></h4><input id="adminSongSearch" placeholder="Search song..." oninput="renderAdmin()"><div id="adminSongs"></div></div>
-
 <div class="adminSection"><h4>Top Songs <span>By plays</span></h4><div id="adminTopSongs"></div></div>
-
 <div class="adminSection"><h4>Recent Activity <span>Inbox</span></h4><div id="adminInbox"></div></div>
-
 <div class="adminSection"><h4>Users <span>Manage</span></h4><input id="adminUserSearch" placeholder="Search user..." oninput="renderAdmin()"><div id="adminUsers"></div></div>
-
 <div class="adminSection"><h4>All Songs <span>Review quality</span></h4><div id="adminAllSongs"></div></div>
-
 </div></div>
 
 <footer id="footer"><div><a href="https://wa.me/256744512203">WhatsApp +256 744512203</a> • <a href="mailto:info.biglifeentertainment@gmail.com">info.biglifeentertainment@gmail.com</a><br>© 2026 BIG LIFE ENTERTAINMENT. All rights reserved.<br>Big Life. Big Sound. Big Future.</div></footer>
@@ -322,9 +325,23 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 <div class="modal" id="shareModal"><div class="modal-box"><h3>Share Song</h3><p id="shareText"></p><button class="btn" onclick="copyLink()">Copy Link</button><button class="btnDark" onclick="toast('Shared to WhatsApp')">Share to WhatsApp</button><button onclick="document.getElementById('shareModal').style.display='none'" style="background:none;border:none;color:#888;margin-top:10px">Close</button></div></div>
 
 <script>
+// --- PWA INSTALL ---
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBanner');if(b)b.style.display='flex';let h=document.getElementById('installBtnHero');if(h)h.style.display='inline-block';});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();let r=await deferredPrompt.userChoice;if(r.outcome==='accepted')toast('BIG LIFE App Installed!');deferredPrompt=null;let b=document.getElementById('installBanner');if(b)b.style.display='none';}
+  else{
+    let isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+    if(isIOS){alert('iPhone:\n1. Tap Share button at bottom\n2. Tap Add to Home Screen\n3. Tap Add');}
+    else{alert('Android / Desktop:\nChrome Menu (3 dots) > Install app / Add to Home Screen\n\nOr look for Install icon in address bar');}
+  }
+}
+window.addEventListener('appinstalled',()=>{toast('Installed - Welcome to BIG LIFE App');let b=document.getElementById('installBanner');if(b)b.style.display='none';});
+if(window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBanner');if(b)b.style.display='none';}
+
 const CLIENT_ID="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com";
 let blGoogleTokenClient=null;
-async function initSW(){try{if('serviceWorker' in navigator){let code=`self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('/'));});`;let blob=new Blob([code],{type:'text/javascript'});let url=URL.createObjectURL(blob);await navigator.serviceWorker.register(url);}}catch(e){}}
+async function initSW(){try{if('serviceWorker' in navigator){await navigator.serviceWorker.register('sw.js');}}catch(e){try{let code=`self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('/'));});`;let blob=new Blob([code],{type:'text/javascript'});let url=URL.createObjectURL(blob);await navigator.serviceWorker.register(url);}catch(e2){}}}
 async function showPhoneNotif(title,body){try{if('serviceWorker' in navigator && Notification.permission==='granted'){let reg=await navigator.serviceWorker.ready;if(reg && reg.showNotification){await reg.showNotification(title,{body:body,icon:'logo.png',badge:'logo.png'});return true;}}if(Notification.permission==='granted'){new Notification(title,{body:body,icon:'logo.png'});return true;}}catch(e){}return false;}
 function startGoogleAccess(mode){if(!window.google||!google.accounts||!google.accounts.oauth2){toast('Google is loading. Try again.');return;}try{if(!blGoogleTokenClient){blGoogleTokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'openid email profile',callback:async(tokenResponse)=>{if(tokenResponse.error||!tokenResponse.access_token){toast('Google sign-in was cancelled.');return;}try{const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+tokenResponse.access_token}});const profile=await r.json();if(!profile.email||!profile.email_verified)throw new Error('Google did not provide verified email.');const email=profile.email.toLowerCase();let user=users.find(x=>(x.email||'').toLowerCase()===email);if(user&&user.status==='blocked')throw new Error('Account restricted.');if(!user){user={name:profile.name||email.split('@')[0],email,pass:'google',whats:'',loc:'',bio:'',social:'',avatar:profile.picture||'',status:'active',verified:true};users.push(user);notifyAdmin('New Sign-Up',user.name+' signed up with Google - '+email);}else if(profile.picture&&!user.avatar){user.avatar=profile.picture;}currentUser=user;saveMeta();updateProfileIcon();toast('Welcome '+user.name);showPage('home');renderAll();}catch(e){toast(e.message);}}});}blGoogleTokenClient.requestAccessToken({prompt:'select_account'});}catch(e){toast('Google could not start.');}}
 let idb=null;
@@ -425,13 +442,13 @@ function renderAccount(){let box=el('accountBox');let act=el('accountActions');i
 async function saveProfile(){if(!currentUser)return;currentUser.bio=v('editBio');currentUser.social=v('editSocial');let f=el('editAvatar');if(f&&f.files[0]){currentUser.avatar=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f.files[0]);});}saveMeta();updateProfileIcon();toast('Profile Saved');renderAll();}
 function renderNotifs(){setHTML('notifList',notifs.map(n=>`<div class="card"><b>${n.from}</b><p>${n.text}</p><span style="color:#888;font-size:12px">${n.time||''}</span></div>`).join('')||'<div class="emptyBox">No notifications yet.</div>');}
 function clearAdminNotifs(){notifs=[];adminInbox=[];let d=el('bellDot');if(d){d.innerText='0';d.style.display='none';}saveMeta();renderNotifs();renderAdmin();toast('Cleared');}
-function adminSongCard(s,idx){let playing=isPlayingIdx(idx);let icon=playing?'<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';return `<div class="adminSongRow"><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${s.likes||0} likes • ${s.downloads} downloads ${s.price>0?'• UGX '+s.price:''}</span></div><button class="adminPlay" onclick="togglePlayIdx(${idx})">${icon}</button><button class="smallBtn red" onclick="delSong(${idx})">Remove</button></div>`;}
-function renderAdmin(){try{let a=el('stUsers');if(a)a.innerText=users.length;let b=el('stSongs');if(b)b.innerText=songs.length;let c=el('stArtists');if(c)c.innerText=new Set(songs.map(s=>s.artist)).size;let d=el('stPlays');if(d)d.innerText=songs.reduce((a,s)=>a+s.plays,0);let us=el('stUsersSub');if(us)us.innerText=users.length+' total accounts';let ss=el('stSongsSub');if(ss)ss.innerText=songs.length+' total uploads';setHTML('adminInbox',adminInbox.slice(0,10).map(n=>`<div style="padding:10px 0;border-bottom:1px solid #222"><b style="font-size:14px">${n.title}</b><p style="color:#bbb;font-size:13px">${n.body}</p><span style="color:#888;font-size:11px">${n.time}</span></div>`).join('')||'<div class="emptyBox">No activity yet.</div>');let uq=(el('adminUserSearch')?el('adminUserSearch').value.toLowerCase():'');let sq=(el('adminSongSearch')?el('adminSongSearch').value.toLowerCase():'');let fu=users.filter(u=>(u.name||'').toLowerCase().includes(uq)||(u.email||'').toLowerCase().includes(uq));setHTML('adminUsers',fu.map(u=>{let idx=users.indexOf(u);let count=songs.filter(s=>s.artist===u.name).length;let av=u.avatar?'<img src="'+u.avatar+'">':'<div style="width:44px;height:44px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:900;color:#FFD700">'+(u.name||'?').charAt(0).toUpperCase()+'</div>';return `<div class="adminUserRow">${av}<div style="flex:1;min-width:0"><b style="font-size:14px">${u.name}</b> ${u.status==='blocked'?'<span class="badge red">Restricted</span>':'<span class="badge">Active</span>'}<br><span style="color:#888;font-size:12px">${u.email} • ${u.whats||''} • ${u.loc||''} • ${count} songs</span></div><button class="smallBtn" onclick="toggleBlock(${idx})">${u.status==='blocked'?'Unrestrict':'Restrict'}</button> <button class="smallBtn red" onclick="deleteUser(${idx})">Delete</button></div>`}).join('')||'<div class="emptyBox">No users</div>');let fs=songs.filter(s=>s.title.toLowerCase().includes(sq)||s.artist.toLowerCase().includes(sq));setHTML('adminSongs',fs.slice(0,20).map(s=>adminSongCard(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs yet.</div>');setHTML('adminAllSongs',songs.map(s=>adminSongCard(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs yet.</div>');let top=[...songs].sort((x,y)=>y.plays-x.plays).slice(0,5);setHTML('adminTopSongs',top.map((s,i)=>`<div class="adminSongRow"><b style="color:#FFD700;width:22px">#${i+1}</b><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.plays} plays • ${s.likes||0} likes</span></div><button class="adminPlay" onclick="togglePlayIdx(${songs.indexOf(s)})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')||'<div class="emptyBox">No songs yet.</div>');let w=el('adminWelcome');if(w)w.innerText='Welcome back • '+new Date().toLocaleDateString();}catch(e){console.log(e);}}
-function toggleBlock(i){users[i].status=users[i].status==='blocked'?'active':'blocked';saveMeta();renderAdmin();toast(users[i].status==='blocked'?'Account Restricted':'Account Active');}
+function adminSongRow(s,idx){let playing=isPlayingIdx(idx);let icon=playing?'<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';return `<div class="adminSongRow"><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${s.likes||0} likes ${s.price>0?'• UGX '+s.price:''}</span></div><button class="adminPlay" onclick="togglePlayIdx(${idx})">${icon}</button><button class="smallBtn red" onclick="delSong(${idx})">Remove</button></div>`;}
+function renderAdmin(){try{let a=el('stUsers');if(a)a.innerText=users.length;let b=el('stSongs');if(b)b.innerText=songs.length;let c=el('stArtists');if(c)c.innerText=new Set(songs.map(s=>s.artist)).size;let d=el('stPlays');if(d)d.innerText=songs.reduce((a,s)=>a+s.plays,0);let w=el('adminWelcome');if(w)w.innerText='Welcome back • '+new Date().toLocaleDateString();setHTML('adminInbox',adminInbox.map(n=>`<div class="adminSongRow"><div class="m"><b>${n.title}</b><span>${n.body}</span><br><span style="font-size:11px">${n.time}</span></div></div>`).join('')||'<div class="emptyBox">No new activity yet.</div>');let uq=(el('adminUserSearch')?el('adminUserSearch').value.toLowerCase():'');let sq=(el('adminSongSearch')?el('adminSongSearch').value.toLowerCase():'');let fu=users.filter(u=>(u.name||'').toLowerCase().includes(uq)||(u.email||'').toLowerCase().includes(uq));setHTML('adminUsers',fu.map(u=>{let idx=users.indexOf(u);let count=songs.filter(s=>s.artist===u.name).length;let av=u.avatar?'<img src="'+u.avatar+'">':'<div style="width:44px;height:44px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-weight:900;color:#FFD700">'+(u.name||'?').charAt(0)+'</div>';return `<div class="adminUserRow">${av}<div class="m" style="flex:1"><b>${u.name}</b><br><span style="color:#888;font-size:12px">${u.email} • ${u.whats||''} • ${u.loc||''} • ${count} songs</span><br>${u.status==='blocked'?'<span class="badge red">RESTRICTED</span>':'<span class="badge">ACTIVE</span>'}</div><button class="smallBtn" onclick="toggleBlock(${idx})">${u.status==='blocked'?'Unrestrict':'Restrict'}</button> <button class="smallBtn red" onclick="deleteUser(${idx})">Delete</button></div>`}).join('')||'<div class="emptyBox">No users</div>');let fs=songs.filter(s=>s.title.toLowerCase().includes(sq)||s.artist.toLowerCase().includes(sq));setHTML('adminSongs',fs.slice(0,10).map(s=>adminSongRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs</div>');setHTML('adminAllSongs',songs.map(s=>adminSongRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs</div>');let top=[...songs].sort((x,y)=>y.plays-x.plays).slice(0,5);setHTML('adminTopSongs',top.map((s,i)=>`<div class="adminSongRow"><b style="color:#FFD700">#${i+1}</b><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.plays} plays</span></div><button class="adminPlay" onclick="togglePlayIdx(${songs.indexOf(s)})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')||'<div class="emptyBox">No top songs yet</div>');}catch(e){console.log(e);}}
+function toggleBlock(i){users[i].status=users[i].status==='blocked'?'active':'blocked';saveMeta();renderAdmin();toast(users[i].status==='blocked'?'Account Restricted':'Account Unrestricted');}
 function deleteUser(i){users.splice(i,1);saveMeta();renderAdmin();toast('Account deleted');}
 async function delSong(i){songs.splice(i,1);await idbSaveSongs();renderAll();toast('Removed');}
 let taps=0,lastTap=0;let footerEl=el('footer');if(footerEl){footerEl.addEventListener('click',function(e){e.preventDefault();let now=Date.now();if(now-lastTap>900){taps=0;}taps++;lastTap=now;if(taps>=3){taps=0;pendingNotifTarget='admin';let p=el('adminPass');if(p)p.value='';el('adminModal').style.display='flex';}});footerEl.addEventListener('touchstart',function(){}, {passive:true});}
-function checkAdmin(){if(el('adminPass').value==='kei4'){adminUnlocked=true;isAdmin=true;el('adminModal').style.display='none';el('adminPass').value='';updateNotifStatus();renderAdmin();if(pendingNotifTarget==='notifs'){showPageDirect('notifs');}else{showPageDirect('admin');}pendingNotifTarget=null;toast('Welcome Admin');}else{toast('Wrong Password');}}
+function checkAdmin(){if(el('adminPass').value==='kei4'){adminUnlocked=true;isAdmin=true;el('adminModal').style.display='none';el('adminPass').value='';updateNotifStatus();renderAdmin();if(pendingNotifTarget==='notifs'){showPageDirect('notifs');}else{showPageDirect('admin');}pendingNotifTarget=null;toast('Welcome Admin');}else{toast('Wrong Password! Access Denied');}}
 document.addEventListener('keydown',e=>{if(e.target.id==='q'||e.target.id==='q2')return;if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();togglePlayer();}if(e.key==='n'||e.key==='N')nextSong();});
 if('Notification' in window && Notification.permission==='granted'){notifEnabled=true;}
 let bd=el('bellDot');if(bd){bd.innerText=notifs.length;bd.style.display=notifs.length>0?'flex':'none';}
