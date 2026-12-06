@@ -22,9 +22,10 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .hero-text p{color:#ddd;font-size:14px;margin:8px 0 12px}
 .goldBtn{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#000;border:none;padding:12px 18px;border-radius:30px;font-weight:900}
 .darkBtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);padding:12px 18px;border-radius:30px;font-weight:700}
-.searchBar{margin:12px 14px;background:#1c1c1c;border-radius:30px;display:flex;align-items:center;padding:12px 16px;gap:10px;border:1px solid #2a2a2a}
-.searchBar svg{width:18px;height:18px;fill:#999;flex-shrink:0}
-.searchBar input{background:transparent;border:none;outline:none;color:#fff;width:100%;font-size:15px}
+/* SEARCH - SMALL NOW */
+.searchBar{margin:10px 14px;background:#1c1c1c;border-radius:20px;display:flex;align-items:center;padding:8px 12px;gap:8px;border:1px solid #2a2a2a;max-width:520px}
+.searchBar svg{width:16px;height:16px;fill:#999;flex-shrink:0}
+.searchBar input{background:transparent;border:none;outline:none;color:#fff;width:100%;font-size:14px;padding:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px}.chips button{background:#1c1c1c;color:#fff;border:1px solid #2a2a2a;padding:9px 16px;border-radius:20px;white-space:nowrap}.chips button.on{background:#D4AF37;color:#000;font-weight:800}
 .sec{padding:6px 14px}.sec h3{font-size:18px;margin:16px 0 10px}.sec p.sub{color:#999;font-size:13px;margin:-6px 0 10px}
 .songRow{display:flex;gap:12px;align-items:center;background:#141414;padding:12px;border-radius:14px;margin-bottom:10px;border:1px solid #1e1e1e}
@@ -38,6 +39,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .smallBtn.red{color:#ff7777}
 .btn{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#000;border:none;padding:13px;border-radius:12px;font-weight:900;width:100%;margin-top:10px}
 .btnDark{background:#222;color:#fff;border:1px solid #444;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:10px}
+.btnOutline{background:transparent;color:#ff7777;border:1px solid #ff5555;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:10px}
 input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#1c1c1c;border:1px solid #333;border-radius:12px;color:#fff;outline:none;font-size:15px}
 .page{display:none}.page.active{display:block}
 .emptyBox{text-align:center;padding:34px 14px;color:#888}.emptyBox b{color:#fff}
@@ -47,6 +49,8 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#1c1c1c;bo
 .bottomNav button{background:none;border:none;color:#888;font-size:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
 .bottomNav button.on{color:#FFD700}
 .bottomNav svg{width:22px;height:22px;fill:currentColor}
+/* DESKTOP SIDEBAR - HIDDEN ON PHONE */
+.sidebar{display:none}
 .miniPlayer{display:none;position:fixed;left:10px;right:10px;bottom:72px;background:#1c1c1c;border:1px solid #D4AF37;border-radius:18px;padding:12px;z-index:101}
 .miniPlayer.show{display:block}
 .miniPlayer .row{display:flex;align-items:center;gap:10px}
@@ -55,7 +59,7 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#1c1c1c;bo
 .playerBtns{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:8px}
 .playerBtns button{background:none;border:none;color:#fff;font-size:18px}
 .playerBtns button.main{background:#D4AF37;color:#000;width:48px;height:48px;border-radius:50%;font-size:18px}
-.gh-login-wrap{background:#0d1117;min-height:100vh;padding:28px 16px 0}
+.gh-login-wrap{background:#0d1117;min-height:100vh;padding:28px 16px 0;max-width:480px;margin:0 auto}
 .gh-logo{text-align:center;margin-bottom:8px}
 .gh-logo img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid #30363d}
 .gh-title{text-align:center;font-size:22px;font-weight:400;color:#fff;margin:10px 0 22px}
@@ -87,6 +91,34 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 .statCard{background:#1c1c1c;border-radius:14px;padding:14px;text-align:center;border:1px solid #222}
 .statCard b{font-size:22px;color:#FFD700;display:block}.statCard span{font-size:12px;color:#999}
 .lyricsBox{background:#000;border:1px solid #333;border-radius:12px;padding:14px;line-height:2;text-align:center;color:#FFD700}
+/* ===== TABLET + LAPTOP + DESKTOP - PROFESSIONAL ===== */
+@media(min-width:768px){
+  body{padding-bottom:20px}
+  .wrap{max-width:1180px;margin:0 auto;display:flex;gap:0}
+  .sidebar{display:flex;flex-direction:column;width:240px;flex-shrink:0;background:#0f0f0f;border-right:1px solid #222;min-height:100vh;position:sticky;top:0;padding:18px 14px;gap:6px}
+  .sidebar button{background:none;border:none;color:#ccc;text-align:left;padding:12px 12px;border-radius:10px;font-size:15px;display:flex;gap:12px;align-items:center;cursor:pointer}
+  .sidebar button.on{background:#222;color:#FFD700;font-weight:800}
+  .sidebar button svg{width:20px;height:20px;fill:currentColor}
+  .sidebar h4{color:#888;font-size:12px;letter-spacing:1px;margin:18px 0 6px 12px}
+  .mainContent{flex:1;min-width:0;max-width:940px}
+  .bottomNav{display:none}
+  .topbar{position:sticky;top:0}
+  .hero img{height:300px}
+  .hero-text h1{font-size:42px}
+  .sec{padding:6px 20px}
+  #songList,#newList,#discoverList,#chartList,#searchList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #songList .songRow,#newList .songRow,#discoverList .songRow{margin-bottom:0}
+  #homeArtists,#artistList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .miniPlayer{left:auto;right:20px;bottom:20px;width:380px}
+  .wa{bottom:20px}
+  .toast{bottom:30px}
+  .gh-login-wrap{max-width:480px}
+  .uploadGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(min-width:1100px){
+  #songList,#newList,#discoverList,#chartList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .hero img{height:340px}
+}
 </style>
 </head>
 <body>
@@ -100,17 +132,39 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 </div>
 </div>
 
+<div class="wrap">
+<!-- DESKTOP SIDEBAR -->
+<nav class="sidebar">
+<div style="display:flex;align-items:center;gap:10px;padding:6px"><img src="logo.png" style="width:40px;height:40px;border-radius:50%;border:1px solid #D4AF37"><b>BIG LIFE<br><span style="color:#D4AF37;font-size:11px">ENTERTAINMENT</span></b></div>
+<h4>DISCOVER</h4>
+<button class="on" onclick="navTo('home',this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</button>
+<button onclick="navTo('discover',this)"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Discover</button>
+<button onclick="navTo('chart',this)"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>Chart</button>
+<h4>LIBRARY</h4>
+<button onclick="navTo('playlists',this)"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>Library</button>
+<button onclick="navTo('artists',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Creators</button>
+<h4>CREATE</h4>
+<button onclick="navTo('upload',this)"><svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>Upload</button>
+<button onclick="navTo('dashboard',this)"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
+<h4>ACCOUNT</h4>
+<button onclick="navTo('account',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Account</button>
+<button onclick="navTo('support',this)"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>Support</button>
+<div style="margin-top:auto;padding:12px;color:#888;font-size:12px;line-height:1.8">Shortcuts:<br>Space = Play / Pause<br>N = Next Song<br>S = Shuffle</div>
+</nav>
+
+<div class="mainContent">
+
 <div id="home" class="page active">
 <div class="hero"><img src="logo.png"><div class="hero-text"><small>BIG LIFE ENTERTAINMENT</small><h1>UGANDA'S SOUND.<br><i>YOUR STAGE.</i></h1><p>Discover, stream and upload music.</p><button class="goldBtn" onclick="showPage('upload')">Upload Song</button> <button class="darkBtn" onclick="showPage('discover')">Discover</button></div></div>
-<div class="searchBar"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="Search songs, artists..."><button onclick="doSearch()" style="background:none;border:none;color:#FFD700;font-weight:900">Search</button></div>
+<div class="searchBar"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" placeholder="Search songs, artists..."><button onclick="doSearch()" style="background:none;border:none;color:#FFD700;font-weight:900;font-size:13px">Search</button></div>
 <div class="chips"><button class="on" onclick="filterGenre('All',this)">All</button><button onclick="filterGenre('Afrobeat',this)">Afrobeat</button><button onclick="filterGenre('Amapiano',this)">Amapiano</button><button onclick="filterGenre('Gospel',this)">Gospel</button><button onclick="filterGenre('Hip Hop',this)">Hip Hop</button><button onclick="filterGenre('Dancehall',this)">Dancehall</button><button onclick="filterGenre('R&B',this)">R&B</button><button onclick="filterGenre('Zouk',this)">Zouk</button></div>
-<div class="sec"><h3>Trending Now</h3><div id="songList"></div></div>
+<div class="sec"><h3>Trending Now</h3><div style="display:flex;gap:8px;margin-bottom:10px"><select id="sortSel" onchange="sortSongs(this.value)" style="width:auto;margin:0"><option value="plays">Sort: Most Played</option><option value="new">Sort: Newest</option><option value="likes">Sort: Most Liked</option><option value="az">Sort: A-Z</option></select></div><div id="songList"></div></div>
 <div class="sec"><h3>Top Creators</h3><div id="homeArtists"></div></div>
 <div class="sec"><h3>New Releases</h3><div id="newList"></div></div>
 </div>
 
 <div id="discover" class="page"><div class="sec"><h3>Discover Music</h3><p class="sub">Fresh music from Uganda</p><div id="discoverList"></div></div></div>
-<div id="searchPage" class="page"><div class="sec"><h3>Search</h3><div class="searchBar"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q2" placeholder="Search..."><button onclick="doSearch2()" style="background:none;border:none;color:#FFD700;font-weight:900">Go</button></div><div id="searchList2"></div></div></div>
+<div id="searchPage" class="page"><div class="sec"><h3>Search</h3><div class="searchBar"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q2" placeholder="Search..."><button onclick="doSearch2()" style="background:none;border:none;color:#FFD700;font-weight:900;font-size:13px">Go</button></div><div id="searchList2"></div></div></div>
 <div id="searchResults" class="page"><div class="sec"><h3>Search Results</h3><p id="searchInfo" class="sub"></p><div id="searchList"></div></div></div>
 <div id="chart" class="page"><div class="sec"><h3>Big Life Chart</h3><p class="sub">Top songs by plays</p><div id="chartList"></div></div></div>
 <div id="artists" class="page"><div class="sec"><h3>Creators</h3><div id="artistList"></div></div></div>
@@ -121,7 +175,7 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 <div id="upload" class="page"><div class="sec"><h3>Upload</h3><p class="sub">Signup is only needed to upload music.</p>
 <div id="uploadLocked" class="card" style="text-align:center"><h3>Upload Music</h3><p>Create an account to upload.</p><button class="btn" onclick="showPage('login')">Sign up to Upload</button></div>
 <div id="uploadForm" style="display:none">
-<input placeholder="Song Title *" id="uTitle"><input placeholder="Name *" id="uArtist"><input placeholder="Featuring (optional)" id="uFeat"><input placeholder="Producer" id="uProd">
+<div class="uploadGrid"><input placeholder="Song Title *" id="uTitle"><input placeholder="Name *" id="uArtist"><input placeholder="Featuring (optional)" id="uFeat"><input placeholder="Producer" id="uProd"></div>
 <select id="uGenre"><option>Afrobeat</option><option>Amapiano</option><option>Dancehall</option><option>Gospel</option><option>Hip Hop</option><option>R&B</option><option>Zouk</option><option>Other</option></select>
 <textarea id="uLyrics" placeholder="Lyrics (optional)"></textarea><textarea id="uBio" placeholder="Story behind song..."></textarea>
 <label>Release Date</label><input type="date" id="uDate">
@@ -132,7 +186,7 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 
 <div id="dashboard" class="page"><div class="sec"><h3>Dashboard</h3><p class="sub">Your uploads and performance.</p><div class="statGrid"><div class="statCard"><b id="dPlays">0</b><span>Total Plays</span></div><div class="statCard"><b id="dDownloads">0</b><span>Downloads</span></div><div class="statCard"><b id="dFollowers">0</b><span>Followers</span></div><div class="statCard"><b id="dLikes">0</b><span>Likes</span></div></div><div class="card"><b>Your Releases</b><div id="dashSongs"></div></div></div></div>
 
-<div id="account" class="page"><div class="sec"><h3>Your Account</h3><div id="accountBox"></div><h3>Your Uploads</h3><div id="mySongsList"></div><button class="btn" onclick="showPage('dashboard')">Open Dashboard</button><button class="btnDark" onclick="showPage('playlists')">Open Playlists</button></div></div>
+<div id="account" class="page"><div class="sec"><h3>Your Account</h3><div id="accountBox"></div><div id="accountActions"></div><h3>Your Uploads</h3><div id="mySongsList"></div><button class="btn" onclick="showPage('dashboard')">Open Dashboard</button><button class="btnDark" onclick="showPage('playlists')">Open Playlists</button></div></div>
 <div id="notifs" class="page"><div class="sec"><h3>Notifications</h3><div id="notifList"></div></div></div>
 <div id="about" class="page"><div class="sec"><div class="card"><h3>About BIG LIFE</h3><p>Music brings us together. Home for Ugandan sound.<br><br>WhatsApp: +256 744 512203<br>Email: info.biglifeentertainment@gmail.com<br>Kampala, Uganda</p><button class="btn" onclick="showPage('support')">Contact Support</button></div></div></div>
 <div id="support" class="page"><div class="sec"><h3>Support</h3><input placeholder="Your name"><input placeholder="Issue"><textarea placeholder="Describe problem..."></textarea><button class="btn" onclick="toast('Ticket Sent! We reply in 24h')">Send Ticket</button><button class="btnDark" onclick="window.open('https://wa.me/256744512203')">Chat on WhatsApp</button></div></div>
@@ -153,7 +207,6 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 <div class="gh-passkey"><a href="#" onclick="toast('Passkey Sign-In - Enable in your device settings');return false">Sign in with a passkey</a></div>
 <div class="gh-footer"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Docs</a><a href="mailto:info.biglifeentertainment@gmail.com">Contact Support</a><a href="#">Manage cookies</a><a href="#">Do not share my personal information</a></div>
 </div>
-
 <div class="gh-login-wrap" id="signupBox" style="display:none">
 <div class="gh-logo"><img src="logo.png"></div>
 <div class="gh-title">Create account for BIG LIFE</div>
@@ -178,11 +231,14 @@ footer{text-align:center;padding:24px 14px;color:#666;font-size:12px;line-height
 <a href="https://wa.me/256744512203">WhatsApp +256 744512203</a> • <a href="mailto:info.biglifeentertainment@gmail.com">info.biglifeentertainment@gmail.com</a><br>© 2026 BIG LIFE ENTERTAINMENT. All rights reserved.<br>Big Life. Big Sound. Big Future.
 </footer>
 
+</div>
+</div>
+
 <div class="miniPlayer" id="miniPlayer">
 <div class="row"><img id="pCover" src="logo.png"><div style="flex:1"><b id="pTitle">No song</b><br><small style="color:#D4AF37" id="pArtist">BIG LIFE</small></div><button onclick="toggleLike()" id="likeBtn" style="background:none;border:none;color:#fff">Like</button><button onclick="shareSong()" style="background:none;border:none;color:#fff">Share</button></div>
 <div class="progress"><div id="progBar"></div></div>
 <div class="playerBtns"><button onclick="toggleShuffle()" id="shuffleBtn">Shuffle</button><button onclick="prevSong()">Prev</button><button class="main" onclick="togglePlayer()" id="playBtn">Play</button><button onclick="nextSong()">Next</button><button onclick="toggleRepeat()" id="repeatBtn">Repeat</button></div>
-<div style="display:flex;justify-content:space-between;font-size:11px;color:#888"><span id="pTime">0:00</span><span id="pDur">0:00</span><button onclick="openSong(curIdx)" style="background:none;border:none;color:#FFD700">Lyrics</button></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#888"><span id="pTime">0:00</span><span id="pDur">0:00</span><span>Volume <input type="range" min="0" max="100" value="100" style="width:80px" oninput="document.getElementById('mainAudio').volume=this.value/100"></span><button onclick="openSong(curIdx)" style="background:none;border:none;color:#FFD700">Lyrics</button></div>
 <input type="range" id="seek" min="0" max="100" value="0" style="width:100%" oninput="seekPlayer(this.value)">
 <div style="display:flex;gap:6px;justify-content:center;margin-top:6px"><button class="smallBtn" onclick="downloadSong(curIdx)">Download</button><button class="smallBtn" onclick="addToPlaylistPrompt()">Add to Playlist</button></div>
 <audio id="mainAudio" ontimeupdate="updatePlayer()" onended="onEnded()"></audio>
@@ -232,20 +288,23 @@ function startGoogleAccess(mode){
     blGoogleTokenClient.requestAccessToken({prompt:'select_account'});
   }catch(e){toast('Google sign-in could not start. Check authorised website in Google Cloud.');}
 }
-let songs=[],users=[],currentUser=null,curIdx=-1,curGenre='All',follows=[],liked=[],playlists=[],recent=[],queue=[],notifs=[],shuffle=false,repeatMode=0,pending=[];
+let songs=[],users=[],currentUser=null,curIdx=-1,curGenre='All',sortBy='plays',follows=[],liked=[],playlists=[],recent=[],queue=[],notifs=[],shuffle=false,repeatMode=0,pending=[];
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
-function navTo(id,el){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');showPage(id);}
+function navTo(id,el){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');showPage(id);}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='notifs')renderNotifs();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home')renderAll();if(id==='playlists')renderPlaylists();if(id==='dashboard')renderDashboard();}
 function showSignup(){document.getElementById('signinBox').style.display='none';document.getElementById('signupBox').style.display='block';}
 function showSignin(){document.getElementById('signupBox').style.display='none';document.getElementById('signinBox').style.display='block';}
 function v(id){return document.getElementById(id).value.trim();}
 function doRegister(){let n=v('regName'),e=v('regEmail'),p=v('regPass'),w=v('regWhats'),l=v('regLoc');if(!n||!e||!p||!w||!l){toast('Please fill all fields');return;}if(p.length<8){toast('Password must be at least 8 characters');return;}if(users.find(u=>u.email===e)){toast('This email is already registered');return;}let u={name:n,email:e,pass:p,whats:w,loc:l,status:'active',verified:false};users.push(u);currentUser=u;notifs.push({from:'BIG LIFE',text:'Welcome '+n});document.getElementById('bellDot').innerText=notifs.length;toast('Welcome '+n);showPage('home');renderAll();}
 function doLogin(){let e=v('loginEmail'),p=v('loginPass');let u=users.find(x=>x.email===e&&x.pass===p);if(!u){toast('Wrong email or password');return;}if(u.status==='blocked'){toast('Account restricted. Contact support.');return;}currentUser=u;toast('Welcome back '+u.name);showPage('home');renderAll();}
+function doSignOut(){currentUser=null;toast('Signed out');showPage('home');renderAll();}
+function sortSongs(val){sortBy=val;renderAll();}
 function renderUpload(){let ok=!!(currentUser&&currentUser.status!=='blocked');document.getElementById('uploadLocked').style.display=ok?'none':'block';document.getElementById('uploadForm').style.display=ok?'block':'none';if(ok&&currentUser)document.getElementById('uArtist').value=currentUser.name;}
 function copyLink(){try{navigator.clipboard.writeText(location.href);}catch(e){}toast('Link Copied!');}
 function uploadSong(){let t=v('uTitle'),a=v('uArtist'),g=v('uGenre'),ly=v('uLyrics'),b=v('uBio');let au=document.getElementById('uAudio').files[0];let co=document.getElementById('uCover').files[0];if(!t||!a||!au){toast('Title, Name and Audio are required');return;}if(au.size>20*1024*1024){toast('Audio must be under 20MB');return;}let s={title:t,artist:a,feat:v('uFeat'),producer:v('uProd'),genre:g,bio:b,lyrics:ly,plays:0,downloads:0,likes:0,cover:co?URL.createObjectURL(co):'logo.png',url:URL.createObjectURL(au),status:'pending',date:new Date().toISOString().slice(0,10)};songs.push(s);pending.push(s);notifs.push({from:'BIG LIFE',text:'New release pending review: '+t});document.getElementById('bellDot').innerText=notifs.length;document.getElementById('upMsg').innerText='Published! Waiting for approval.';renderAll();showPage('home');toast('Song Published!');}
 function songRow(s,i){return `<div class="songRow"><img src="${s.cover}" onclick="openSong(${i})"><div class="m"><b>${s.title} ${s.status==='pending'?'<span class="badge">PENDING</span>':''}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${s.likes} likes</span></div><button class="smallBtn" onclick="toggleLikeIdx(${i})">${liked.includes(i)?'Liked':'Like'}</button><button class="playCircle" onclick="playSong(${i})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>`;}
-function renderAll(){let html=songs.map((s,i)=>songRow(s,i)).join('')||'<div class="emptyBox"><b>Your stage is empty</b><br>Be the first to drop a hit on BIG LIFE.</div>';document.getElementById('songList').innerHTML=html;document.getElementById('newList').innerHTML=html;let f=songs.filter(s=>curGenre==='All'||s.genre===curGenre);document.getElementById('discoverList').innerHTML=f.map(s=>songRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs in this genre yet.</div>';renderArtists();renderChart();renderAccount();renderAdmin();renderPlaylists();renderDashboard();}
+function getSorted(list){let a=[...list];if(sortBy==='plays')a.sort((x,y)=>y.plays-x.plays);if(sortBy==='new')a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));if(sortBy==='likes')a.sort((x,y)=>y.likes-x.likes);if(sortBy==='az')a.sort((x,y)=>x.title.localeCompare(y.title));return a;}
+function renderAll(){let sorted=getSorted(songs);let html=sorted.map(s=>songRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox"><b>Your stage is empty</b><br>Be the first to drop a hit on BIG LIFE.</div>';document.getElementById('songList').innerHTML=html;document.getElementById('newList').innerHTML=getSorted(songs).map(s=>songRow(s,songs.indexOf(s))).join('')||html;let f=songs.filter(s=>curGenre==='All'||s.genre===curGenre);document.getElementById('discoverList').innerHTML=getSorted(f).map(s=>songRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs in this genre yet.</div>';renderArtists();renderChart();renderAccount();renderAdmin();renderPlaylists();renderDashboard();}
 function filterGenre(g,el){curGenre=g;if(el){document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}renderAll();}
 function renderChart(){let sorted=[...songs].sort((a,b)=>b.plays-a.plays);document.getElementById('chartList').innerHTML=sorted.map((s,i)=>`<div class="songRow"><b style="color:#FFD700">#${i+1}</b>`+songRow(s,songs.indexOf(s)).replace('<div class="songRow">','<div>')+'</div>').join('')||'<div class="emptyBox">No chart yet.</div>';}
 function renderArtists(){let map={};songs.forEach(s=>{if(!map[s.artist])map[s.artist]={name:s.artist,count:0};map[s.artist].count++;});let arr=Object.values(map);let h=arr.map(a=>`<div class="card" onclick="openProfile('${a.name}')"><b>${a.name} ${a.count>=3?'<span class="badge blue">Verified</span>':''}</b><br><span style="color:#888">${a.count} songs</span><br><button class="smallBtn" onclick="event.stopPropagation();toggleFollow('${a.name}')">${follows.includes(a.name)?'Following':'Follow'}</button></div>`).join('')||'<div class="emptyBox">No creators yet.</div>';document.getElementById('artistList').innerHTML=h;document.getElementById('homeArtists').innerHTML=h;}
@@ -275,7 +334,7 @@ function renderPlaylists(){document.getElementById('playlistList').innerHTML=pla
 function playPlaylist(i){let p=playlists[i];if(!p||!p.songs.length){toast('Playlist is empty');return;}playSong(p.songs[0]);}
 function delPlaylist(i){playlists.splice(i,1);renderPlaylists();toast('Playlist deleted');}
 function renderDashboard(){if(!currentUser)return;let my=songs.filter(s=>s.artist===currentUser.name);let plays=my.reduce((a,s)=>a+s.plays,0);let dl=my.reduce((a,s)=>a+s.downloads,0);let likes=my.reduce((a,s)=>a+s.likes,0);document.getElementById('dPlays').innerText=plays;document.getElementById('dDownloads').innerText=dl;document.getElementById('dFollowers').innerText=follows.length;document.getElementById('dLikes').innerText=likes;document.getElementById('dashSongs').innerHTML=my.map(s=>songRow(s,songs.indexOf(s))).join('')||'No releases yet.';}
-function renderAccount(){let box=document.getElementById('accountBox');if(currentUser){box.innerHTML=`<div class="card"><b>${currentUser.name}</b><br>${currentUser.email}</div>`;let my=songs.filter(s=>s.artist===currentUser.name);document.getElementById('mySongsList').innerHTML=my.map(s=>songRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No uploads yet.</div>';}else{box.innerHTML='<div class="card">Not signed in. <a href="#" onclick="showPage(\'login\')">Sign in / Create account to upload</a></div>';document.getElementById('mySongsList').innerHTML='<div class="emptyBox">Sign in to see uploads.</div>';}}
+function renderAccount(){let box=document.getElementById('accountBox');let act=document.getElementById('accountActions');if(currentUser){box.innerHTML=`<div class="card"><b>${currentUser.name}</b><br>${currentUser.email}</div>`;act.innerHTML=`<button class="btnOutline" onclick="doSignOut()">Sign Out</button>`;let my=songs.filter(s=>s.artist===currentUser.name);document.getElementById('mySongsList').innerHTML=my.map(s=>songRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No uploads yet.</div>';}else{box.innerHTML='<div class="card">Not signed in.</div>';act.innerHTML=`<button class="btn" onclick="showPage('login')">Sign In / Create Account to Upload</button>`;document.getElementById('mySongsList').innerHTML='<div class="emptyBox">Sign in to see uploads.</div>';}}
 function renderNotifs(){document.getElementById('notifList').innerHTML=notifs.map(n=>`<div class="card"><b>${n.from}</b><p>${n.text}</p></div>`).join('')||'<div class="emptyBox">No notifications.</div>';}
 function renderAdmin(){document.getElementById('stUsers').innerText=users.length;document.getElementById('stSongs').innerText=songs.length;document.getElementById('stArtists').innerText=new Set(songs.map(s=>s.artist)).size;document.getElementById('stPlays').innerText=songs.reduce((a,s)=>a+s.plays,0);document.getElementById('adminApprove').innerHTML=pending.map((s,i)=>`<div class="card">${s.title} - ${s.artist}<br><button class="smallBtn" onclick="approveSong(${i})">Approve</button> <button class="smallBtn red" onclick="rejectSong(${i})">Reject</button></div>`).join('')||'<div class="emptyBox">No pending songs.</div>';document.getElementById('adminUsers').innerHTML=users.map((u,i)=>`<div class="card"><b>${u.name}</b><br>${u.email} • ${u.status==='blocked'?'Restricted':'Active'}<br><button class="smallBtn" onclick="toggleBlock(${i})">${u.status==='blocked'?'Unblock':'Restrict'}</button> <button class="smallBtn" onclick="verifyUser(${i})">Verify</button> <button class="smallBtn red" onclick="deleteUser(${i})">Delete</button></div>`).join('')||'<div class="emptyBox">No members yet.</div>';document.getElementById('adminSongs').innerHTML=songs.map((s,i)=>`<div class="card">${s.title} - ${s.artist} • ${s.plays} plays<br><button class="smallBtn red" onclick="delSong(${i})">Remove</button></div>`).join('')||'<div class="emptyBox">No songs yet.</div>';}
 function approveSong(i){pending[i].status='live';pending.splice(i,1);renderAdmin();toast('Approved');}
@@ -287,6 +346,7 @@ function delSong(i){songs.splice(i,1);renderAll();toast('Song removed');}
 let taps=0,lastTap=0;
 document.getElementById('footer').addEventListener('click',()=>{let now=Date.now();if(now-lastTap>800)taps=0;taps++;lastTap=now;if(taps>=3){taps=0;document.getElementById('adminModal').style.display='flex';}});
 function checkAdmin(){if(document.getElementById('adminPass').value==='kei4'){document.getElementById('adminModal').style.display='none';renderAdmin();showPage('admin');}else{toast('Wrong Password!');}}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();togglePlayer();}if(e.key==='n'||e.key==='N')nextSong();if(e.key==='s'||e.key==='S')toggleShuffle();});
 renderAll();
 </script>
 </body>
