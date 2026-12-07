@@ -139,15 +139,33 @@ footer a:active,footer a:focus{color:#D4AF37!important;background:transparent!im
 @media(min-width:768px){
  body{padding-bottom:20px}.wrap{max-width:1180px;margin:0 auto;display:flex}.sidebar{display:flex;flex-direction:column;width:240px;flex-shrink:0;background:#0f0f0f;border-right:1px solid #222;min-height:100vh;position:sticky;top:0;padding:18px 14px;gap:6px}
  .sidebar button{background:none;border:none;color:#ccc;text-align:left;padding:12px;border-radius:10px;font-size:15px;display:flex;gap:12px;align-items:center;cursor:pointer}.sidebar button.on{background:#222;color:#FFD700;font-weight:800}.sidebar button svg{width:20px;height:20px;fill:currentColor}.sidebar h4{color:#888;font-size:12px;letter-spacing:1px;margin:18px 0 6px 12px}
- .mainContent{flex:1;min-width:0;max-width:940px}.bottomNav{display:none}.hero img.bg{height:300px}.hero-text h1{font-size:42px}.sec{padding:6px 20px}
+ .mainContent{flex:1;min-width:0;max-width:940px}.bottomNav{display:none}.hero-text h1{font-size:42px}.sec{padding:6px 20px}
  #songList,#newList,#discoverList,#chartList,#searchList,#beatsList,#albumList{display:grid;grid-template-columns:1fr 1fr;gap:10px}#homeArtists,#artistList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
  .miniPlayer{left:auto;right:20px;bottom:20px;width:380px;border-radius:12px;border:1px solid #333}.wa{bottom:20px}.toast{bottom:30px}.uploadGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.moodGrid{grid-template-columns:1fr 1fr 1fr 1fr}
  .fullPlayer{left:auto;right:20px;top:20px;bottom:20px;width:420px;border-radius:16px}
 }
-@media(min-width:1100px){#songList,#newList,#discoverList,#chartList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.hero img.bg{height:340px}}
+@media(min-width:1100px){#songList,#newList,#discoverList,#chartList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}}
+
+/* Initial full-screen loading cover */
+#blInitialLoader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0a0a;color:#fff;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#blInitialLoader img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37}
+#blInitialLoader .loaderText{font-size:15px;font-weight:800;letter-spacing:.3px;text-align:center;padding:0 18px}
+#blInitialLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#songList,#newList,#discoverList,#chartList,#searchList{min-height:320px}
+.songRow{min-height:72px}
+.hero{height:230px}
+.hero img.bg{height:100%;width:100%;display:block}
+.songRow img{width:58px;height:58px;flex:0 0 58px;display:block}
+img{height:auto}
+.logo-wrap img,.iconBtn img,.miniPlayer img,.fullPlayer img,.adminSongRow img,.adminUserRow img,.avatarBig,.gh-logo img{flex-shrink:0}
+
 </style>
 </head>
 <body>
+<div id="blInitialLoader" role="status" aria-live="polite" aria-label="Loading BIG LIFE ENTERTAINMENT">
+  <img src="logo.png" alt="BIG LIFE logo" width="92" height="92" fetchpriority="high">
+  <div class="loaderText">BIG LIFE - Loading your stage...</div>
+</div>
 
 <div class="topbar">
 <div class="logo-wrap"><img src="logo.png"><b>BIG LIFE <span>ENTERTAINMENT</span></b></div>
@@ -455,8 +473,37 @@ let bd=el('bellDot');if(bd){bd.innerText=notifs.length;bd.style.display=notifs.l
 updateProfileIcon();
 updateNotifStatus();
 try{history.replaceState({page:'home'},'','#home');}catch(e){}
-(async()=>{try{let loaded=await idbLoadSongs();if(loaded&&loaded.length>0){songs=loaded;}}catch(e){}renderAll();initSW();})();
+async function waitForInitialImages(){
+  const images=Array.from(document.images);
+  await Promise.allSettled(images.map(img=>{
+    if(img.complete){return typeof img.decode==='function'?img.decode():Promise.resolve();}
+    return new Promise(resolve=>{
+      const done=()=>resolve();
+      img.addEventListener('load',done,{once:true});
+      img.addEventListener('error',done,{once:true});
+    }).then(()=>typeof img.decode==='function'?img.decode():undefined);
+  }));
+}
+async function hideInitialLoaderWhenReady(){
+  if(document.readyState!=='complete'){
+    await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+  }
+  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
+  await waitForInitialImages();
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const loader=el('blInitialLoader');
+  if(loader){
+    loader.classList.add('is-hidden');
+    loader.addEventListener('transitionend',()=>loader.remove(),{once:true});
+    setTimeout(()=>{if(loader.isConnected)loader.remove();},600);
+  }
+}
+(async()=>{
+  try{let loaded=await idbLoadSongs();if(loaded&&loaded.length>0){songs=loaded;}}catch(e){}
+  renderAll();
+  initSW();
+  await hideInitialLoaderWhenReady();
+})();
 </script>
 </body>
 </html>
-
