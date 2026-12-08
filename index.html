@@ -13,7 +13,6 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="icon" href="logo.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-tap-highlight-color:transparent}
@@ -167,10 +166,6 @@ img{height:auto}
   <img src="logo.png" alt="BIG LIFE logo" width="92" height="92" fetchpriority="high">
   <div class="loaderText">BIG LIFE - Loading your stage...</div>
 </div>
-<script>
-/* Independent loader failsafe: never wait for app, network, fonts or images. */
-setTimeout(function(){var l=document.getElementById('blInitialLoader');if(l){l.classList.add('is-hidden');setTimeout(function(){if(l.isConnected)l.remove();},600);}},2500);
-</script>
 
 <div class="topbar">
 <div class="logo-wrap"><img src="logo.png"><b>BIG LIFE <span>ENTERTAINMENT</span></b></div>
@@ -362,46 +357,6 @@ async function installApp(){
 window.addEventListener('appinstalled',()=>{toast('Installed - Welcome to BIG LIFE App');let b=document.getElementById('installBanner');if(b)b.style.display='none';});
 if(window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBanner');if(b)b.style.display='none';}
 
-// --- Supabase backend (optional; local IndexedDB remains the fallback) ---
-const SUPABASE_URL="https://qnsscgzqujrytnmbnbu.supabase.co";
-const ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFuc3NzY2d6cXVyanl0bm1iYm51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzgyMDAsImV4cCI6MjExMjMxNDIwMH0.q9sL3DK0824WC4upEsw9mIWf1FM4tMyPi_7KsKnB_8A";
-let supabase=null;
-try{ if(window.supabase) supabase=window.supabase.createClient(SUPABASE_URL, ANON_KEY) }catch(e){ supabase=null; }
-
-async function fetchSupabaseSongs(){
-  if(!supabase)return null;
-  try{
-    const query=supabase.from('songs').select('title,artist,genre,cover_url,audio_url,description');
-    const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Supabase songs fetch timed out after 5 seconds')),5000));
-    const result=await Promise.race([query,timeout]);
-    if(result.error){console.warn('Supabase songs fetch failed:',result.error);return null;}
-    if(!Array.isArray(result.data))return null;
-    return result.data.map(row=>{
-      let extra={};
-      try{extra=typeof row.description==='string'?JSON.parse(row.description||'{}'):(row.description||{});}catch(e){extra={};}
-      return Object.assign({},extra,{title:row.title||extra.title||'',artist:row.artist||extra.artist||'',genre:row.genre||extra.genre||'',cover:row.cover_url||extra.cover||'logo.png',url:row.audio_url||extra.url||''});
-    });
-  }catch(e){console.warn('Supabase songs fetch skipped:',e);return null;}
-}
-
-async function saveSongToSupabase(song){
-  if(!supabase)return false;
-  try{
-    const extra={};
-    Object.keys(song||{}).forEach(key=>{if(!['title','artist','genre','cover','url'].includes(key))extra[key]=song[key];});
-    const {error}=await supabase.from('songs').insert({
-      title:song.title||'',
-      artist:song.artist||'',
-      genre:song.genre||'',
-      cover_url:song.cover||'',
-      audio_url:song.url||'',
-      description:JSON.stringify(extra)
-    });
-    if(error){console.warn('Supabase song insert failed; upload will continue:',error);return false;}
-    return true;
-  }catch(e){console.warn('Supabase song insert failed; upload will continue:',e);return false;}
-}
-
 const CLIENT_ID="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com";
 let blGoogleTokenClient=null;
 async function initSW(){try{if('serviceWorker' in navigator){await navigator.serviceWorker.register('sw.js');}}catch(e){try{let code=`self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('/'));});`;let blob=new Blob([code],{type:'text/javascript'});let url=URL.createObjectURL(blob);await navigator.serviceWorker.register(url);}catch(e2){}}}
@@ -453,7 +408,7 @@ function clearUploadForm(){['uTitle','uArtist','uFeat','uProd','uAlbum','uPrice'
 function renderUpload(){let ok=!!(currentUser&&currentUser.status!=='blocked');let l=el('uploadLocked'),f=el('uploadForm');if(l)l.style.display=ok?'none':'block';if(f)f.style.display=ok?'block':'none';if(ok&&currentUser){let a=el('uArtist');if(a)a.value=currentUser.name;}}
 function copyLink(){try{navigator.clipboard.writeText(location.href);}catch(e){}toast('Link Copied!');}
 function readFileAsDataURL(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
-async function uploadSong(){let t=v('uTitle'),a=v('uArtist'),g=v('uGenre'),ly=v('uLyrics'),b=v('uBio');let au=el('uAudio').files[0];let co=el('uCover').files[0];if(!t||!a||!au){toast('Title, Name and Audio required');return;}if(au.size>15*1024*1024){toast('Audio must be under 15MB');return;}el('upMsg').innerText='Saving...';let audioData=await readFileAsDataURL(au);let coverData=co?await readFileAsDataURL(co):'logo.png';let price=parseInt(v('uPrice')||'0');let date=v('uDate')||new Date().toISOString().slice(0,10);let isFuture=date>new Date().toISOString().slice(0,10);let s={title:t,artist:a,feat:v('uFeat'),producer:v('uProd'),genre:g,type:v('uType'),album:v('uAlbum'),price:price,youtube:v('uYoutube'),bio:b,lyrics:ly,plays:0,downloads:0,likes:0,dislikes:0,cover:coverData,url:audioData,status:isFuture?'scheduled':'live',date:date};songs.push(s);try{await idbSaveSongs();}catch(e){}try{await saveSongToSupabase(s);}catch(e){}await notifyAdmin('New Upload',a+' uploaded "'+t+'" - '+g+(price>0?' - UGX '+price:''));saveMeta();clearUploadForm();renderAll();showPage('home');toast(isFuture?'Song Scheduled':'Song is LIVE');}
+async function uploadSong(){let t=v('uTitle'),a=v('uArtist'),g=v('uGenre'),ly=v('uLyrics'),b=v('uBio');let au=el('uAudio').files[0];let co=el('uCover').files[0];if(!t||!a||!au){toast('Title, Name and Audio required');return;}if(au.size>15*1024*1024){toast('Audio must be under 15MB');return;}el('upMsg').innerText='Saving...';let audioData=await readFileAsDataURL(au);let coverData=co?await readFileAsDataURL(co):'logo.png';let price=parseInt(v('uPrice')||'0');let date=v('uDate')||new Date().toISOString().slice(0,10);let isFuture=date>new Date().toISOString().slice(0,10);let s={title:t,artist:a,feat:v('uFeat'),producer:v('uProd'),genre:g,type:v('uType'),album:v('uAlbum'),price:price,youtube:v('uYoutube'),bio:b,lyrics:ly,plays:0,downloads:0,likes:0,dislikes:0,cover:coverData,url:audioData,status:isFuture?'scheduled':'live',date:date};songs.push(s);try{await idbSaveSongs();}catch(e){}await notifyAdmin('New Upload',a+' uploaded "'+t+'" - '+g+(price>0?' - UGX '+price:''));saveMeta();clearUploadForm();renderAll();showPage('home');toast(isFuture?'Song Scheduled':'Song is LIVE');}
 function isScheduled(s){return s.status==='scheduled'&&s.date>new Date().toISOString().slice(0,10);}
 function isPlayingIdx(i){let a=el('mainAudio');return curIdx===i&&a&&!a.paused&&a.src;}
 function songRow(s,i){let priceTag=s.price>0?` <span class="badge green">UGX ${s.price}</span>`:'';let sched=isScheduled(s)?` <span class="badge blue">COMING SOON ${s.date}</span>`:'';let playing=isPlayingIdx(i);let playIcon=playing?'<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';let likeCount=s.likes||0;let dislikeCount=s.dislikes||0;let likedCls=liked.includes(i)?' on':'';let dislikedCls=disliked.includes(i)?' onDis':'';return `<div class="songRow"><img src="${s.cover}" onclick="openSong(${i})"><div class="m"><b>${s.title}${priceTag}${sched}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${comments[i]?comments[i].length:0} comments</span></div><div class="voteCol"><button class="voteBtn${likedCls}" onclick="toggleLikeIdx(${i})"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg><span>${likeCount}</span></button><button class="voteBtn${dislikedCls}" onclick="toggleDislikeIdx(${i})"><svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg><span>${dislikeCount}</span></button></div><button class="dlBtn" title="Download" onclick="downloadSong(${i})"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button><button class="playCircle" onclick="togglePlayIdx(${i})">${playIcon}</button></div>`;}
@@ -544,19 +499,9 @@ async function hideInitialLoaderWhenReady(){
   }
 }
 (async()=>{
-  // Local IndexedDB is the fast, reliable first source. Render before any remote request.
-  try{let loaded=await idbLoadSongs();if(loaded&&loaded.length>0){songs=loaded;}}catch(e){console.warn('IndexedDB load failed:',e);}
+  try{let loaded=await idbLoadSongs();if(loaded&&loaded.length>0){songs=loaded;}}catch(e){}
   renderAll();
   initSW();
-  // Remote sync is optional and must never erase local songs with null/empty results.
-  try{
-    let remote=await fetchSupabaseSongs();
-    if(remote && remote.length>0){
-      songs=remote;
-      try{await idbSaveSongs();}catch(e){console.warn('Could not cache remote songs locally:',e);}
-      renderAll();
-    }
-  }catch(e){console.warn('Remote sync skipped:',e);}
   await hideInitialLoaderWhenReady();
 })();
 </script>
