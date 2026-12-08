@@ -166,6 +166,24 @@ img{height:auto}
 <div id="blInitialLoader" role="status" aria-live="polite" aria-label="Loading BIG LIFE ENTERTAINMENT">
   <img src="logo.png" alt="BIG LIFE logo" width="92" height="92" fetchpriority="high">
   <div class="loaderText">BIG LIFE - Loading your stage...</div>
+
+<script>
+/* BIG LIFE independent loader fallback: runs even if the main app script fails. */
+(function () {
+  window.setTimeout(function () {
+    var loader = document.getElementById('blInitialLoader');
+    if (!loader) return;
+    loader.classList.add('is-hidden');
+    loader.style.opacity = '0';
+    loader.style.visibility = 'hidden';
+    loader.style.pointerEvents = 'none';
+    window.setTimeout(function () {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 700);
+  }, 2500);
+})();
+</script>
+
 </div>
 
 <div class="topbar">
@@ -360,9 +378,20 @@ if(window.matchMedia('(display-mode: standalone)').matches){let b=document.getEl
 
 const SUPABASE_URL="https://qnsscgzqujrytnmbnbu.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFuc3NzY2d6cXVyanl0bm1iYm51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzgyMDAsImV4cCI6MjExMjMxNDIwMH0.q9sL3DK0824WC4upEsw9mIWf1FM4tMyPi_7KsKnB_8A";
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let supabase = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (e) {
+  console.warn('BIG LIFE Supabase initialization unavailable:', e);
+  supabase = null;
+}
 function songFromSupabase(row){let extra={};try{extra=JSON.parse(row.description||'{}');}catch(e){extra={bio:row.description||''};}return {id:row.id,supabaseId:row.id,title:row.title||'',artist:row.artist||'',feat:extra.feat||'',producer:extra.producer||'',genre:row.genre||'Other',type:extra.type||'Song',album:extra.album||'',price:Number(extra.price||0),youtube:extra.youtube||'',bio:extra.bio||'',lyrics:extra.lyrics||'',plays:Number(row.plays||0),downloads:Number(extra.downloads||0),likes:Number(extra.likes||0),dislikes:Number(extra.dislikes||0),cover:row.cover_url||'logo.png',url:row.audio_url||'',status:extra.status||(extra.date&&extra.date>new Date().toISOString().slice(0,10)?'scheduled':'live'),date:extra.date||row.created_at||'',uploader_id:row.uploader_id,uploader_name:row.uploader_name};}
-async function fetchSupabaseSongs(){const {data,error}=await supabase.from('songs').select('*').order('created_at',{ascending:false});if(error)throw error;return (data||[]).map(songFromSupabase);}
+async function fetchSupabaseSongs(){
+  if (!supabase) return [];
+  const blSongsTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Song fetch timeout (5s)')), 5000));
+  const {data,error}=await Promise.race([supabase.from('songs').select('*').order('created_at',{ascending:false}), blSongsTimeout]);if(error)throw error;return (data||[]).map(songFromSupabase);}
 const CLIENT_ID="132156079681-5od9k365ttgd4akk0faac46m25sriu60.apps.googleusercontent.com";
 let blGoogleTokenClient=null;
 async function initSW(){try{if('serviceWorker' in navigator){await navigator.serviceWorker.register('sw.js');}}catch(e){try{let code=`self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('/'));});`;let blob=new Blob([code],{type:'text/javascript'});let url=URL.createObjectURL(blob);await navigator.serviceWorker.register(url);}catch(e2){}}}
