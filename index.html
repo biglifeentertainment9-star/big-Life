@@ -490,19 +490,35 @@ async function waitForInitialImages(){
     }).then(()=>typeof img.decode==='function'?img.decode():undefined);
   }));
 }
-async function hideInitialLoaderWhenReady(){
-  if(document.readyState!=='complete'){
-    await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
-  }
-  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
-  await waitForInitialImages();
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+function hideInitialLoaderNow(){
   const loader=el('blInitialLoader');
   if(loader){
     loader.classList.add('is-hidden');
     loader.addEventListener('transitionend',()=>loader.remove(),{once:true});
     setTimeout(()=>{if(loader.isConnected)loader.remove();},600);
   }
+}
+
+// Safety fallback: the app must become visible even if assets or network requests stall.
+setTimeout(hideInitialLoaderNow,3000);
+
+async function hideInitialLoaderWhenReady(){
+  const maxWait=3000;
+  const readiness=(async()=>{
+    if(document.readyState!=='complete'){
+      await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+    }
+    if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
+    await waitForInitialImages();
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  })();
+
+  // Bound the full readiness sequence so no single image/font/load event can hold the loader.
+  await Promise.race([
+    readiness,
+    new Promise(resolve=>setTimeout(resolve,maxWait))
+  ]);
+  hideInitialLoaderNow();
 }
 (async()=>{
   try{let cached=await idbLoadSongs();if(cached&&cached.length){songs=cached;renderAll();}}catch(e){}
