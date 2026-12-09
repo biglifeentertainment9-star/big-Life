@@ -571,7 +571,7 @@ function hideInitialLoaderNow(){
 }
 
 // Safety fallback: the app must become visible even if assets or network requests stall.
-setTimeout(hideInitialLoaderNow,3000);
+setTimeout(hideInitialLoaderNow,8000);
 
 async function hideInitialLoaderWhenReady(){
   const maxWait=3000;
@@ -600,23 +600,56 @@ async function hideInitialLoaderWhenReady(){
   try{renderAll();}catch(e){console.warn('Local render failed safely:',e);}
   try{initSW();}catch(e){}
   // The independent loader watchdog hides the loader; never block page startup on the network.
-  setTimeout(hideInitialLoaderNow,2500);
   try{
     if(typeof fetchSupabaseSongs==='function'){
       // Do not race/cancel this request at 1.8s: slower phones must still receive the shared catalog.
       // An empty successful response is authoritative too, so stale cached songs are cleared.
-      let remote=await fetchSupabaseSongs();
+      // Keep the first screen behind the loader until the shared catalog is fetched,
+      // or a short safety limit is reached on a slow/offline connection.
+      let remotePromise=fetchSupabaseSongs();
+      let remote=await Promise.race([remotePromise,new Promise(resolve=>setTimeout(()=>resolve('__BL_TIMEOUT__'),4500))]);
       if(Array.isArray(remote)){
         songs=remote;
         try{await idbSaveSongs();}catch(e){console.warn('Could not update local song cache:',e);}
         try{renderAll();}catch(e){console.warn('Remote render failed safely:',e);}
+      } else if(remote==='__BL_TIMEOUT__'){
+        // If the request completes after the startup limit, still refresh the catalog quietly.
+        remotePromise.then(async late=>{if(Array.isArray(late)){songs=late;try{await idbSaveSongs();}catch(e){}try{renderAll();}catch(e){}}}).catch(()=>{});
       }
     }
   }catch(e){
     // Only use cached songs when the remote request fails; do not erase them on a network error.
     console.warn('Supabase unavailable; retaining local songs as fallback.',e);
   }
-  try{hideInitialLoaderNow();}catch(e){}
+  // Subscribe to Supabase database changes so other visitors see newly uploaded
+  // songs (and edits/deletions) without manually refreshing their page.
+  try{
+    if(window.sb && typeof window.sb.channel==='function' && !window.__blSongsRealtime){
+      window.__blSongsRealtime=window.sb.channel('bl-live-song-catalog')
+        .on('postgres_changes',{event:'*',schema:'public',table:'songs'},async payload=>{
+          try{
+            const row=payload.new||payload.old;
+            if(!row||row.id==null)return;
+            const id=String(row.id);
+            if(payload.eventType==='DELETE'){
+              songs=songs.filter(x=>String(x.id)!==id);
+            }else if(payload.new && payload.new.approved===true){
+              const incoming=(typeof songFromSupabase==='function'?songFromSupabase(payload.new):payload.new);
+              if(!incoming)return;
+              const at=songs.findIndex(x=>String(x.id)===id);
+              if(at>=0)songs[at]=incoming;else songs.unshift(incoming);
+              songs.sort((a,b)=>new Date(b.created_at||b.release_date||b.date||0)-new Date(a.created_at||a.release_date||a.date||0));
+            }else if(payload.new && payload.new.approved!==true){
+              songs=songs.filter(x=>String(x.id)!==id);
+            }
+            try{await idbSaveSongs();}catch(e){}
+            try{renderAll();}catch(e){}
+          }catch(e){console.warn('Live song update failed:',e);}
+        }).subscribe();
+    }
+  }catch(e){console.warn('Supabase live updates unavailable:',e);}
+  // Reveal the complete first view only after initial catalog/render and image readiness.
+  try{await hideInitialLoaderWhenReady();}catch(e){hideInitialLoaderNow();}
 })();;
 </script>
  <script>
