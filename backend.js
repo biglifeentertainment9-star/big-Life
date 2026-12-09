@@ -1,6 +1,6 @@
 // BIG LIFE - Supabase Backend V2 - FIXED PROJECT
 const SUPABASE_URL = "https://eamozrccksfvyngpgee.supabase.co";
-const SUPABASE_KEY = "PASTE-YOUR-FULL-sb_publishable_KEY-HERE-FROM-YOUR-OLD-FILE";
+const SUPABASE_KEY = "sb_publishable_m8qvPQl8twH96bm_njCt-A_wUl1tm4X";
 
 // FIX: Create client ONCE and make it global so index.html can use it
 // Before, index.html was seeing the library (no .storage, no .from)
