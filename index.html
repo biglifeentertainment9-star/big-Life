@@ -627,5 +627,30 @@ document.addEventListener('click', function(e){
   });
 });
 </script>
+ <script>
+// STRONG Genre Filter - re-applies after every render
+let blGenre = 'All';
+const _oldRenderAll2 = renderAll;
+renderAll = function(){
+  _oldRenderAll2();
+  if(blGenre==='All') return;
+  document.querySelectorAll('div').forEach(card=>{
+    let hasPlay = card.querySelector('button');
+    let txt = card.innerText||'';
+    if(hasPlay && txt.includes('plays') && txt.length < 300){
+      card.style.display = txt.toLowerCase().includes(blGenre.toLowerCase()) ? '' : 'none';
+    }
+  });
+};
+document.addEventListener('click', function(e){
+  let btn = e.target.closest('button, div, span, a');
+  if(!btn) return;
+  let txt = btn.innerText?.trim();
+  let genres = ['All','Afrobeat','Amapiano','Gospel','Hip Hop','Dancehall','R&B','Zouk','Pop','Trap'];
+  if(!genres.includes(txt)) return;
+  blGenre = txt;
+  renderAll();
+});
+</script>
 </body>
 </html>
