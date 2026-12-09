@@ -6,8 +6,17 @@ if (window.supabase && window.supabase.createClient) {
   window.supabase = supabaseClient;
   window.sb = supabaseClient;
 }
+
 function songFromSupabase(r) {
   if (!r) return null;
+  var extra = {};
+  try { extra = JSON.parse(r.description || "{}"); } catch(e) { extra = {}; }
+  var audio = r.audio_url || r.audio_path || r.url || "";
+  var cover = r.cover_url || r.cover_path || r.cover || "";
+  // Fix broken logo fallback - use a real placeholder, not logo.png
+  if (!cover || cover.indexOf("logo.png") !== -1) {
+    cover = "https://eamozcrcksfsyvngwgee.supabase.co/storage/v1/object/public/covers/1796809193498-441.jpg";
+  }
   return {
     id: r.id,
     title: r.title || r.name || "",
@@ -15,17 +24,38 @@ function songFromSupabase(r) {
     uploader_name: r.uploader_name || r.artist || "",
     uploader_id: r.uploader_id || "",
     genre: r.genre || "",
-    price: r.price || 0,
-    youtube: r.youtube || "",
-    lyrics: r.lyrics || "",
-    story: r.story || "",
-    release_date: r.release_date || r.created_at || "",
-    audio_url: r.audio_url || r.audio_path || "",
-    cover_url: r.cover_url || r.cover_path || "",
-    approved: r.approved !== false,
+    price: r.price || extra.price || 0,
+    youtube: r.youtube || extra.youtube || "",
+    lyrics: r.lyrics || extra.lyrics || "",
+    story: r.story || extra.bio || "",
+    bio: extra.bio || "",
+    feat: extra.feat || "",
+    producer: extra.producer || "",
+    album: extra.album || "",
+    type: extra.type || "single",
+    // BOTH names so player + upload both work for ALL songs
+    url: audio,
+    audio_url: audio,
+    cover: cover,
+    cover_url: cover,
+    // Approval: only approved songs show on home
+    approved: r.approved === true,
+    status: extra.status || "live",
+    date: extra.date || r.release_date || r.created_at || "",
+    release_date: r.release_date || extra.date || r.created_at || "",
     created_at: r.created_at || "",
     plays: r.plays || 0,
-    downloads: r.downloads || 0
+    downloads: r.downloads || extra.downloads || 0,
+    likes: extra.likes || 0,
+    dislikes: extra.dislikes || 0
   };
 }
 window.songFromSupabase = songFromSupabase;
+
+async function fetchSupabaseSongs() {
+  if (!supabaseClient) return [];
+  var res = await supabaseClient.from("songs").select("*").eq("approved", true).order("created_at", { ascending: false });
+  if (res.error) throw res.error;
+  return (res.data || []).map(songFromSupabase).filter(Boolean);
+}
+window.fetchSupabaseSongs = fetchSupabaseSongs;
