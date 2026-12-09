@@ -590,5 +590,42 @@ playSong = function(i){
   }
 };
 </script>
+ <script>
+// FIX Genre Tabs - actually filter songs
+document.addEventListener('click', function(e){
+  let btn = e.target.closest('button, div, span, a');
+  if(!btn) return;
+  let txt = btn.innerText?.trim();
+  let genres = ['All','Afrobeat','Amapiano','Gospel','Hip Hop','Dancehall','Dance','R&B','Pop','Trap'];
+  if(!genres.includes(txt)) return;
+
+  // highlight selected
+  document.querySelectorAll('button, div, span').forEach(el=>{
+    if(genres.includes(el.innerText?.trim())){
+      el.style.background = ''; el.style.color = '';
+    }
+  });
+  btn.style.background = '#D4AF37'; btn.style.color = '#000';
+
+  // filter cards
+  let cards = document.querySelectorAll('[data-idx], .songCard, .song-card');
+  if(cards.length===0) cards = document.querySelectorAll('div');
+  // use songs list if available
+  if(typeof songs !== 'undefined' && typeof renderAll === 'function'){
+    window.blGenre = txt;
+    let all = songs;
+    if(txt !== 'All'){
+      // temporarily filter by genre and re-render is hard, so hide by card text
+    }
+  }
+  // Simple hide/show by card text
+  document.querySelectorAll('div').forEach(card=>{
+    if(card.querySelector && card.querySelector('img') && card.innerText.includes('plays')){
+      if(txt==='All'){ card.style.display=''; }
+      else { card.style.display = card.innerText.toLowerCase().includes(txt.toLowerCase()) ? '' : 'none'; }
+    }
+  });
+});
+</script>
 </body>
 </html>
