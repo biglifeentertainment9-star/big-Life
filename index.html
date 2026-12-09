@@ -470,7 +470,39 @@ function openFullPlayer(){if(curIdx<0)return;let s=songs[curIdx];el('fpCover').s
 function closeFullPlayer(){el('fullPlayer').classList.remove('show');}
 function syncPlayUI(){try{let a=el('mainAudio');let isPlaying=!a.paused&&!a.ended&&a.src;let playPath='<path d="M8 5v14l11-7z"/>';let pausePath='<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';el('playIcon').innerHTML=isPlaying?pausePath:playPath;el('fpPlayIcon').innerHTML=isPlaying?pausePath:playPath;el('shuffleBtn').classList.toggle('active',shuffle);el('repeatBtn').classList.toggle('active',repeatMode===1);updateLikeBtn();}catch(e){}}
 function togglePlayIdx(i){let a=el('mainAudio');if(curIdx===i&&a.src&&!a.paused){a.pause();syncPlayUI();}else{playSong(i);}}
-function playSong(i){let s=songs[i];if(!s)return;if(isScheduled(s)){toast('Coming Soon on '+s.date);return;}curIdx=i;let a2=el('mainAudio');a2.src=s.url;el('pTitle').innerText=s.title;el('pArtist').innerText=s.artist;el('pCover').src=s.cover;el('miniPlayer').classList.add('show');let p=a2.play();if(p)p.catch(()=>{});syncPlayUI();s.plays++;if(!recent.includes(i))recent.unshift(i);idbSaveSongs();updateLikeBtn();}
+function getSongAudioSource(song){
+  if(!song)return '';
+  let source=song.url||song.audio_url||song.audioUrl||song.file_url||song.fileUrl||song.storage_url||song.storageUrl||song.audio||'';
+  if(typeof source!=='string')return '';
+  source=source.trim();
+  if(!source)return '';
+  // If the database stores a Storage object path rather than a full URL,
+  // turn it into a public URL using the configured Supabase audio bucket.
+  if(!/^https?:\/\//i.test(source)&&!source.startsWith('blob:')&&!source.startsWith('data:')){
+    try{
+      let bucket=song.audio_bucket||song.bucket||'audio';
+      if(window.supabase&&window.supabase.storage&&typeof window.supabase.storage.from==='function'){
+        let publicResult=window.supabase.storage.from(bucket).getPublicUrl(source);
+        if(publicResult&&publicResult.data&&publicResult.data.publicUrl)source=publicResult.data.publicUrl;
+      }
+    }catch(e){console.warn('Could not resolve stored audio path:',e);}
+  }
+  return source;
+}
+function playSong(i){
+  let s=songs[i];if(!s)return;
+  if(isScheduled(s)){toast('Coming Soon on '+s.date);return;}
+  let source=getSongAudioSource(s);
+  if(!source){console.error('Song has no playable audio source:',s);toast('This song has no audio file URL. Please check its Supabase audio_url.');return;}
+  curIdx=i;let a2=el('mainAudio');
+  try{a2.pause();a2.removeAttribute('src');a2.load();}catch(e){}
+  a2.src=source;a2.load();
+  el('pTitle').innerText=s.title||'Untitled Song';el('pArtist').innerText=s.artist||'BIG LIFE';el('pCover').src=s.cover||s.cover_url||'logo.png';el('miniPlayer').classList.add('show');
+  let p;
+  try{p=a2.play();}catch(err){console.error('Audio playback could not start:',err);toast('Playback failed. Check the audio file link or format.');syncPlayUI();return;}
+  if(p&&typeof p.catch==='function')p.catch(err=>{console.error('Audio playback error:',err);syncPlayUI();toast(err&&err.name==='NotAllowedError'?'Tap Play again to allow audio.':'Audio could not play. Check the Supabase audio file URL and storage permissions.');});
+  syncPlayUI();s.plays=(Number(s.plays)||0)+1;if(!recent.includes(i))recent.unshift(i);try{idbSaveSongs();}catch(e){}updateLikeBtn();
+}
 function togglePlayer(){let a=el('mainAudio');if(!a.src)return;if(a.paused){let p=a.play();if(p)p.catch(()=>{});}else{a.pause();}syncPlayUI();}
 function nextSong(){if(!songs.length)return;playSong((curIdx+1)%songs.length);}
 function prevSong(){if(!songs.length)return;playSong((curIdx-1+songs.length)%songs.length);}
@@ -820,6 +852,20 @@ document.addEventListener('click', function(e){
     pendingTitle = row.querySelector('b') ? row.querySelector('b').innerText : '';
     showRemoveModal(pendingTitle);
   });
+})();
+</script>
+<script>
+// Log and display audio loading failures so broken or inaccessible URLs are visible.
+(function(){
+  try{
+    var audioEl=document.getElementById('mainAudio');
+    if(audioEl)audioEl.addEventListener('error',function(){
+      var err=audioEl.error;
+      console.error('BIG LIFE audio failed:',err&&err.code,err&&err.message,audioEl.currentSrc);
+      if(typeof toast==='function')toast('Audio failed to load. Check the song file URL and Supabase Storage permissions.');
+      try{if(typeof syncPlayUI==='function')syncPlayUI();}catch(e){}
+    });
+  }catch(e){}
 })();
 </script>
 </body>
