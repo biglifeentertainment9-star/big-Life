@@ -13,7 +13,6 @@ function songFromSupabase(r) {
   try { extra = JSON.parse(r.description || "{}"); } catch(e) { extra = {}; }
   var audio = r.audio_url || r.audio_path || r.url || "";
   var cover = r.cover_url || r.cover_path || r.cover || "";
-  // Fix broken logo fallback - use a real placeholder, not logo.png
   if (!cover || cover.indexOf("logo.png") !== -1) {
     cover = "https://eamozcrcksfsyvngwgee.supabase.co/storage/v1/object/public/covers/1796809193498-441.jpg";
   }
@@ -33,12 +32,10 @@ function songFromSupabase(r) {
     producer: extra.producer || "",
     album: extra.album || "",
     type: extra.type || "single",
-    // BOTH names so player + upload both work for ALL songs
     url: audio,
     audio_url: audio,
     cover: cover,
     cover_url: cover,
-    // Approval: only approved songs show on home
     approved: r.approved === true,
     status: extra.status || "live",
     date: extra.date || r.release_date || r.created_at || "",
@@ -60,7 +57,6 @@ async function fetchSupabaseSongs() {
 }
 window.fetchSupabaseSongs = fetchSupabaseSongs;
 
-// Save likes / dislikes / plays / downloads to Supabase so everyone sees them
 async function saveSongStats(s){
   if(!supabaseClient || !s || !s.id) return;
   try{
@@ -69,3 +65,43 @@ async function saveSongStats(s){
   }catch(e){ console.log("stats save failed", e); }
 }
 window.saveSongStats = saveSongStats;
+
+// --- AUTO-FIX index.html Like / Dislike / Plays / Downloads ---
+// This runs after index.html loads and replaces the old broken functions
+function blPatchIndex(){
+  if(typeof window.toggleLikeIdx !== "function" || typeof window.songs === "undefined") return false;
+  window.toggleLikeIdx = function(i){
+    var s = window.songs[i]; if(!s) return;
+    if(s.likes==null) s.likes=0; if(s.dislikes==null) s.dislikes=0;
+    if(window.liked.includes(i)){ window.liked = window.liked.filter(function(x){return x!==i}); s.likes=Math.max(0,s.likes-1); }
+    else { window.liked.push(i); s.likes++; if(window.disliked.includes(i)){ window.disliked = window.disliked.filter(function(x){return x!==i}); s.dislikes=Math.max(0,s.dislikes-1); } }
+    if(window.saveMeta) window.saveMeta(); if(window.idbSaveSongs) window.idbSaveSongs();
+    saveSongStats(s); if(window.renderAll) window.renderAll();
+  };
+  window.toggleDislikeIdx = function(i){
+    var s = window.songs[i]; if(!s) return;
+    if(s.likes==null) s.likes=0; if(s.dislikes==null) s.dislikes=0;
+    if(window.disliked.includes(i)){ window.disliked = window.disliked.filter(function(x){return x!==i}); s.dislikes=Math.max(0,s.dislikes-1); }
+    else { window.disliked.push(i); s.dislikes++; if(window.liked.includes(i)){ window.liked = window.liked.filter(function(x){return x!==i}); s.likes=Math.max(0,s.likes-1); } }
+    if(window.saveMeta) window.saveMeta(); if(window.idbSaveSongs) window.idbSaveSongs();
+    saveSongStats(s); if(window.renderAll) window.renderAll();
+  };
+  var oldPlay = window.playSong;
+  window.playSong = function(i){
+    var before = window.songs[i] ? window.songs[i].plays||0 : 0;
+    oldPlay(i);
+    var s = window.songs[i]; if(s && (s.plays||0) > before){ saveSongStats(s); }
+  };
+  var oldDl = window.downloadSong;
+  window.downloadSong = function(i){
+    oldDl(i);
+    var s = window.songs ? window.songs[i] : null; if(s){ if(!s.downloads) s.downloads=0; saveSongStats(s); }
+  };
+  return true;
+}
+var blPatchTries = 0;
+var blPatchTimer = setInterval(function(){
+  blPatchTries++;
+  if(blPatchIndex() || blPatchTries > 50){ clearInterval(blPatchTimer); }
+}, 200);
+window.addEventListener("load", function(){ blPatchIndex(); });
