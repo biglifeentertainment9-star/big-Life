@@ -740,27 +740,46 @@ document.addEventListener('click', function(e){
   }, 1000);
 })();
 </script>
- <script>
-// Make Remove work
-document.addEventListener('click', function(e){
-  if(e.target.tagName !== 'BUTTON') return;
-  if(e.target.innerText.trim() !== 'Remove') return;
-  if(!e.target.closest('#blFreshMonitor')) return;
-  var row = e.target.closest('div');
-  var title = row.querySelector('b') ? row.querySelector('b').innerText : '';
-  if(!confirm('Remove "' + title + '"?')) return;
-  // Remove from songs array in memory
-  if(typeof songs !== 'undefined'){
-    for(var i=0;i<songs.length;i++){
-      if(songs[i].title === title){ songs.splice(i,1); break; }
-    }
+<script>
+// Remove with Big Life styled popup - no browser confirm
+(function(){
+  var pendingRow = null;
+  var pendingTitle = '';
+  function showRemoveModal(title){
+    var old = document.getElementById('blRemoveModal');
+    if(old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'blRemoveModal';
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px;';
+    m.innerHTML = '<div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center;">'
+      + '<div style="width:48px;height:48px;background:#2a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;">🗑</div>'
+      + '<b style="color:#fff;font-size:17px;">Remove Song?</b>'
+      + '<div style="color:#aaa;font-size:13px;margin:8px 0 18px;">Remove "' + title + '" from Big Life? This cannot be undone.</div>'
+      + '<div style="display:flex;gap:10px;"><button id="blCancelRemove" style="flex:1;background:#2a2a2a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;">Cancel</button>'
+      + '<button id="blConfirmRemove" style="flex:1;background:#D4AF37;color:#000;border:none;padding:12px;border-radius:10px;font-weight:700;">Remove</button></div></div>';
+    document.body.appendChild(m);
+    document.getElementById('blCancelRemove').onclick = function(){ m.remove(); pendingRow=null; };
+    m.onclick = function(e){ if(e.target===m){ m.remove(); pendingRow=null; } };
+    document.getElementById('blConfirmRemove').onclick = function(){
+      m.remove();
+      if(typeof songs !== 'undefined'){
+        for(var i=0;i<songs.length;i++){ if(songs[i].title===pendingTitle){ songs.splice(i,1); break; } }
+      }
+      var removed = JSON.parse(localStorage.getItem('blRemovedSongs') || '[]');
+      if(removed.indexOf(pendingTitle)===-1) removed.push(pendingTitle);
+      localStorage.setItem('blRemovedSongs', JSON.stringify(removed));
+      if(pendingRow) pendingRow.remove();
+      pendingRow=null;
+    };
   }
-  // Remember removed so it stays removed
-  var removed = JSON.parse(localStorage.getItem('blRemovedSongs') || '[]');
-  if(removed.indexOf(title) === -1) removed.push(title);
-  localStorage.setItem('blRemovedSongs', JSON.stringify(removed));
-  // Remove the row from screen
-  row.remove();
-  alert('Removed: ' + title);
-});
- </script>
+  document.addEventListener('click', function(e){
+    if(e.target.tagName!=='BUTTON') return;
+    if(e.target.innerText.trim()!=='Remove') return;
+    if(!e.target.closest('#blFreshMonitor')) return;
+    var row = e.target.closest('div');
+    pendingRow = row;
+    pendingTitle = row.querySelector('b') ? row.querySelector('b').innerText : '';
+    showRemoveModal(pendingTitle);
+  });
+})();
+</script>
