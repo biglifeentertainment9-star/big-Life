@@ -592,18 +592,30 @@ async function hideInitialLoaderWhenReady(){
   hideInitialLoaderNow();
 }
 (async()=>{
-  // Always show the app with whatever local data is available, then sync remotely in background.
-  try{let cached=await Promise.race([idbLoadSongs(),new Promise(resolve=>setTimeout(()=>resolve(null),700))]);if(cached&&cached.length){songs=cached;}}catch(e){}
+  // Show cached songs quickly, but treat a successful Supabase fetch as the shared source of truth.
+  try{
+    let cached=await Promise.race([idbLoadSongs(),new Promise(resolve=>setTimeout(()=>resolve(null),700))]);
+    if(Array.isArray(cached)&&cached.length){songs=cached;}
+  }catch(e){console.warn('Local song cache unavailable:',e);}
   try{renderAll();}catch(e){console.warn('Local render failed safely:',e);}
   try{initSW();}catch(e){}
-  // Hide loader on schedule; backend/network can never hold startup open.
+  // The independent loader watchdog hides the loader; never block page startup on the network.
   setTimeout(hideInitialLoaderNow,2500);
   try{
     if(typeof fetchSupabaseSongs==='function'){
-      let remote=await Promise.race([fetchSupabaseSongs(),new Promise(resolve=>setTimeout(()=>resolve(null),1800))]);
-      if(remote&&remote.length){songs=remote;try{await idbSaveSongs();}catch(e){}try{renderAll();}catch(e){}}
+      // Do not race/cancel this request at 1.8s: slower phones must still receive the shared catalog.
+      // An empty successful response is authoritative too, so stale cached songs are cleared.
+      let remote=await fetchSupabaseSongs();
+      if(Array.isArray(remote)){
+        songs=remote;
+        try{await idbSaveSongs();}catch(e){console.warn('Could not update local song cache:',e);}
+        try{renderAll();}catch(e){console.warn('Remote render failed safely:',e);}
+      }
     }
-  }catch(e){console.warn('Supabase unavailable; app continues with local songs.',e);}
+  }catch(e){
+    // Only use cached songs when the remote request fails; do not erase them on a network error.
+    console.warn('Supabase unavailable; retaining local songs as fallback.',e);
+  }
   try{hideInitialLoaderNow();}catch(e){}
 })();;
 </script>
