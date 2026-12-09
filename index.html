@@ -830,5 +830,39 @@ setInterval(()=>{
   document.body.appendChild(b);
 }, 1000);
 </script>
+ <script>
+// CLEAN Monitor - no emojis, good position
+setInterval(()=>{
+  // 1. Move fixed button - below header, not covering Lock
+  let b = document.getElementById('blMonitorFixed');
+  if(b){
+    b.innerText='Monitor';
+    b.style.top='auto'; b.style.bottom='95px'; b.style.right='15px';
+    b.style.padding='12px 18px'; b.style.fontSize='14px';
+  }
+  // 2. Remove duplicate Monitor tab overlapping Reports
+  let dup = document.getElementById('blAdminMonitorTab');
+  if(dup) dup.remove();
+  let dup2 = document.getElementById('blAdminMonitorTab2');
+  if(dup2) dup2.remove();
+
+  // 3. Clean emojis inside Monitor panel
+  let panel = document.getElementById('blMonitorPanel');
+  if(panel){
+    panel.querySelectorAll('button').forEach(btn=>{
+      if(btn.innerText.includes('Songs')) btn.innerText='Songs';
+      if(btn.innerText.includes('Users')) btn.innerText='Users';
+      if(btn.innerText.includes('Reports')) btn.innerText='Reports';
+      if(btn.innerText.includes('Monitor') && btn.id!=='blMonitorFixed') btn.innerText='Monitor';
+    });
+    let title = panel.querySelector('h2');
+    if(title && title.innerText.includes('Admin Monitor')) title.innerText='Admin Monitor';
+    let search = document.getElementById('blMonitorSearch');
+    if(search) search.placeholder='Search songs, users, reports...';
+    let closeBtn = panel.querySelector('button');
+    // keep Close button clean
+  }
+}, 1000);
+</script>
 </body>
 </html>
