@@ -554,5 +554,25 @@ playSong = function(i){
   let s = songs[i]; if(s && (s.plays||0) > before){ blSave(s); }
 };
  </script>
+ <script>
+// FIX Comments - save to Supabase
+async function blLoadComments(songId){
+  if(!window.sb || !songId) return;
+  let {data} = await window.sb.from("comments").select("*").eq("song_id", songId).order("created_at", {ascending:true});
+  if(data) comments[curIdx] = data.map(c=>({name:c.name, text:c.text}));
+  renderComments();
+}
+const _oldAddCmt = addComment;
+addComment = async function(){
+  let txt = document.getElementById('cmtInput')?.value?.trim();
+  if(!txt) return _oldAddCmt();
+  let s = songs[curIdx]; if(!s || !s.id){ _oldAddCmt(); return; }
+  if(window.sb){
+    await window.sb.from("comments").insert({song_id:s.id, name: currentUser?currentUser.name:'Guest', text:txt});
+    document.getElementById('cmtInput').value='';
+    blLoadComments(s.id); toast('Comment posted');
+  } else _oldAddCmt();
+};
+</script>
 </body>
 </html>
