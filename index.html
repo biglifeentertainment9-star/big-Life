@@ -778,5 +778,24 @@ document.addEventListener('click', function(e){
   });
 })();
  </script>
+ <script>
+// FORCE Monitor button in Admin Panel header
+setInterval(()=>{
+  if(document.getElementById('blAdminMonitorTab')) return;
+  // find any element with text "Reports"
+  let all = document.querySelectorAll('*');
+  for(let el of all){
+    if(el.innerText?.trim()==='Reports' && el.children.length===0){
+      let b = document.createElement('button');
+      b.id='blAdminMonitorTab';
+      b.innerText='🛡️ Monitor';
+      b.style.cssText='background:#D4AF37;color:#000;border:none;padding:10px 14px;border-radius:8px;font-weight:800;margin-left:8px;cursor:pointer;';
+      b.onclick=()=>{ let p=document.getElementById('blMonitorPanel'); if(p) p.style.display='block'; };
+      el.parentNode.appendChild(b);
+      break;
+    }
+  }
+}, 1000);
+ </script>
 </body>
 </html>
