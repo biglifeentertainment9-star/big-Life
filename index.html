@@ -574,5 +574,21 @@ addComment = async function(){
   } else _oldAddCmt();
 };
 </script>
+ <script>
+// LOAD comments when song is opened - so other phones can see them
+const _oldPlay3 = playSong;
+playSong = function(i){
+  _oldPlay3(i);
+  let s = songs[i];
+  if(s?.id && window.sb){
+    window.sb.from("comments").select("*").eq("song_id", s.id).order("created_at", {ascending:true}).then(({data})=>{
+      if(data){
+        comments[i] = data.map(c=>({name:c.name, text:c.text}));
+        if(curIdx===i) renderComments();
+      }
+    });
+  }
+};
+</script>
 </body>
 </html>
