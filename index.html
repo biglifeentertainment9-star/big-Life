@@ -385,10 +385,27 @@ loadMeta();
 let moods=[{name:'Late Night',color:'#1a1a3a',desc:'Slow, soulful, for late nights'},{name:'Gym',color:'#3a1a1a',desc:'High energy, workout'},{name:'Sunday Vibes',color:'#1a3a2a',desc:'Gospel, chill, family'},{name:'Party',color:'#3a2a1a',desc:'Dancehall, Amapiano, party'}];
 function toast(m){let t=document.getElementById('toast');if(!t)return;t.innerText=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3000);}
 function el(id){return document.getElementById(id);}
-function navTo(id,btn){try{document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');}catch(e){}showPage(id);}
+function setBottomNavActive(page){
+  try{
+    const nav=document.querySelector('.bottomNav');
+    if(!nav)return;
+    nav.querySelectorAll('button').forEach(b=>b.classList.remove('active','on','yellow'));
+    const map={home:'home',discover:'discover',chart:'chart',beats:'beats',playlists:'playlists',library:'playlists',upload:'upload',account:'account'};
+    const target=map[String(page||'').toLowerCase()];
+    if(!target)return;
+    const btn=Array.from(nav.querySelectorAll('button')).find(b=>{
+      const code=b.getAttribute('onclick')||'';
+      return code.includes("navTo('"+target+"'") || code.includes('navTo("'+target+'"');
+    });
+    if(btn)btn.classList.add('on');
+  }catch(e){console.warn('Bottom navigation active-state update failed',e);}
+}
+function navTo(id,btn){try{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('on'));}catch(e){}showPage(id);}
 let currentPage='home';
-function showPage(id,fromHistory){try{if(id==='admin'||id==='notifs'){if(!adminUnlocked){openNotifsLocked();return;}}if(id==='notifs'){openNotifsLocked();return;}if(!fromHistory){try{history.pushState({page:id},'', '#'+id);}catch(e){}}currentPage=id;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let target=el(id);if(!target){toast('Page not found');return;}target.classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home')renderAll();if(id==='playlists')renderPlaylists();if(id==='dashboard')renderDashboard();if(id==='beats')renderBeats();if(id==='albums')renderAlbums();if(id==='moods')renderMoods();if(id==='admin')updateNotifStatus();}catch(e){console.log(e);}}
-function showPageDirect(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let t=el(id);if(t)t.classList.add('active');window.scrollTo(0,0);if(id==='notifs')renderNotifs();if(id==='admin'){updateNotifStatus();renderAdmin();}}
+function showPage(id,fromHistory){try{if(id==='admin'||id==='notifs'){if(!adminUnlocked){openNotifsLocked();return;}}if(id==='notifs'){openNotifsLocked();return;}if(!fromHistory){try{history.pushState({page:id},'', '#'+id);}catch(e){}}currentPage=id;setBottomNavActive(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let target=el(id);if(!target){toast('Page not found');return;}target.classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home')renderAll();if(id==='playlists')renderPlaylists();if(id==='dashboard')renderDashboard();if(id==='beats')renderBeats();if(id==='albums')renderAlbums();if(id==='moods')renderMoods();if(id==='admin')updateNotifStatus();}catch(e){console.log(e);}}
+function showPageDirect(id){try{currentPage=id;setBottomNavActive(id);}catch(e){}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let t=el(id);if(t)t.classList.add('active');window.scrollTo(0,0);if(id==='notifs')renderNotifs();if(id==='admin'){updateNotifStatus();renderAdmin();}}
+
+try{document.addEventListener('DOMContentLoaded',function(){setBottomNavActive(typeof currentPage!=='undefined'?currentPage:'home');});}catch(e){}
 window.addEventListener('popstate',function(e){
   let fp=el('fullPlayer');
   if(fp && fp.classList.contains('show')){closeFullPlayer();history.pushState({page:currentPage},'','#'+currentPage);return;}
