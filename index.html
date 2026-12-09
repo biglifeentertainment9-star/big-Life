@@ -815,5 +815,20 @@ setInterval(()=>{
   }
 }, 1000);
  </script>
+ <script>
+// Monitor - FIXED button, always shows, can't be wiped
+setInterval(()=>{
+  if(document.getElementById('blMonitorFixed')) return;
+  // only show when we are on Admin page - check if BIG LIFE ADMIN text exists
+  let isAdmin = document.body.innerText.includes('BIG LIFE ADMIN');
+  if(!isAdmin) return;
+  let b = document.createElement('button');
+  b.id='blMonitorFixed';
+  b.innerText='🛡️ Monitor';
+  b.style.cssText='position:fixed;top:85px;right:12px;z-index:99999;background:#D4AF37;color:#000;border:none;padding:10px 14px;border-radius:20px;font-weight:800;box-shadow:0 4px 15px rgba(0,0,0,0.5);cursor:pointer;';
+  b.onclick=()=>{ let p=document.getElementById('blMonitorPanel'); if(p) p.style.display='block'; else alert('Monitor panel not found - 1st code missing'); };
+  document.body.appendChild(b);
+}, 1000);
+</script>
 </body>
 </html>
