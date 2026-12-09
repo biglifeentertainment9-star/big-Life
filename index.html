@@ -168,6 +168,16 @@ img{height:auto}
   <img src="logo.png" alt="BIG LIFE logo" width="92" height="92" fetchpriority="high">
   <div class="loaderText">BIG LIFE - Loading your stage...</div>
 </div>
+<script>
+/* Independent loader watchdog: runs before app/backend startup and always releases the screen. */
+(function(){
+  function releaseBigLifeLoader(){try{var l=document.getElementById('blInitialLoader');if(l){l.classList.add('is-hidden');l.style.opacity='0';l.style.visibility='hidden';l.style.pointerEvents='none';setTimeout(function(){try{if(l&&l.parentNode)l.parentNode.removeChild(l);}catch(_e){}},650);}}catch(_e){}}
+  window.__blReleaseLoader=releaseBigLifeLoader;
+  setTimeout(releaseBigLifeLoader,3000);
+  window.addEventListener('error',function(){releaseBigLifeLoader();});
+  window.addEventListener('unhandledrejection',function(){releaseBigLifeLoader();});
+})();
+</script>
 
 <div class="topbar">
 <div class="logo-wrap"><img src="logo.png"><b>BIG LIFE <span>ENTERTAINMENT</span></b></div>
@@ -377,13 +387,7 @@ function toast(m){let t=document.getElementById('toast');if(!t)return;t.innerTex
 function el(id){return document.getElementById(id);}
 function navTo(id,btn){try{document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');}catch(e){}showPage(id);}
 let currentPage='home';
-function updateBottomNav(page){
- const map={home:'home',discover:'discover',chart:'chart',beats:'beats',playlists:'playlists',upload:'upload',account:'account'};
- document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));
- const target=map[page]||null;
- if(target){const btn=[...document.querySelectorAll('.bottomNav button')].find(b=>b.getAttribute('onclick')&&b.getAttribute('onclick').includes("navTo('"+target+"'"));if(btn)btn.classList.add('on');}
-}
-function showPage(id,fromHistory){try{if(id==='admin'||id==='notifs'){if(!adminUnlocked){openNotifsLocked();return;}}if(id==='notifs'){openNotifsLocked();return;}if(!fromHistory){try{history.pushState({page:id},'', '#'+id);}catch(e){}}currentPage=id;updateBottomNav(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let target=el(id);if(!target){toast('Page not found');return;}target.classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home')renderAll();if(id==='playlists')renderPlaylists();if(id==='dashboard')renderDashboard();if(id==='beats')renderBeats();if(id==='albums')renderAlbums();if(id==='moods')renderMoods();if(id==='admin')updateNotifStatus();}catch(e){console.log(e);}}
+function showPage(id,fromHistory){try{if(id==='admin'||id==='notifs'){if(!adminUnlocked){openNotifsLocked();return;}}if(id==='notifs'){openNotifsLocked();return;}if(!fromHistory){try{history.pushState({page:id},'', '#'+id);}catch(e){}}currentPage=id;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let target=el(id);if(!target){toast('Page not found');return;}target.classList.add('active');window.scrollTo(0,0);if(id==='account')renderAccount();if(id==='upload')renderUpload();if(id==='artists')renderArtists();if(id==='chart')renderChart();if(id==='home')renderAll();if(id==='playlists')renderPlaylists();if(id==='dashboard')renderDashboard();if(id==='beats')renderBeats();if(id==='albums')renderAlbums();if(id==='moods')renderMoods();if(id==='admin')updateNotifStatus();}catch(e){console.log(e);}}
 function showPageDirect(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let t=el(id);if(t)t.classList.add('active');window.scrollTo(0,0);if(id==='notifs')renderNotifs();if(id==='admin'){updateNotifStatus();renderAdmin();}}
 window.addEventListener('popstate',function(e){
   let fp=el('fullPlayer');
@@ -468,30 +472,24 @@ function renderAccount(){let box=el('accountBox');let act=el('accountActions');i
 async function saveProfile(){if(!currentUser)return;currentUser.bio=v('editBio');currentUser.social=v('editSocial');let f=el('editAvatar');if(f&&f.files[0]){currentUser.avatar=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f.files[0]);});}saveMeta();updateProfileIcon();toast('Profile Saved');renderAll();}
 function renderNotifs(){setHTML('notifList',notifs.map(n=>`<div class="card"><b>${n.from}</b><p>${n.text}</p><span style="color:#888;font-size:12px">${n.time||''}</span></div>`).join('')||'<div class="emptyBox">No notifications yet.</div>');}
 function clearAdminNotifs(){notifs=[];adminInbox=[];let d=el('bellDot');if(d){d.innerText='0';d.style.display='none';}saveMeta();renderNotifs();renderAdmin();toast('Cleared');}
-function adminSongRow(s,idx,allowRemove=false){let playing=isPlayingIdx(idx);let icon=playing?'<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';return `<div class="adminSongRow"><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${s.likes||0} likes ${s.price>0?'• UGX '+s.price:''}</span></div><button class="adminPlay" onclick="togglePlayIdx(${idx})">${icon}</button>${allowRemove?`<button class="smallBtn red" onclick="delSong(${idx})">Remove</button>`:''}</div>`;}
+function adminSongRow(s,idx){let playing=isPlayingIdx(idx);let icon=playing?'<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';return `<div class="adminSongRow"><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.genre} • ${s.plays} plays • ${s.likes||0} likes ${s.price>0?'• UGX '+s.price:''}</span></div><button class="adminPlay" onclick="togglePlayIdx(${idx})">${icon}</button><button class="smallBtn red" onclick="delSong(${idx})">Remove</button></div>`;}
 function renderAdmin(){try{let a=el('stUsers');if(a)a.innerText=users.length;let b=el('stSongs');if(b)b.innerText=songs.length;let c=el('stArtists');if(c)c.innerText=new Set(songs.map(s=>s.artist)).size;let d=el('stPlays');if(d)d.innerText=songs.reduce((a,s)=>a+s.plays,0);let w=el('adminWelcome');if(w)w.innerText='Welcome back • '+new Date().toLocaleDateString();setHTML('adminInbox',adminInbox.map(n=>`<div class="adminSongRow"><div class="m"><b>${n.title}</b><span>${n.body}</span><br><span style="font-size:11px">${n.time}</span></div></div>`).join('')||'<div class="emptyBox">No new activity yet.</div>');let uq=(el('adminUserSearch')?el('adminUserSearch').value.toLowerCase():'');let sq=(el('adminSongSearch')?el('adminSongSearch').value.toLowerCase():'');let fu=users.filter(u=>(u.name||'').toLowerCase().includes(uq)||(u.email||'').toLowerCase().includes(uq));setHTML('adminUsers',fu.map(u=>{let idx=users.indexOf(u);let count=songs.filter(s=>s.artist===u.name).length;let av=u.avatar?'<img src="'+u.avatar+'">':'<div style="width:44px;height:44px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-weight:900;color:#FFD700">'+(u.name||'?').charAt(0)+'</div>';return `<div class="adminUserRow">${av}<div class="m" style="flex:1"><b>${u.name}</b><br><span style="color:#888;font-size:12px">${u.email} • ${u.whats||''} • ${u.loc||''} • ${count} songs</span><br>${u.status==='blocked'?'<span class="badge red">RESTRICTED</span>':'<span class="badge">ACTIVE</span>'}</div><button class="smallBtn" onclick="toggleBlock(${idx})">${u.status==='blocked'?'Unrestrict':'Restrict'}</button> <button class="smallBtn red" onclick="deleteUser(${idx})">Delete</button></div>`}).join('')||'<div class="emptyBox">No users</div>');let fs=songs.filter(s=>s.title.toLowerCase().includes(sq)||s.artist.toLowerCase().includes(sq));setHTML('adminSongs',fs.slice(0,10).map(s=>adminSongRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs</div>');setHTML('adminAllSongs',songs.map(s=>adminSongRow(s,songs.indexOf(s))).join('')||'<div class="emptyBox">No songs</div>');let top=[...songs].sort((x,y)=>y.plays-x.plays).slice(0,5);setHTML('adminTopSongs',top.map((s,i)=>`<div class="adminSongRow"><b style="color:#FFD700">#${i+1}</b><img src="${s.cover}"><div class="m"><b>${s.title}</b><span>${s.artist} • ${s.plays} plays</span></div><button class="adminPlay" onclick="togglePlayIdx(${songs.indexOf(s)})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')||'<div class="emptyBox">No top songs yet</div>');}catch(e){console.log(e);}}
 function toggleBlock(i){users[i].status=users[i].status==='blocked'?'active':'blocked';saveMeta();renderAdmin();toast(users[i].status==='blocked'?'Account Restricted':'Account Unrestricted');}
 function deleteUser(i){users.splice(i,1);saveMeta();renderAdmin();toast('Account deleted');}
 async function delSong(i){
-  const song=songs[i]; if(!song)return;
   try{
-    const key=typeof SUPABASE_ANON_KEY!=='undefined'?SUPABASE_ANON_KEY:(typeof SUPABASE_KEY!=='undefined'?SUPABASE_KEY:'');
-    if(typeof SUPABASE_URL==='undefined'||!SUPABASE_URL||!key) throw new Error('Supabase URL/key not configured');
-    let endpoint=SUPABASE_URL.replace(/\\/$/,'')+'/rest/v1/songs?';
-    if(song.id!==undefined&&song.id!==null&&song.id!=='') endpoint+='id=eq.'+encodeURIComponent(song.id);
-    else endpoint+='title=eq.'+encodeURIComponent(song.title)+'&artist=eq.'+encodeURIComponent(song.artist);
-    const response=await fetch(endpoint,{method:'DELETE',headers:{apikey:key,Authorization:'Bearer '+key}});
-    if(!response.ok) throw new Error(await response.text()||'Supabase delete failed');
-  }catch(err){console.error('Global song delete failed:',err);toast('Delete failed on Supabase. Song kept locally.');return;}
-  songs.splice(i,1);
-  const cleanIndexes=arr=>Array.isArray(arr)?arr.filter(x=>x!==i).map(x=>typeof x==='number'&&x>i?x-1:x):arr;
-  liked=cleanIndexes(liked); disliked=cleanIndexes(disliked); recent=cleanIndexes(recent); queue=cleanIndexes(queue);
-  playlists=playlists.map(p=>({...p,songs:cleanIndexes(p.songs||[])}));
-  if(curIdx===i){curIdx=-1;const audio=el('mainAudio');if(audio){audio.pause();audio.removeAttribute('src');audio.load();}el('miniPlayer')?.classList.remove('show');}
-  else if(curIdx>i)curIdx--;
-  comments={}; saveMeta(); await idbSaveSongs(); renderAll();
-  if(window.blRenderFreshMonitor)window.blRenderFreshMonitor();
-  toast('Song deleted everywhere');
+    let s=songs[i];if(!s)return;
+    let url=(typeof SUPABASE_URL!=='undefined'&&SUPABASE_URL)||(window.SUPABASE_URL||'');
+    let key=(typeof SUPABASE_ANON_KEY!=='undefined'&&SUPABASE_ANON_KEY)||(window.SUPABASE_ANON_KEY||window.SUPABASE_KEY||'');
+    if(url&&key&&s.id!=null){let r=await fetch(url+'/rest/v1/songs?id=eq.'+encodeURIComponent(s.id),{method:'DELETE',headers:{apikey:key,Authorization:'Bearer '+key,Prefer:'return=minimal'}});if(!r.ok)throw new Error('Supabase delete failed ('+r.status+')');}
+    songs.splice(i,1);
+    const clean=arr=>Array.isArray(arr)?arr.filter(x=>x!==i).map(x=>typeof x==='number'&&x>i?x-1:x):arr;
+    liked=clean(liked);disliked=clean(disliked);recent=clean(recent);queue=clean(queue);
+    if(Array.isArray(playlists))playlists.forEach(p=>{if(p&&Array.isArray(p.songs))p.songs=clean(p.songs);});
+    if(curIdx===i){try{audio.pause();}catch(e){}curIdx=-1;}else if(curIdx>i)curIdx--;
+    try{saveMeta();}catch(e){}try{await idbSaveSongs();}catch(e){}try{renderAll();}catch(e){}try{if(window.blRenderFreshMonitor)window.blRenderFreshMonitor();}catch(e){}
+    toast('Removed');
+  }catch(e){console.error('Song delete failed:',e);toast('Could not delete song from database');}
 }
 let taps=0,lastTap=0;let footerEl=el('footer');if(footerEl){footerEl.addEventListener('click',function(e){e.preventDefault();let now=Date.now();if(now-lastTap>900){taps=0;}taps++;lastTap=now;if(taps>=3){taps=0;pendingNotifTarget='admin';let p=el('adminPass');if(p)p.value='';el('adminModal').style.display='flex';}});footerEl.addEventListener('touchstart',function(){}, {passive:true});}
 function checkAdmin(){if(el('adminPass').value==='kei4'){adminUnlocked=true;isAdmin=true;el('adminModal').style.display='none';el('adminPass').value='';updateNotifStatus();renderAdmin();if(pendingNotifTarget==='notifs'){showPageDirect('notifs');}else{showPageDirect('admin');}pendingNotifTarget=null;toast('Welcome Admin');}else{toast('Wrong Password! Access Denied');}}
@@ -513,12 +511,7 @@ async function waitForInitialImages(){
   }));
 }
 function hideInitialLoaderNow(){
-  const loader=el('blInitialLoader');
-  if(loader){
-    loader.classList.add('is-hidden');
-    loader.addEventListener('transitionend',()=>loader.remove(),{once:true});
-    setTimeout(()=>{if(loader.isConnected)loader.remove();},600);
-  }
+  try{if(window.__blReleaseLoader)window.__blReleaseLoader();else{var loader=document.getElementById('blInitialLoader');if(loader){loader.classList.add('is-hidden');loader.style.opacity='0';loader.style.visibility='hidden';loader.style.pointerEvents='none';setTimeout(function(){try{loader.remove();}catch(e){}},650);}}}catch(e){try{var l=document.getElementById('blInitialLoader');if(l)l.style.display='none';}catch(_e){}}
 }
 
 // Safety fallback: the app must become visible even if assets or network requests stall.
@@ -543,20 +536,20 @@ async function hideInitialLoaderWhenReady(){
   hideInitialLoaderNow();
 }
 (async()=>{
-  try{let cached=await idbLoadSongs();if(cached&&cached.length){songs=cached;}}catch(e){}
-  // Render the original/local songs first. Backend sync is optional.
-  renderAll();
-  initSW();
+  // Always show the app with whatever local data is available, then sync remotely in background.
+  try{let cached=await Promise.race([idbLoadSongs(),new Promise(resolve=>setTimeout(()=>resolve(null),700))]);if(cached&&cached.length){songs=cached;}}catch(e){}
+  try{renderAll();}catch(e){console.warn('Local render failed safely:',e);}
+  try{initSW();}catch(e){}
+  // Hide loader on schedule; backend/network can never hold startup open.
+  setTimeout(hideInitialLoaderNow,2500);
   try{
-    const remote=await fetchSupabaseSongs();
-    if(remote && remote.length>0){
-      songs=remote;
-      try{await idbSaveSongs();}catch(e){}
-      renderAll();
+    if(typeof fetchSupabaseSongs==='function'){
+      let remote=await Promise.race([fetchSupabaseSongs(),new Promise(resolve=>setTimeout(()=>resolve(null),1800))]);
+      if(remote&&remote.length){songs=remote;try{await idbSaveSongs();}catch(e){}try{renderAll();}catch(e){}}
     }
-  }catch(e){console.warn('Supabase unavailable; keeping original songs',e);}
-  await hideInitialLoaderWhenReady();
-})();
+  }catch(e){console.warn('Supabase unavailable; app continues with local songs.',e);}
+  try{hideInitialLoaderNow();}catch(e){}
+})();;
 </script>
  <script>
 async function blSave(s){
@@ -699,8 +692,8 @@ document.addEventListener('click', function(e){
 <script>
 // FRESH Admin Monitor - Simple
 (function(){
-  setInterval(function(){
-    if(document.getElementById('blFreshMonitor')) return;
+  setTimeout(function(){
+    try{if(document.getElementById('blFreshMonitor')) return;
     if(document.body.innerText.indexOf('BIG LIFE ADMIN') === -1) return;
     var sec = document.createElement('div');
     sec.id = 'blFreshMonitor';
@@ -763,7 +756,9 @@ document.addEventListener('click', function(e){
       }
     }
     renderM();
-  }, 1000);
+    window.blRenderFreshMonitor=renderM;
+    }catch(e){console.warn('Admin monitor init failed safely:',e);}
+  }, 900);
 })();
 </script>
 <script>
@@ -788,10 +783,8 @@ document.addEventListener('click', function(e){
     m.onclick = function(e){ if(e.target===m){ m.remove(); pendingRow=null; } };
     document.getElementById('blConfirmRemove').onclick = function(){
       m.remove();
-      var idx=-1;
-      if(typeof songs!=='undefined') idx=songs.findIndex(function(x){return x.title===pendingTitle;});
+      try{if(typeof songs!=='undefined'){var idx=-1;for(var i=0;i<songs.length;i++){if(songs[i].title===pendingTitle){idx=i;break;}}if(idx>=0&&typeof delSong==='function'){delSong(idx);}else if(pendingRow){pendingRow.remove();}}}catch(err){console.warn('Monitor remove action failed:',err);}
       pendingRow=null;
-      if(idx>=0) delSong(idx);
     };
   }
   document.addEventListener('click', function(e){
@@ -805,3 +798,5 @@ document.addEventListener('click', function(e){
   });
 })();
 </script>
+</body>
+</html>
