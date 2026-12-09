@@ -59,3 +59,13 @@ async function fetchSupabaseSongs() {
   return (res.data || []).map(songFromSupabase).filter(Boolean);
 }
 window.fetchSupabaseSongs = fetchSupabaseSongs;
+
+// Save likes / dislikes / plays / downloads to Supabase so everyone sees them
+async function saveSongStats(s){
+  if(!supabaseClient || !s || !s.id) return;
+  try{
+    var extra = {feat:s.feat||"", producer:s.producer||"", type:s.type||"single", album:s.album||"", price:s.price||0, youtube:s.youtube||"", lyrics:s.lyrics||"", bio:s.bio||"", date:s.date||"", status:s.status||"live", downloads:s.downloads||0, likes:s.likes||0, dislikes:s.dislikes||0};
+    await supabaseClient.from("songs").update({plays:s.plays||0, description:JSON.stringify(extra)}).eq("id", s.id);
+  }catch(e){ console.log("stats save failed", e); }
+}
+window.saveSongStats = saveSongStats;
