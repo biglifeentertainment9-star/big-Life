@@ -71,8 +71,8 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#1c1c1c;bo
 .badge{background:#D4AF37;color:#000;font-size:10px;padding:3px 7px;border-radius:10px;font-weight:900}
 .badge.blue{background:#2f81f7;color:#fff}.badge.red{background:#ff4444;color:#fff}.badge.green{background:#22c55e;color:#000}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #222;display:flex;justify-content:space-around;padding:9px 0 13px;z-index:100}
-.bottomNav button{background:none;border:none;color:#888;font-size:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.bottomNav button.on{color:#FFD700}.bottomNav svg{width:22px;height:22px;fill:currentColor}
+.bottomNav button{background:transparent!important;border:none;color:#888!important;font-size:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.bottomNav button.on{color:#FFD700!important;background:transparent!important}.bottomNav button:focus,.bottomNav button:active{background:transparent!important;outline:none!important}.bottomNav svg{width:22px;height:22px;fill:currentColor}
 .sidebar{display:none}
 .miniPlayer{display:none;position:fixed;left:0;right:0;bottom:52px;background:#181818;border-top:1px solid #333;padding:8px 10px;z-index:101}
 .miniPlayer.show{display:block}
@@ -387,17 +387,24 @@ function toast(m){let t=document.getElementById('toast');if(!t)return;t.innerTex
 function el(id){return document.getElementById(id);}
 function setBottomNavActive(page){
   try{
-    const nav=document.querySelector('.bottomNav');
-    if(!nav)return;
-    nav.querySelectorAll('button').forEach(b=>b.classList.remove('active','on','yellow'));
+    const navs=document.querySelectorAll('.bottomNav');
     const map={home:'home',discover:'discover',chart:'chart',beats:'beats',playlists:'playlists',library:'playlists',upload:'upload',account:'account'};
     const target=map[String(page||'').toLowerCase()];
-    if(!target)return;
-    const btn=Array.from(nav.querySelectorAll('button')).find(b=>{
-      const code=b.getAttribute('onclick')||'';
-      return code.includes("navTo('"+target+"'") || code.includes('navTo("'+target+'"');
+    navs.forEach(nav=>{
+      const buttons=Array.from(nav.querySelectorAll('button'));
+      buttons.forEach(b=>{
+        b.classList.remove('active','on','yellow');
+        b.style.background='transparent';
+        b.style.color='#888';
+        b.style.outline='none';
+      });
+      if(!target)return;
+      const btn=buttons.find(b=>{
+        const code=b.getAttribute('onclick')||'';
+        return code.includes("navTo('"+target+"'") || code.includes('navTo("'+target+'"');
+      });
+      if(btn){btn.classList.add('on');btn.style.background='transparent';btn.style.color='#FFD700';}
     });
-    if(btn)btn.classList.add('on');
   }catch(e){console.warn('Bottom navigation active-state update failed',e);}
 }
 function navTo(id,btn){try{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('on'));}catch(e){}showPage(id);}
