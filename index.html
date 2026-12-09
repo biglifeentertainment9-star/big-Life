@@ -797,5 +797,23 @@ setInterval(()=>{
   }
 }, 1000);
  </script>
+ <script>
+// Monitor button next to Lock - always visible in Admin
+setInterval(()=>{
+  if(document.getElementById('blAdminMonitorTab2')) return;
+  let all = document.querySelectorAll('button, div, span');
+  for(let el of all){
+    if(el.innerText?.trim()==='Lock' && el.children.length===0){
+      let b = document.createElement('button');
+      b.id='blAdminMonitorTab2';
+      b.innerText='🛡️ Monitor';
+      b.style.cssText='background:#D4AF37;color:#000;border:none;padding:10px 14px;border-radius:20px;font-weight:800;margin-left:8px;cursor:pointer;';
+      b.onclick=()=>{ let p=document.getElementById('blMonitorPanel'); if(p) p.style.display='block'; else alert('Monitor panel not found - check 1st code pasted'); };
+      el.parentNode.appendChild(b);
+      break;
+    }
+  }
+}, 1000);
+ </script>
 </body>
 </html>
