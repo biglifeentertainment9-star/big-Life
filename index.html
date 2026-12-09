@@ -652,5 +652,23 @@ document.addEventListener('click', function(e){
   renderAll();
 });
 </script>
+ <script>
+// FIX double-yellow tabs - only one yellow at a time
+document.addEventListener('click', function(e){
+  let btn = e.target.closest('button, div, span');
+  if(!btn) return;
+  let txt = btn.innerText?.trim();
+  let genres = ['All','Afrobeat','Amapiano','Gospel','Hip Hop','Dancehall','R&B','Zouk','Beats','Pop','Trap'];
+  if(!genres.includes(txt)) return;
+  // remove yellow from ALL genre pills
+  document.querySelectorAll('*').forEach(el=>{
+    if(genres.includes(el.innerText?.trim()) && el.children.length===0){
+      el.style.background=''; el.style.color=''; el.classList.remove('active');
+    }
+  });
+  // add yellow to clicked one
+  btn.style.background='#D4AF37'; btn.style.color='#000';
+});
+</script>
 </body>
 </html>
