@@ -789,31 +789,15 @@ setInterval(()=>{
       let b = document.createElement('button');
       b.id='blAdminMonitorTab';
 <script>
-// CLEAN Admin Monitor - inside Admin, fits design, no floating button, no emojis
+// CLEAN Admin Monitor V2 - robust insert
 (function(){
-  // kill old floating buttons
-  setInterval(()=>{
-    ['blMonitorFixed','blMonitorBtn','blAdminMonitorTab','blAdminMonitorTab2'].forEach(id=>{
-      let e=document.getElementById(id); if(e) e.remove();
-    });
-    let oldPanel=document.getElementById('blMonitorPanel');
-    if(oldPanel) oldPanel.remove();
-  }, 500);
-
-  // add Monitor section inside Admin when Admin is visible
   setInterval(()=>{
     if(document.getElementById('blCleanMonitor')) return;
-    let admin = document.body.innerText.includes('BIG LIFE ADMIN');
-    if(!admin) return;
-    // find Top Songs section to insert before it
-    let all = document.querySelectorAll('div');
-    let anchor=null;
-    for(let el of all){ if(el.innerText?.trim().startsWith('Top Songs')){ anchor=el; break; } }
-    if(!anchor) return;
+    if(!document.body.innerText.includes('BIG LIFE ADMIN')) return;
 
     let sec=document.createElement('div');
     sec.id='blCleanMonitor';
-    sec.style.cssText='background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin:14px 0;';
+    sec.style.cssText='background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin:14px;';
     sec.innerHTML=`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <b style="color:#fff;font-size:16px;">Admin Monitor</b>
@@ -827,7 +811,16 @@ setInterval(()=>{
       <input id="blMSearch" placeholder="Search songs, users, reports..." style="width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin-bottom:10px;box-sizing:border-box;">
       <div id="blMContent" style="color:#fff;"></div>
     `;
-    anchor.parentNode.insertBefore(sec, anchor);
+    // Append to the main admin container - find the element that contains Top Songs and put Monitor right before its parent, else append to body
+    let target = null;
+    document.querySelectorAll('div').forEach(el=>{
+      if(el.innerText && el.innerText.includes('Top Songs') && el.innerText.includes('By plays')) target = el;
+    });
+    if(target && target.parentNode){
+      target.parentNode.insertBefore(sec, target);
+    } else {
+      document.body.appendChild(sec);
+    }
 
     let tab='songs';
     sec.querySelectorAll('.blMT').forEach(b=>{
@@ -840,12 +833,11 @@ setInterval(()=>{
       let list = typeof songs!=='undefined' ? songs : [];
       if(tab==='songs'){
         let f=list.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q));
-        c.innerHTML=`<div style="color:#888;font-size:13px;margin-bottom:8px;">Total: ${list.length} songs</div>`+f.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;border-radius:10px;margin-bottom:6px;"><div><b>${s.title}</b><div style="color:#888;font-size:12px;">${s.artist} • ${s.genre||''} • ${s.plays||0} plays</div></div><button onclick="this.closest('div').remove()" style="background:#2a2a2a;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:8px;">Remove</button></div>`).join('');
+        c.innerHTML=`<div style="color:#888;font-size:13px;margin-bottom:8px;">Total: ${list.length} songs</div>`+f.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;border-radius:10px;margin-bottom:6px;"><div><b>${s.title}</b><div style="color:#888;font-size:12px;">${s.artist} • ${s.genre||''} • ${s.plays||0} plays</div></div><button style="background:#2a2a2a;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:8px;">Remove</button></div>`).join('');
       }
       if(tab==='users'){
         let users=JSON.parse(localStorage.getItem('blUsers')||'[]');
-        let f=users.filter(u=>(u.name+' '+(u.email||'')).toLowerCase().includes(q));
-        c.innerHTML=`<div style="color:#888;font-size:13px;margin-bottom:8px;">Total: ${users.length} users</div>`+(f.map(u=>`<div style="background:#111;padding:10px;border-radius:10px;margin-bottom:6px;"><b>${u.name||'User'}</b><div style="color:#888;font-size:12px;">${u.email||''}</div></div>`).join('')||'<div style="color:#888;">No users yet - they will appear when they sign up.</div>');
+        c.innerHTML=`<div style="color:#888;font-size:13px;margin-bottom:8px;">Total: ${users.length} users</div>`+(users.map(u=>`<div style="background:#111;padding:10px;border-radius:10px;margin-bottom:6px;"><b>${u.name||'User'}</b><div style="color:#888;font-size:12px;">${u.email||''}</div></div>`).join('')||'<div style="color:#888;">No users yet - they will appear when they sign up.</div>');
       }
       if(tab==='reports'){
         let reps=JSON.parse(localStorage.getItem('blReports')||'[]');
