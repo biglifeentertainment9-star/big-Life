@@ -740,3 +740,27 @@ document.addEventListener('click', function(e){
   }, 1000);
 })();
 </script>
+ <script>
+// Make Remove work
+document.addEventListener('click', function(e){
+  if(e.target.tagName !== 'BUTTON') return;
+  if(e.target.innerText.trim() !== 'Remove') return;
+  if(!e.target.closest('#blFreshMonitor')) return;
+  var row = e.target.closest('div');
+  var title = row.querySelector('b') ? row.querySelector('b').innerText : '';
+  if(!confirm('Remove "' + title + '"?')) return;
+  // Remove from songs array in memory
+  if(typeof songs !== 'undefined'){
+    for(var i=0;i<songs.length;i++){
+      if(songs[i].title === title){ songs.splice(i,1); break; }
+    }
+  }
+  // Remember removed so it stays removed
+  var removed = JSON.parse(localStorage.getItem('blRemovedSongs') || '[]');
+  if(removed.indexOf(title) === -1) removed.push(title);
+  localStorage.setItem('blRemovedSongs', JSON.stringify(removed));
+  // Remove the row from screen
+  row.remove();
+  alert('Removed: ' + title);
+});
+ </script>
