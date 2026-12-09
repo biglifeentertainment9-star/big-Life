@@ -532,5 +532,27 @@ async function hideInitialLoaderWhenReady(){
   await hideInitialLoaderWhenReady();
 })();
 </script>
+ <script>
+async function blSave(s){
+  if(!window.saveSongStats) return;
+  window.saveSongStats(s);
+}
+const _oldLike = toggleLikeIdx;
+toggleLikeIdx = function(i){
+  _oldLike(i);
+  let s = songs[i]; if(s){ blSave(s); renderAll(); }
+};
+const _oldDislike = toggleDislikeIdx;
+toggleDislikeIdx = function(i){
+  _oldDislike(i);
+  let s = songs[i]; if(s){ blSave(s); renderAll(); }
+};
+const _oldPlay = playSong;
+playSong = function(i){
+  let before = songs[i] ? songs[i].plays||0 : 0;
+  _oldPlay(i);
+  let s = songs[i]; if(s && (s.plays||0) > before){ blSave(s); }
+};
+ </script>
 </body>
 </html>
