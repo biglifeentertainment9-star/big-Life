@@ -1,46 +1,8 @@
-// BIG LIFE - Supabase Backend V2 - FIXED PROJECT
-const SUPABASE_URL = "https://eamozrccksfvyngpgee.supabase.co";
-const SUPABASE_KEY = "sb_publishable_m8qvPQl8twH96bm_njCt-A_wUl1tm4X";
-
-// FIX: Create client ONCE and make it global so index.html can use it
-// Before, index.html was seeing the library (no .storage, no .from)
-// Now window.supabase IS the client (has .storage and .from)
-const supabaseClient = (window.supabase && window.supabase.createClient)
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
-
-// Overwrite window.supabase with the CLIENT, not the library
-if (supabaseClient) {
+var SUPABASE_URL = "https://eamozrccksfvyngpgee.supabase.co";
+var SUPABASE_KEY = "sb_publishable_m8qvPQl8twH96bm_njCt-A_wUl1tm4X";
+var supabaseClient = null;
+if (window.supabase && window.supabase.createClient) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   window.supabase = supabaseClient;
-  window.supabaseClient = supabaseClient;
+  window.sb = supabaseClient;
 }
-// This const is what backend.js itself uses
-const supabase = supabaseClient;
-
-function songFromSupabase(d){
-  return {
-    id: d.id,
-    title: d.title || "Untitled",
-    artist: d.artist || "Unknown Artist",
-    cover: d.cover_url || "logo.png",
-    audio: d.audio_url || "",
-    genre: d.genre || "",
-    plays: d.plays || 0,
-    downloads: d.downloads || 0,
-    created_at: d.created_at
-  };
-}
-
-async function fetchSupabaseSongs(){
-  if(!supabase) return [];
-  const { data, error } = await supabase
-    .from("songs")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if(error){ console.warn("Supabase fetch error", error); return []; }
-  return (data || []).map(songFromSupabase);
-}
-
-// Make functions available to index.html
-window.fetchSupabaseSongs = fetchSupabaseSongs;
-window.songFromSupabase = songFromSupabase;
